@@ -8040,3 +8040,18 @@ Files touched:
 Key result:
 
 - Booking is its own feature folder, and To is searched on Google as on the web.
+
+## [2026-11-28] update | Altin Book Tab: Google Places Key Constraint
+
+What changed:
+
+- Recorded that the mobile address search uses Places API (New) only, because the legacy Places web service can't serve an app-restricted key, and what the key needs (Places API (New), iOS bundle ids, Android package plus signing SHA-1).
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent sets up or debugs the Google key without rediscovering why the legacy fallback was removed.

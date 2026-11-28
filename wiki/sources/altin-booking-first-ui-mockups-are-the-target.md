@@ -69,6 +69,7 @@ confidence: high
     - A quick-pick item opens the item sheet in one tap.
     - The S2 summary card says it can be changed.
     - Address search goes to Google, as on the web (`EXPO_GOOGLE_MAPS_API_KEY`).
+      - Built on Places API (New) only: autocomplete, Essentials-field details, and the web's wider text search when autocomplete finds nothing. The legacy Places web service accepts only IP restrictions, so it can't serve an app-restricted mobile key. The key needs Places API (New) enabled; restrict it to the iOS bundle ids and to the Android package plus signing SHA-1 (`EXPO_GOOGLE_ANDROID_CERT_SHA1`). The web's referrer-restricted key won't work from the app.
     - Everything on the Book tab moves to `src/booking`, so Orders stands alone.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
