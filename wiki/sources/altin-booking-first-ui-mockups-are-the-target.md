@@ -57,6 +57,12 @@ confidence: high
 - From is the outlet. To is a searched address, as in the web partner app; members never type latitude and longitude.
 - Flow order: route, adding items, who pays, choosing the vehicle, then booking.
 - The bottom tab bar and the buttons must be proper iOS Liquid Glass, not the solid look the app showed.
+- As built the same day (not yet signed off by the owner):
+  - Controls use regular interactive glass, and the glass keeps only its shape.
+  - The tab bar fades only the strip under itself, so content scrolls behind the glass. This reverses the earlier rule of a fade behind the bar.
+  - react-native-screens 4.16's experimental native `BottomTabs` was tried and dropped. The native iOS 26 bar needs a newer Expo SDK.
+  - To uses the API's `geocodeByAddress`, so there's no mobile Google key.
+  - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
 ## Open Questions
 

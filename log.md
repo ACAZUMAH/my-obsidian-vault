@@ -8003,3 +8003,18 @@ Files touched:
 Key result:
 
 - The Book tab is rebuilt from S1 to S3 before the Orders tab, and members never type coordinates.
+
+## [2026-11-28] update | Altin Book Flow Built: Glass And Pricing Outcomes
+
+What changed:
+
+- Recorded how the Book flow and glass were built. Covers regular interactive glass, the tab-bar fade confined to the strip under the capsule, the native `BottomTabs` attempt being dropped, To searched through the API's `geocodeByAddress`, and when prices are fetched.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows the glass and pricing choices already made and why, pending the owner's sign-off.
