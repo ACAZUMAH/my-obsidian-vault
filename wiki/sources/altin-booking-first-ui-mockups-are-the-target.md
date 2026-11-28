@@ -62,6 +62,14 @@ confidence: high
   - The tab bar fades only the strip under itself, so content scrolls behind the glass. This reverses the earlier rule of a fade behind the bar.
   - react-native-screens 4.16's experimental native `BottomTabs` was tried and dropped. The native iOS 26 bar needs a newer Expo SDK.
   - To uses the API's `geocodeByAddress`, so there's no mobile Google key.
+  - Owner corrections later that day:
+    - The Book header goes back to the pre-redesign organization switcher (brand well, "ORGANIZATION ⌄", the name) with the bell. No glass pill.
+    - The pickers drop their title row and put the search bar in the header, with a smaller back button and a lighter light-mode shadow.
+    - To gets a ⌄ so it reads as tappable.
+    - A quick-pick item opens the item sheet in one tap.
+    - The S2 summary card says it can be changed.
+    - Address search goes to Google, as on the web (`EXPO_GOOGLE_MAPS_API_KEY`).
+    - Everything on the Book tab moves to `src/booking`, so Orders stands alone.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
 ## Open Questions

@@ -8018,3 +8018,25 @@ Files touched:
 Key result:
 
 - The next agent knows the glass and pricing choices already made and why, pending the owner's sign-off.
+
+## [2026-11-28] update | Altin Book Tab Corrections: Header, Pickers, Google Search, Booking Folder
+
+What changed:
+
+- Recorded the owner's corrections:
+  - The pre-redesign organization header.
+  - Search-in-header pickers with a smaller back button and lighter shadow.
+  - The To chevron.
+  - One-tap quick picks.
+  - A visible Change on the summary.
+  - Google Places address search.
+  - The `src/booking` folder.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- Booking is its own feature folder, and To is searched on Google as on the web.
