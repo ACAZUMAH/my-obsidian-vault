@@ -7913,3 +7913,26 @@ Key result:
 Follow-ups:
 
 - Commit on the user's word.
+
+## [2026-11-28] update | Call Center Dashboard Cut To Six Cards; Orders Tab Agent Filter
+
+What changed:
+
+- Preserved the user's 2026-11-28 request, verbatim, to keep only six dashboard cards and add an Orders-tab filter for an agent's latest orders, plus what was built and checked against the live API.
+- Updated the agent dashboard Source Record (scope, the Orders filter contract, the now-moot chat-stats question), the Call Center Web App ownership, convention, verification and open-question lines, and both index entries.
+
+Files touched:
+
+- `raw/sources/2026-11-28-call-center-dashboard-six-cards-and-orders-filter.md`
+- `wiki/sources/call-center-agent-dashboard-contract.md`
+- `wiki/projects/call-center-web-app.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents keep the dashboard to the six cards the user named, send agents to the Orders tab's "Taken by: Me" filter for their own latest orders, and persist that filter as a choice, never an agent id.
+
+Follow-ups:
+
+- Commit on the user's word. The Orders filter badge counts an unset status as active, a bug that predates this change.
