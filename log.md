@@ -7984,3 +7984,22 @@ Key result:
 Follow-ups:
 
 - Card border stays 0.3 until the user decides on the drafts' 0.5.
+
+## [2026-11-28] update | Altin Book Flow First And Real iOS Glass
+
+What changed:
+
+- Preserved the user's instruction, verbatim, to build the shipper Book screens S1 to S3 first, with an organization-switcher-and-bell header, a searched To address and real iOS Liquid Glass on the tab bar and buttons.
+- Added it to the drafts-are-the-target Source Record and the Altin project page's booking-first UI convention.
+
+Files touched:
+
+- `raw/sources/2026-11-28-altin-book-flow-and-glass-direction.md`
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `wiki/projects/altin-partner-mobile.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The Book tab is rebuilt from S1 to S3 before the Orders tab, and members never type coordinates.

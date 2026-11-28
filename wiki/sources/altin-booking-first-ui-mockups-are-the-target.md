@@ -6,6 +6,7 @@ updated: 2026-11-28
 tags: [altin, mobile, react-native, ui, design, correction]
 sources:
   - ../../raw/sources/2026-11-28-altin-booking-first-ui-not-drafted.md
+  - ../../raw/sources/2026-11-28-altin-book-flow-and-glass-direction.md
 confidence: high
 ---
 
@@ -47,6 +48,15 @@ confidence: high
 - The drafts' type scale is adopted app-wide: 26/32 large title, 17/22 section headings, 15.5/21 row titles, 13/18 small text, 11 labels, and nothing heavier than weight 700. It supersedes the theme guide's weight-800 titles.
 - One stroke-outline icon set (Feather style, the drafts' glyphs) everywhere: tab bar, headers, rows, pills, buttons and every screen.
 - Build order: shared foundation first, then the Orders tab and order page against S5 and S6, checked side by side on the device in light and dark, then the owner checks before the next tab.
+
+## Book flow and glass (user, 2026-11-28, later the same day)
+
+- Raw file: [Start with the Book screens; real iOS glass](../../raw/sources/2026-11-28-altin-book-flow-and-glass-direction.md)
+- Build order changed: the shipper Book screens S1, S2, S3 come first, ahead of the Orders tab.
+- The Book header shows only the organization switcher on the left and the notifications bell on the right. There is no "Book a delivery" title.
+- From is the outlet. To is a searched address, as in the web partner app; members never type latitude and longitude.
+- Flow order: route, adding items, who pays, choosing the vehicle, then booking.
+- The bottom tab bar and the buttons must be proper iOS Liquid Glass, not the solid look the app showed.
 
 ## Open Questions
 
