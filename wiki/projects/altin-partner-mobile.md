@@ -28,6 +28,7 @@ sources:
   - ../sources/altin-glass-ui-redesign.md
   - ../sources/altin-ui-serlp-reference-correction.md
   - ../sources/altin-booking-first-approval.md
+  - ../sources/altin-booking-first-ui-mockups-are-the-target.md
 confidence: high
 ---
 
@@ -101,6 +102,7 @@ Provide mobile partners a single Altin-authenticated entry point to operational 
 
 ## Durable Conventions
 
+- Booking-first UI (user correction 2026-11-28): the approved drafts (`docs/proposals/booking-first/mockups.html`, `screens/*.png`) are the visual target, not only the wording. Change the shared primitives first, then rebuild each tab against its PNG; compare the device side by side with the PNG in light and dark before calling a tab done. Read the vault UI rules and the LivelyCura redesigns before Altin UI work. See [[../sources/altin-booking-first-ui-mockups-are-the-target|the drafts-are-the-target record]].
 - UI direction (user corrections, 2026-11-24): the SERLP Mobile redesign is the reference for method and quality, not a template; Altin is a different app and keeps its own identity. The method:
   - Tab by tab, with the owner checking each.
   - Glass only on floating controls; solid content; a solid header band with no fade under it (user decision 2026-11-25).
@@ -228,6 +230,7 @@ Provide mobile partners a single Altin-authenticated entry point to operational 
 
 ## Evidence
 
+- [[../sources/altin-booking-first-ui-mockups-are-the-target|Altin Booking-First UI: The Drafts Are The Visual Target]]: the user's 2026-11-28 rejection of the built UI as not matching the drafts or their standard, and the session's audit of why.
 - [[../sources/altin-booking-first-approval|Altin Booking-First Plan Approval]]: the user's 2026-11-28 report of the boss's approval, the repository's brief `docs/partner-booking-app.md` and plan `docs/proposals/booking-first/plan.md`. Phase 0 had started on `feature/booking-first` and nothing was built when recorded.
 - [[../sources/altin-glass-ui-redesign|Altin Glass UI Redesign]]: the user's 2026-11-23 request, the built theme and shared glass components, and four React Native findings verified on the iPhone 17 Pro simulator in light and dark. The work was uncommitted on `feature/apps` when recorded. Superseded and reverted on 2026-11-24.
 - [[../sources/altin-ui-serlp-reference-correction|Altin UI Uses the SERLP Redesign as a Reference]]: the owner's two 2026-11-24 corrections (no decorative glass; SERLP is a reference, not a copy), the SERLP redesign method, and the Expo SDK 54 native tab bar block.

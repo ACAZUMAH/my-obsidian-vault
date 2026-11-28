@@ -7959,3 +7959,26 @@ Key result:
 Follow-ups:
 
 - Commit on the user's word.
+
+## [2026-11-28] update | Altin Booking-First UI: The Drafts Are The Visual Target
+
+What changed:
+
+- Preserved the user's 2026-11-28 rejection of the built booking-first UI, verbatim, with what had been built and what the session's audit found.
+- Added a Source Record making the approved drafts the visual target, and a matching Durable Conventions line and Evidence entry on the Altin Partner Mobile project page.
+
+Files touched:
+
+- `raw/sources/2026-11-28-altin-booking-first-ui-not-drafted.md`
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `wiki/projects/altin-partner-mobile.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Booking-first screens are built from the drafted PNGs on changed shared primitives and checked side by side on the device, not just reworded.
+
+Follow-ups:
+
+- The user's answers on the organization line, title weight, icon set and card border.
