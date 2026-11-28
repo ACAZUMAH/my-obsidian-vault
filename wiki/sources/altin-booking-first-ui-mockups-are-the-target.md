@@ -41,6 +41,13 @@ confidence: high
 
 - The approved drafts use sentence-case section headings, while the 2026-11-24 approved baseline (commit `ec4c43f`) had uppercase tracked More labels. Best current reading: the later approved drafts govern every booking-first screen.
 
+## Decisions (user, 2026-11-28)
+
+- The organization line ships on tab headers as drafted ("Apple Street ⌄", tap to switch; outlet staff see "Org · Outlet" without a chevron). It supersedes the 2026-09-11 "don't repeat the active organization's name in headers" rule for tab roots.
+- The drafts' type scale is adopted app-wide: 26/32 large title, 17/22 section headings, 15.5/21 row titles, 13/18 small text, 11 labels, and nothing heavier than weight 700. It supersedes the theme guide's weight-800 titles.
+- One stroke-outline icon set (Feather style, the drafts' glyphs) everywhere: tab bar, headers, rows, pills, buttons and every screen.
+- Build order: shared foundation first, then the Orders tab and order page against S5 and S6, checked side by side on the device in light and dark, then the owner checks before the next tab.
+
 ## Open Questions
 
-- The four rule conflicts listed above, put to the user on 2026-11-28.
+- Card border: the drafts draw 0.5, the standing rule is 0.3 (ask before changing). Kept at 0.3 until the owner says otherwise.

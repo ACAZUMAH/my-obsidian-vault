@@ -7979,6 +7979,8 @@ Key result:
 
 - Booking-first screens are built from the drafted PNGs on changed shared primitives and checked side by side on the device, not just reworded.
 
+- Recorded the user's same-day decisions: the organization line ships on tab headers, the drafts' type scale caps weights at 700, and one outline icon set is used everywhere.
+
 Follow-ups:
 
-- The user's answers on the organization line, title weight, icon set and card border.
+- Card border stays 0.3 until the user decides on the drafts' 0.5.
