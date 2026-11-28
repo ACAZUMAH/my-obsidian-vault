@@ -10,6 +10,7 @@ sources:
   - ../../raw/sources/2026-11-28-call-center-agent-dashboard-analytics.md
   - ../../raw/sources/2026-11-28-call-center-agent-dashboard-bento.md
   - ../../raw/sources/2026-11-28-call-center-dashboard-six-cards-and-orders-filter.md
+  - ../../raw/sources/2026-11-28-call-center-dashboard-area-chart-at-bottom.md
 ---
 
 # Call Center Agent Dashboard Contract
