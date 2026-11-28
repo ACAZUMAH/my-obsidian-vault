@@ -21,6 +21,7 @@ sources:
 - Raw file: [2026-11-28-call-center-agent-dashboard-analytics.md](../../raw/sources/2026-11-28-call-center-agent-dashboard-analytics.md) (analytics rebuild after "I want to see that analytics feel in it")
 - Raw file: [2026-11-28-call-center-agent-dashboard-bento.md](../../raw/sources/2026-11-28-call-center-agent-dashboard-bento.md) (bento rearrangement from the user's inspiration shots; refresh button removed)
 - Raw file: [2026-11-28-call-center-dashboard-six-cards-and-orders-filter.md](../../raw/sources/2026-11-28-call-center-dashboard-six-cards-and-orders-filter.md) (dashboard cut to six cards; "Taken by" filter on the Orders tab)
+- Raw file: [2026-11-28-call-center-dashboard-area-chart-at-bottom.md](../../raw/sources/2026-11-28-call-center-dashboard-area-chart-at-bottom.md) (this-period-vs-last area chart restored as the last row)
 - Date: 2026-11-27
 - Author: the user, relaying their manager's request; read-only probes from the user's local agent session
 - Ingested: 2026-11-27
@@ -45,6 +46,7 @@ sources:
 
 - Layout (2026-11-28, supersedes the single panel): a greeting header with the period buttons on the right and no refresh button, then a bento grid of separate cards placed by `grid-template-areas` (three columns from 75em, two on tablets, one on phones, DOM in phone reading order). Every card shares one heading: icon, title, subtitle, control. Balance the rows a spanning card covers: order status runs full width so the three breakdown cards stack level with the latest-orders table.
 - Scope (2026-11-28, supersedes the card list above): the user named exactly six cards: net sales, total orders, average order, payment method, sales by branch, delivery vs pickup. Customer support, order status, latest orders, the comparison chart and "Not counted yet" are gone, and so are their queries. Wide screens lay them out 3 x 2 with key figures over breakdowns. "Total orders" still counts fulfilled orders only and says so in a footnote.
+- Chart (2026-11-28, amends the scope line): the user asked for the area chart back "at the bottom". The this-period-vs-last chart and its last-period query return unchanged, as one full-width card in the last grid row at every size. A failed breakdown's error fills the breakdown rows (`grid-row: payment-start / split-end`) so no empty rows widen the gap above the chart.
 - An agent's latest orders now live on the Orders tab: "Taken by: Everyone / Me" sends `callCenterAgentId: [id]` to `getAllCallCenterAgentOrders`, which honours it for an agent token (checked live). Orders filters are redux-persisted, so store the choice, not the id, and read the id from the signed-in user at query time.
 
 ## Connections

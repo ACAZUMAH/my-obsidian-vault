@@ -7936,3 +7936,26 @@ Key result:
 Follow-ups:
 
 - Commit on the user's word. The Orders filter badge counts an unset status as active, a bug that predates this change.
+
+## [2026-11-28] update | Call Center Dashboard Area Chart Restored At The Bottom
+
+What changed:
+
+- Preserved the user's 2026-11-28 request, verbatim, to show the area chart at the bottom of the dashboard, plus what was built and checked in the browser.
+- Updated the agent dashboard Source Record (raw list and a chart line amending the six-card scope), the Call Center Web App ownership and convention lines, and both index entries.
+
+Files touched:
+
+- `raw/sources/2026-11-28-call-center-dashboard-area-chart-at-bottom.md`
+- `wiki/sources/call-center-agent-dashboard-contract.md`
+- `wiki/projects/call-center-web-app.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The dashboard is the six named cards plus the this-period-vs-last area chart as one full-width bottom row at every size; a failed breakdown's error fills the breakdown rows so the gap above the chart stays even.
+
+Follow-ups:
+
+- Commit on the user's word.
