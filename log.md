@@ -8176,3 +8176,18 @@ Key result:
 
 - The next agent won't restore the organization line on Money.
 
+## [2026-11-29] update | Altin Money Invoice Rows Correction
+
+What changed:
+
+- Recorded the owner's correction to Money's invoice rows: no View button; tapping the row opens the invoice.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent won't add View buttons back to invoice rows.
+
