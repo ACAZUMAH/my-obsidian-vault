@@ -8221,3 +8221,18 @@ Key result:
 
 - The next agent knows what S8 shows, which writes it adds, and what still waits (portal address, map pin).
 
+## [2026-11-29] update | Altin More: Web Extras Over Saved Items
+
+What changed:
+
+- Recorded the owner's correction to More: Saved items removed; Tips, Sponsored discounts and Dispatch links added, read-only as on the web.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent keeps More aligned with the web partner app's Orders extras and won't bring Saved items back.
+
