@@ -8145,3 +8145,19 @@ Files touched:
 Key result:
 
 - The next agent knows the S6 layout decisions and the Book again outlet-matching rule.
+
+## [2026-11-29] update | Altin Money Tab (S7)
+
+What changed:
+
+- Recorded the owner's sign-off on the order page and the Money tab built to draft S7, with the API gaps that shape it and the production data facts behind the count pill and invoice titles.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows what S7 shows, what waits on the backend (spend and discount totals, invoice due date, paying an invoice), and why.
+
