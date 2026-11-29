@@ -8055,3 +8055,18 @@ Files touched:
 Key result:
 
 - The next agent sets up or debugs the Google key without rediscovering why the legacy fallback was removed.
+
+## [2026-11-29] update | Altin Book Tab: Smaller Tab Bar, Solid Search Fields
+
+What changed:
+
+- Recorded the owner's corrections: a slightly smaller tab bar (56 pt capsule, 21 pt icons), and search fields that are solid with no shadow, because Liquid Glass's own shadow can't be turned down.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- Search stays out of glass, and the tab bar keeps the smaller size the owner asked for.

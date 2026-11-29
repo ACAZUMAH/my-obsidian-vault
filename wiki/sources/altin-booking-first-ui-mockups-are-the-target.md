@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [altin, mobile, react-native, ui, design, correction]
 sources:
   - ../../raw/sources/2026-11-28-altin-booking-first-ui-not-drafted.md
@@ -71,6 +71,9 @@ confidence: high
     - Address search goes to Google, as on the web (`EXPO_GOOGLE_MAPS_API_KEY`).
       - Built on Places API (New) only: autocomplete, Essentials-field details, and the web's wider text search when autocomplete finds nothing. The legacy Places web service accepts only IP restrictions, so it can't serve an app-restricted mobile key. The key needs Places API (New) enabled; restrict it to the iOS bundle ids and to the Android package plus signing SHA-1 (`EXPO_GOOGLE_ANDROID_CERT_SHA1`). The web's referrer-restricted key won't work from the app.
     - Everything on the Book tab moves to `src/booking`, so Orders stands alone.
+  - Owner corrections, 2026-11-29:
+    - The tab bar is a bit smaller: a 56 pt capsule with 21 pt icons (the drafts have 64 and 23), 20 pt from the screen sides. Labels stay 11 pt.
+    - Search fields are solid filled fields with a hairline edge and no shadow. The light shadow was already faint; the remaining one is Liquid Glass's own, which can't be turned down, so search isn't glass.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
 ## Open Questions
