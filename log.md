@@ -8191,3 +8191,18 @@ Key result:
 
 - The next agent won't add View buttons back to invoice rows.
 
+## [2026-11-29] update | Altin Money Invoices Ledger
+
+What changed:
+
+- Recorded the redesigned Money invoices section: an owed sentence over ledger rows with right-aligned totals, and how the owed figure is computed.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows the invoices layout and that "You owe" subtracts recorded payments and never shows a partial sum.
+
