@@ -8251,3 +8251,18 @@ Key result:
 
 - The next agent puts More features in `src/more` instead of new top-level folders.
 
+## [2026-11-29] update | Altin Outlet Staff (S9)
+
+What changed:
+
+- Recorded the outlet staff build: regulars with Again on Book, the outlet on More's card, and the orders API's 100-per-page limit.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows what S9 adds and what it leaves out.
+
