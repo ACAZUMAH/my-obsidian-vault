@@ -8281,3 +8281,18 @@ Key result:
 
 - The next agent knows what the fleet tabs show and which gaps wait on the backend.
 
+## [2026-11-29] update | Altin Fleet Headers And Today Redesign
+
+What changed:
+
+- Recorded the owner's correction that fleet tab headers follow the shipper ones (switcher and bell on the first tab, title only elsewhere), and the rejection and redesign of fleet Today in Money's card language.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `wiki/projects/altin-partner-mobile.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows the header rule across tab sets and why Today departs from draft F1.
