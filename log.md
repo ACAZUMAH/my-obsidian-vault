@@ -8100,3 +8100,18 @@ Files touched:
 Key result:
 
 - Working controls from the owner's other apps get ported, not re-invented.
+
+## [2026-11-29] update | Altin Tab Bar: Native iOS 26 Bar Like SERLP
+
+What changed:
+
+- Recorded that Altin's tab bar is now Apple's native Liquid Glass bar on iPhone, as on SERLP Mobile, with the version pins it needs on Expo 54 and why.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows the native bar is the target, the drawn bar is only the fallback, and which versions must stay pinned.

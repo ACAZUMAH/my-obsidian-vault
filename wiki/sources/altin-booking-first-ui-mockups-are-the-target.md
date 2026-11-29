@@ -73,7 +73,8 @@ confidence: high
     - Everything on the Book tab moves to `src/booking`, so Orders stands alone.
   - Owner corrections, 2026-11-29:
     - The tab bar is a bit smaller: a 56 pt capsule with 21 pt icons (the drafts have 64 and 23), 20 pt from the screen sides. Labels stay 11 pt.
-    - The selection pill slides between tabs on a Reanimated spring, ported from the SERLP Mobile and Loop tab bars (`BottomTabContent.tsx`). The earlier Altin bar redrew a pill per tab with no tab-change motion; the owner expected the bar "we did before". Port working controls from those apps instead of re-inventing them.
+    - The tab bar is Apple's native iOS 26 Liquid Glass bar on iPhone (iOS 26.1+), as on SERLP Mobile: React Navigation's native tab navigator with SF Symbols and iOS's own selection lens. SERLP's drawn bar (sliding Reanimated pill) is only its fallback; Altin's drawn bar now matches that fallback. The owner rejected the drawn bar as "not how the SERLP bottom tabs work".
+    - It needs react-native-screens 4.24.0 with @react-navigation/bottom-tabs 7.15.13, pinned exactly on Expo 54: screens 4.25+ needs React Native 0.82, bottom-tabs 7.16+ needs screens 4.25, and screens 4.16's experimental `BottomTabs` double-delivered taps. The pin needed a pod install and a native rebuild.
     - Search fields stay Liquid Glass and carry the same shadow as the back and bell buttons. A solid, shadowless field was tried and rejected. The heavier search shadow came from the glass getting a 999 pt corner radius (the field had only a minHeight); a fixed height lets `GlassSurface` cap the radius as it does for the buttons.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
