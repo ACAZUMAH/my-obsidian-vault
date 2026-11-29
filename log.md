@@ -8085,3 +8085,18 @@ Files touched:
 Key result:
 
 - Search fields are glass like the header buttons; never flatten them to drop the shadow.
+
+## [2026-11-29] update | Altin Tab Bar: Sliding Selection Pill
+
+What changed:
+
+- Recorded that Altin's tab bar now uses the sliding Reanimated selection pill from SERLP Mobile and Loop, after the owner flagged the missing tab-change animation.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- Working controls from the owner's other apps get ported, not re-invented.

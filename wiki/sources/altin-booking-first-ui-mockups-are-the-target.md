@@ -73,6 +73,7 @@ confidence: high
     - Everything on the Book tab moves to `src/booking`, so Orders stands alone.
   - Owner corrections, 2026-11-29:
     - The tab bar is a bit smaller: a 56 pt capsule with 21 pt icons (the drafts have 64 and 23), 20 pt from the screen sides. Labels stay 11 pt.
+    - The selection pill slides between tabs on a Reanimated spring, ported from the SERLP Mobile and Loop tab bars (`BottomTabContent.tsx`). The earlier Altin bar redrew a pill per tab with no tab-change motion; the owner expected the bar "we did before". Port working controls from those apps instead of re-inventing them.
     - Search fields stay Liquid Glass and carry the same shadow as the back and bell buttons. A solid, shadowless field was tried and rejected. The heavier search shadow came from the glass getting a 999 pt corner radius (the field had only a minHeight); a fixed height lets `GlassSurface` cap the radius as it does for the buttons.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
