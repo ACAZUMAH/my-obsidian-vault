@@ -8326,3 +8326,18 @@ Files touched:
 Key result:
 
 - The record no longer claims the booking-first build is complete.
+
+## [2026-11-29] update | Altin Fleet Screens Reworked To Drafts
+
+What changed:
+
+- Recorded the rework of Needs you (four kinds), the rider page, fleet Orders (Waiting) and fleet Money after the owner's correction, and the production findings behind it (courier balance null for partners; riders' cash from unreconciled cash orders; fleets see waiting orders).
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows where riders' cash comes from and that waiting orders are visible to fleets.
