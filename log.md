@@ -8161,3 +8161,18 @@ Key result:
 
 - The next agent knows what S7 shows, what waits on the backend (spend and discount totals, invoice due date, paying an invoice), and why.
 
+## [2026-11-29] update | Altin Money Header Correction
+
+What changed:
+
+- Recorded the owner's correction to the Money tab header: the organization switcher is removed and the notifications bell sits on the right.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent won't restore the organization line on Money.
+
