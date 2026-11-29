@@ -8070,3 +8070,18 @@ Files touched:
 Key result:
 
 - Search stays out of glass, and the tab bar keeps the smaller size the owner asked for.
+
+## [2026-11-29] update | Altin Search Fields Stay Glass
+
+What changed:
+
+- Corrected the same day's entry: the owner rejected solid search fields. Search stays Liquid Glass with the buttons' shadow, fixed by giving the field a fixed height so the glass radius is capped.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- Search fields are glass like the header buttons; never flatten them to drop the shadow.
