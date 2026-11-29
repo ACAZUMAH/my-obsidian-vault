@@ -8266,3 +8266,18 @@ Key result:
 
 - The next agent knows what S9 adds and what it leaves out.
 
+## [2026-11-29] update | Altin Fleet Tabs (F1–F6)
+
+What changed:
+
+- Recorded the fleet build (Today, Riders, rider page, Orders, Money, More), the web rules it follows, and what production showed (100-per-page limit, the paused COD report, no waiting-orders API).
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows what the fleet tabs show and which gaps wait on the backend.
+
