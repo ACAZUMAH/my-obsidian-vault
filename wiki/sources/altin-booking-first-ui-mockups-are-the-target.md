@@ -84,10 +84,14 @@ confidence: high
     - Money header (owner correction, same day): no organization switcher; the title with the notifications bell on the right, on one line as on the Orders tab. This narrows the S7 draft's organization line for Money.
     - Money invoices (owner correction, same day): no View button on each invoice; the whole row opens it. This drops the S7 draft's View.
     - Money invoices redesigned once the buttons went (owner asked, same day): a ledger. One sentence says what the business owes (each unpaid invoice's total less its recorded payments, summed only when every unpaid invoice is loaded), then rows with the state and item count on the left and the total right-aligned. Production's sum matched the full outstanding list exactly (GHS 158,632.00 over 7 invoices, the older four weekly).
+    - The owner signed off Money (S7) the same day and moved to More (S8).
+    - More (S8), built the same day: the organization card with type and role; Your business with counts (Outlets, Saved items, Discounts "N to use now", Team); Help and account (Help "N open", Profile, Appearance as a sheet); Owner tools (Reports, API keys and webhooks as one row, Roles, Compliance, and "Open the full portal" hidden until the portal's address is configured, because no address for it exists in either repository). Notifications left More for the tab bells, except for a member with no bell.
+    - New with S8: Discounts (read-only, the web's wording; members never see codes), Saved items (the catalog: list, create, edit, delete; updates send only changed fields because the API patches by omission), Team "Can book from" (invite and Change outlets; an admin role is never limited; nobody changes their own), and the outlet add form with name, pin and contact first and the rest folded. The pin is still typed coordinates: a map needs react-native-maps and the Maps key.
     - Search fields stay Liquid Glass and carry the same shadow as the back and bell buttons. A solid, shadowless field was tried and rejected. The heavier search shadow came from the glass getting a 999 pt corner radius (the field had only a minHeight); a fixed height lets `GlassSurface` cap the radius as it does for the buttons.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
 ## Open Questions
 
+- What is the web partner portal's address, for More's "Open the full portal"?
 - When will the API give partners a monthly spend and discount total, an invoice due date and invoice payment, so Money's This month sentence and Pay can match S7?
 - Card border: the drafts draw 0.5, the standing rule is 0.3 (ask before changing). Kept at 0.3 until the owner says otherwise.

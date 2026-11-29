@@ -8206,3 +8206,18 @@ Key result:
 
 - The next agent knows the invoices layout and that "You owe" subtracts recorded payments and never shows a partial sum.
 
+## [2026-11-29] update | Altin More Tab (S8)
+
+What changed:
+
+- Recorded the owner's sign-off on Money and the More tab built to draft S8, with Discounts, Saved items, Team outlet limits and the shorter outlet form, and the open question of the portal's address.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows what S8 shows, which writes it adds, and what still waits (portal address, map pin).
+
