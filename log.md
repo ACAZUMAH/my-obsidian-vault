@@ -8115,3 +8115,18 @@ Files touched:
 Key result:
 
 - The next agent knows the native bar is the target, the drawn bar is only the fallback, and which versions must stay pinned.
+
+## [2026-11-29] update | Altin Orders Header Search And Fallback Bar Height
+
+What changed:
+
+- Recorded the owner's corrections: the drawn fallback tab bar matches the native bar's 62 pt, and the Orders tab drops its organization line, with Search swapping the segment chips for a search field and Cancel swapping them back.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The Orders header's search behaviour and the fallback bar size are on record.
