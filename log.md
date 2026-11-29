@@ -8296,3 +8296,18 @@ Files touched:
 Key result:
 
 - The next agent knows the header rule across tab sets and why Today departs from draft F1.
+
+## [2026-11-29] update | Altin Fleet App Signed Off
+
+What changed:
+
+- Recorded the owner's sign-off of the fleet app (F1–F6, redesigned Today, shared headers); every booking-first draft is now built and signed off.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows the booking-first build is complete and awaits only the owner's word to commit.
