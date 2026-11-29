@@ -8236,3 +8236,18 @@ Key result:
 
 - The next agent keeps More aligned with the web partner app's Orders extras and won't bring Saved items back.
 
+## [2026-11-29] update | Altin More Features Live Under src/more
+
+What changed:
+
+- Recorded the owner's folder rule: features reached from More live under `src/more/<feature>`.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent puts More features in `src/more` instead of new top-level folders.
+
