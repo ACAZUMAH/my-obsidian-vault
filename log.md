@@ -8130,3 +8130,18 @@ Files touched:
 Key result:
 
 - The Orders header's search behaviour and the fallback bar size are on record.
+
+## [2026-11-29] update | Altin Order Page (S6) And Book Again
+
+What changed:
+
+- Recorded the rebuilt order page: the S6 layout, the riders relay, and Book again, plus why Share and Cancel are left out and how Book again finds the pickup outlet.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows the S6 layout decisions and the Book again outlet-matching rule.
