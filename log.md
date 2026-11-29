@@ -8311,3 +8311,18 @@ Files touched:
 Key result:
 
 - The next agent knows the booking-first build is complete and awaits only the owner's word to commit.
+
+## [2026-11-29] update | Altin Fleet Sign-Off Corrected
+
+What changed:
+
+- Corrected the previous entry: the owner signed off only the shared headers and the redesigned Today screen, not the fleet app; recorded what remains (rider page, fleet Orders, fleet Money, Needs you's four kinds).
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The record no longer claims the booking-first build is complete.
