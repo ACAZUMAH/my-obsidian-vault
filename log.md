@@ -8485,3 +8485,18 @@ Files touched:
 Key result:
 
 - The next agent leaves Needs you as approved and moves to fleet Orders.
+
+## [2026-11-30] update | Altin Search Field Alignment And Size
+
+What changed:
+
+- Recorded the owner's search field correction: the input fills the well so the placeholder centres on the icon, and the field that swaps in for chips on Riders and Orders is 48 pt.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent keeps search inputs full-height in their well and uses the 48 pt size where the field replaces chips.

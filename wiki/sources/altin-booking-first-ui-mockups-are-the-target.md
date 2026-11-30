@@ -105,6 +105,7 @@ confidence: high
     - The owner then signed off the whole rider page (same day: "Rider page is right"): the status card with the vehicle and map, active orders with their next step, the Today card with earnings and held cash, and the Details card. Needs you, fleet Orders and fleet Money still await sign-off.
     - The owner signed off the Needs you list next (same day: "Needs you is right"): the four kinds as chips (Reassign, Full, No deliveries, Holding cash), the solid red Reassign button, and pills that only state the problem. Fleet Orders and fleet Money still await sign-off.
     - Search fields stay Liquid Glass and carry the same shadow as the back and bell buttons. A solid, shadowless field was tried and rejected. The heavier search shadow came from the glass getting a 999 pt corner radius (the field had only a minHeight); a fixed height lets `GlassSurface` cap the radius as it does for the buttons.
+    - Search field fixes (owner, 2026-11-30: the placeholder wasn't aligned with the search icon, and the field that opens on Riders and Orders was small): the text input now fills the glass well's height, because at its own height iOS drew the placeholder low and clipped its descenders; the field that swaps in for chips is 48 pt (the form fields' height), list-header fields stay 42 pt beside their buttons, pickers and sheets 40 pt.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
 ## Open Questions
