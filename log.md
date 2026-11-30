@@ -8455,3 +8455,18 @@ Files touched:
 Key result:
 
 - The next agent knows exactly which fleet pieces the owner approved and which remain.
+
+## [2026-11-30] update | Altin Rider Page Signed Off
+
+What changed:
+
+- Recorded the owner's sign-off of the whole fleet rider page; Needs you, fleet Orders and fleet Money still await sign-off.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent leaves the rider page as approved and moves to the remaining fleet screens.
