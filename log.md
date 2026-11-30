@@ -8356,3 +8356,18 @@ Files touched:
 Key result:
 
 - The next agent knows actions are never pills, where the rider pin comes from, and how fleet Orders splits.
+
+## [2026-11-30] update | Altin Fleet Orders Opens On All
+
+What changed:
+
+- Recorded the owner's correction that fleet Orders' All chip comes first and is the default view.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The chip order is settled: All, Moving, Waiting, Done today, Failed.
