@@ -8545,6 +8545,7 @@ Files touched:
 - `raw/sources/2026-11-30-serlp-outreach-plan-directive.md`
 - `wiki/sources/serlp-lead-generation-directive.md`
 - `wiki/projects/serlp.md`
+- `index.md`
 - `log.md`
 
 Key result:
