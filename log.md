@@ -8515,3 +8515,21 @@ Files touched:
 Key result:
 
 - The next agent treats the search field sizes and full-height input as approved.
+
+## [2026-11-30] update | SERLP Lead Generation Directive
+
+What changed:
+
+- Recorded the owner's lead-generation directive: research multi-branch Ghana businesses, keep leads in SERLP HQ's own CRM, skip prospects that already have their own developers or mandated systems, and do outreach one-to-one only.
+
+Files touched:
+
+- `raw/sources/2026-11-30-serlp-lead-generation-directive.md`
+- `wiki/sources/serlp-lead-generation-directive.md`
+- `wiki/projects/serlp.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The next agent adds leads in SERLP HQ → CRM → Leads, applies the exclusion rule, and never sends outreach without the owner's yes.

@@ -2,10 +2,11 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-07-21
-tags: [project, serlp, marketing, web, seo]
+updated: 2026-11-30
+tags: [project, serlp, marketing, web, seo, sales]
 sources:
   - ../sources/livelycura-project-knowledge-harvest-batch-1.md
+  - ../sources/serlp-lead-generation-directive.md
 confidence: high
 ---
 
@@ -63,6 +64,12 @@ Production canonical domain is `https://serlp.com`; staging is `https://staging.
 ## Decisions And Rationale
 
 A static SPA plus narrowly scoped crawler renderer keeps the public experience interactive while preserving crawlable metadata without importing application state complexity into SSR.
+
+## Sales And Lead Generation
+
+- From 2026-11-30, SERLP's sales leads live in SERLP's own CRM (SERLP HQ organization → CRM → Leads), with every outreach touch logged as a lead activity. See [[../sources/serlp-lead-generation-directive|SERLP Lead Generation Directive]].
+- Target multi-branch businesses (Ghana first, food first, any industry) that take phone/WhatsApp orders, deliver, or juggle stock across branches. Skip businesses that already have their own developers or a mandated group system.
+- Outreach is one-to-one only; no bulk messaging.
 
 ## Verification Expectations
 
