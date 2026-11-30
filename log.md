@@ -8386,3 +8386,18 @@ Files touched:
 Key result:
 
 - The next agent won't try to hide Apple's map attribution.
+
+## [2026-11-30] update | Altin Rider Map On OpenStreetMap; Sessions Filter Bug
+
+What changed:
+
+- Recorded the switch to OpenStreetMap (MapLibre, OpenFreeMap), the owner's size and zoom rules, and the root cause of the wrong pin: the API ignores the sessions query's courier filter.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent never trusts the sessions courier filter and keeps the map full size at street level.
