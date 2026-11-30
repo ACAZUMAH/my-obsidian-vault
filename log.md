@@ -2,6 +2,30 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-11-30] ingest | Bora Oye Moves To OpenAI gpt-6-luna
+
+What changed:
+
+- Recorded the user's 2026-11-30 decision to run Oye on OpenAI `gpt-6-luna` for lowest cost, after Ollama Cloud dropped free cloud usage, with the free-tier research, cost figures and the implementation settings.
+- Marked the project page's Ollama provider and `OLLAMA_MODEL` notes as superseded.
+
+Files touched:
+
+- `raw/sources/2026-11-30-bora-oye-openai-gpt-6-luna.md`
+- `wiki/sources/bora-oye-openai-provider.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents know Oye's provider, its cost-bounding settings, and not to re-propose free LLM tiers without new evidence.
+
+Follow-ups:
+
+- The change is uncommitted and the OpenAI account had no credits at recording.
+- Compare `low` and `none` reasoning effort once real questions run.
+
 ## [2026-11-28] ingest | Altin Booking-First Plan Approved, Phase 0 Started
 
 What changed:

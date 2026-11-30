@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-11-24
+updated: 2026-11-30
 tags: [project, bora-capital, backend, graphql, fintech]
 sources:
   - ../sources/kusantec-bora-project-knowledge-harvest-batch-1.md
@@ -22,6 +22,7 @@ sources:
   - ../sources/bora-error-format-consistency.md
   - ../sources/bora-production-ci-audit-scope.md
   - ../sources/bora-oye-website-grounding.md
+  - ../sources/bora-oye-openai-provider.md
   - ../sources/bora-grow-wealth-existing-customer-valuations.md
   - ../sources/bora-fund-administration-access-control.md
   - ../sources/bora-customer-support-administration.md
@@ -56,7 +57,7 @@ Serves [[bora-capital-mobile-app|Bora Capital Advisors Mobile App]], integrates 
 - Express 5, Apollo Server 5, GraphQL 16, GraphQL WS, GraphQL Shield.
 - MongoDB/Mongoose 8, JWT access/refresh sessions, AJV, `http-errors`.
 - Winston and Sentry; Jest, Supertest, and TypeScript/Jest tooling.
-- Paystack, BCL, DigitalOcean-compatible object storage, Resend/Gmail/SMTP, Nalo SMS (default) with Hubtel SMS behind a switch, Expo push, Ollama, and React Email with Tailwind.
+- Paystack, BCL, DigitalOcean-compatible object storage, Resend/Gmail/SMTP, Nalo SMS (default) with Hubtel SMS behind a switch, Expo push, OpenAI (Oye, `gpt-6-luna`; replaced Ollama on 2026-11-30), and React Email with Tailwind.
 - Docker plus database/development/production Compose files; GitHub CI, staging, and production workflows.
 
 ## Architecture
@@ -133,6 +134,7 @@ The inspected branch was `feature/updates` at base commit `49fe85765b8c` with su
 - Support conversations must update live through GraphQL subscriptions. Keep the in-memory PubSub while the API is single-instance; do not force-close sockets at access-token expiry because graphql-ws clients treat 4401 as fatal. Every Subscription root field needs an explicit Shield policy, and clients refetch after subscribing or reconnecting. See [[../sources/bora-realtime-support-subscriptions|Bora Realtime Support Subscriptions]].
 
 - Oye grounds every Bora-specific customer answer in current content retrieved from `https://boradvisors.com`, cites exact official URLs, retains dates and risk qualifications, and fails closed when evidence is missing. Website text is untrusted reference data. Public-site search receives allowlisted domain terms only, never free-form customer text or private identifiers. See [[../sources/bora-oye-website-grounding|Bora Oye Website Grounding]].
+- Oye's model is OpenAI `gpt-6-luna` on the Responses API (low reasoning effort, 4,000 output-token cap, `store: false`), chosen for lowest cost on 2026-11-30 after Ollama Cloud dropped free usage; no free LLM tier fits Oye's traffic. See [[../sources/bora-oye-openai-provider|Bora Oye OpenAI Provider]].
 
 - Local-only scripts (2026-10-17, user decision): `scripts/bootstrap`, `scripts/paystack_staging`, `scripts/paystack_production`, `scripts/seeds`, and their specs `tests/unit/scripts/bootstrapAdmin.spec.ts` and `tests/unit/scripts/seedFundCatalog.spec.ts` are gitignored and never pushed; so is `scripts/deposits_production` (owner decision, 2026-11-22). Committed code, tests, and package.json scripts must not import or reference them; CI type-checks `src`, `tests`, and `scripts` from a fresh checkout. Fund-service tests use the synthetic `tests/fixtures/fundFacts.ts`, never the seed catalog. See [[../sources/bora-local-only-scripts|Bora Local-Only Scripts]].
 
@@ -338,7 +340,7 @@ For fund administration and access-control changes, verify permission unions/wil
 
 - Historical explicit direction kept `userId` in protected deposit input because context could fail. Current GraphQL/mobile derive identity from the authenticated principal, and the current review skill recommends context-based scoping.
 - Fidelity onboarding and API documents exist, but the current Fidelity payment boundary is empty; Paystack is the implemented deposit provider.
-- Historical Oye verification expected a real default model and missing-key failure. The website-grounded implementation now applies the actual default when `OLLAMA_MODEL` is absent; missing provider configuration remains a separate runtime validation concern.
+- Historical Oye verification expected a real default model and missing-key failure. The website-grounded implementation applied the actual default when `OLLAMA_MODEL` was absent (superseded 2026-11-30: OpenAI `gpt-6-luna`, default when `OPENAI_MODEL` is empty; a missing `OPENAI_API_KEY` fails only Oye because the client is created on first use).
 - Resend is the default and Gmail was preserved as requested, but similar string coercion weakens the current missing-key guard.
 - Historical sessions reported passing builds/tests, but the current working tree contains extensive later uncommitted changes and was not re-tested during this read-only harvest.
 - Repository skills contain some legacy/example naming and conventions that do not exactly match all live files; current code plus explicit user corrections outrank generic examples.
