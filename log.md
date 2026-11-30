@@ -8500,3 +8500,18 @@ Files touched:
 Key result:
 
 - The next agent keeps search inputs full-height in their well and uses the 48 pt size where the field replaces chips.
+
+## [2026-11-30] update | Altin Search Field Fix Approved
+
+What changed:
+
+- Recorded the owner's approval of the search field alignment and 48 pt swap-in size.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent treats the search field sizes and full-height input as approved.
