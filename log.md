@@ -8371,3 +8371,18 @@ Files touched:
 Key result:
 
 - The chip order is settled: All, Moving, Waiting, Done today, Failed.
+
+## [2026-11-30] update | Altin Rider Map To Draft
+
+What changed:
+
+- Recorded the rider map's rebuild to draft F3 (muted, labelled place sentence, freshest pin) and why Apple's attribution must stay.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent won't try to hide Apple's map attribution.
