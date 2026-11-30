@@ -8440,3 +8440,18 @@ Files touched:
 Key result:
 
 - The next agent knows which session filters the API honours.
+
+## [2026-11-30] update | Altin Rider Map And Availability History Signed Off
+
+What changed:
+
+- Recorded the owner's sign-off of the fleet rider map (OpenStreetMap, current location) and a rider's Availability history; the rest of the rider page, Needs you, fleet Orders and fleet Money still await sign-off.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows exactly which fleet pieces the owner approved and which remain.

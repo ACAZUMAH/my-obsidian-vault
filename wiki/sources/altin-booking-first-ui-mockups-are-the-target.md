@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [altin, mobile, react-native, ui, design, correction]
 sources:
   - ../../raw/sources/2026-11-28-altin-booking-first-ui-not-drafted.md
@@ -101,6 +101,7 @@ confidence: high
     - Rider map (owner: "the map is wrong", same day): rebuilt to draft F3, a quiet 132 pt muted Apple map with no places, buildings, compass or scale, the drafted pin, and "Last seen near <place>, <time> ago" from the API's `reverseGeocode`; the pin now takes the freshest session location. The owner asked why " Maps · Legal" shows bottom-left: MapKit's licence requires Apple's logo and Legal link on every Apple map, so they stay (Google Maps would show Google's logo and needs a key).
     - Rider map, second correction (owner, same day: never shrink the map; show the rider's current location, zoomed in enough; "someone said I should try using open maps"): switched to OpenStreetMap through MapLibre with OpenFreeMap tiles (free, no key; owner chose it over Apple Maps), 200 pt, street-level zoom, following the rider every 20 s. Root cause of "the map is wrong": the API ignores the availability sessions query's courier filter and returns other riders' sessions, so the pin was another rider's place (Oscar showed in Kumasi while in Accra). Fix: read the fleet's active sessions freshest first and match the rider by id on the phone, plus the order's own rider positions when newer. The web partner portal's map uses the same filter and likely shows the same wrong pin. OpenFreeMap's dark style lacks street and place labels, so the light style's labels are added to it in dark colours.
     - Availability history (owner said "Yes, fix it", same day): the list opened from a rider showed other riders' sessions for the same reason. It now matches the rider on the phone, reading 100 a page until 20 show or 1,000 are read, and says when the cap cuts it short. The vehicle filter does work (a new vehicle's list came back empty at once).
+    - The owner signed off the rider map (OpenStreetMap at street level, the rider's current location) and a rider's Availability history (same day: "Both look right"). The rest of the rider page, Needs you, fleet Orders and fleet Money still await sign-off, one screen at a time.
     - Search fields stay Liquid Glass and carry the same shadow as the back and bell buttons. A solid, shadowless field was tried and rejected. The heavier search shadow came from the glass getting a 999 pt corner radius (the field had only a minHeight); a fixed height lets `GlassSurface` cap the radius as it does for the buttons.
   - Prices: release builds ask on their own for invoiced orders. Cash orders and every development build wait for "See prices", because each price is a real production estimate.
 
