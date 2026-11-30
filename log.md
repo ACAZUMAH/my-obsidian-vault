@@ -8533,3 +8533,20 @@ Files touched:
 Key result:
 
 - The next agent adds leads in SERLP HQ → CRM → Leads, applies the exclusion rule, and never sends outreach without the owner's yes.
+
+## [2026-11-30] update | SERLP Outreach Plan
+
+What changed:
+
+- Recorded the owner's direction that first outreach messages show a general plan for running software across many branches, modelled on the full client proposals already written.
+
+Files touched:
+
+- `raw/sources/2026-11-30-serlp-outreach-plan-directive.md`
+- `wiki/sources/serlp-lead-generation-directive.md`
+- `wiki/projects/serlp.md`
+- `log.md`
+
+Key result:
+
+- The next agent attaches the multi-branch plan to first messages and keeps it general (no client names, no price figures).
