@@ -8341,3 +8341,18 @@ Files touched:
 Key result:
 
 - The next agent knows where riders' cash comes from and that waiting orders are visible to fleets.
+
+## [2026-11-30] update | Altin Reassign Button, Rider Map, Orders By Stage
+
+What changed:
+
+- Recorded the owner's three corrections (Reassign as a real button, the rider map, Moving vs All by stage), the react-native-maps install and rebuild, and the post-rebuild Metro race.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows actions are never pills, where the rider pin comes from, and how fleet Orders splits.
