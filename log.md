@@ -8401,3 +8401,18 @@ Files touched:
 Key result:
 
 - The next agent never trusts the sessions courier filter and keeps the map full size at street level.
+
+## [2026-11-30] update | Altin Availability History Matches The Rider
+
+What changed:
+
+- Recorded the fix to a rider's Availability history (sessions matched to the rider on the phone, capped at 1,000) and that the API's vehicle filter works while its courier filter doesn't.
+
+Files touched:
+
+- `wiki/sources/altin-booking-first-ui-mockups-are-the-target.md`
+- `log.md`
+
+Key result:
+
+- The next agent knows which session filters the API honours.
