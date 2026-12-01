@@ -8766,3 +8766,20 @@ Files touched:
 Key result:
 
 - Map a named reference backend's domain ownership before creating domains; Foundry now mirrors LivelyCura's structure without tenant names, verified by 102 tests and an adversarial review.
+
+## [2026-12-01] update | Foundry CORS Not In Env
+
+What changed:
+
+- Recorded the user's instruction that allowed CORS origins are not environment configuration, and the LivelyCura-style origin rule that replaced the variable.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-cors-not-in-env.md`
+- `wiki/sources/foundry-livelycura-structure-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
+Key result:
+
+- Production CORS accepts built-in app domains and registered apps' `webBaseUrl`; development and staging accept every origin.
