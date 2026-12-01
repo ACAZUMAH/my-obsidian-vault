@@ -8624,3 +8624,21 @@ Files touched:
 Key result:
 
 - Signal handlers in new backends log and exit; Apollo's own drain plugins stay inside the GraphQL server factory as in the reference.
+
+## [2026-12-01] update | Bora Store Review Account Decision
+
+What changed:
+
+- Recorded the owner's decisions for the App Store / Play Store review account: fixed code for signup, sign-in, forgot-password and existing-customer codes; phone and code as source constants, not environment variables; withdrawal and wallet codes stay random; no send cooldown for its fixed codes; account already created in production.
+
+Files touched:
+
+- `raw/sources/2026-12-01-bora-store-review-account-fixed-code-decision.md`
+- `wiki/sources/bora-store-review-account.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build the review account on source constants and never propose environment variables for it.
