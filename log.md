@@ -8588,3 +8588,21 @@ Files touched:
 Key result:
 
 - Backend codegen reads a resolver-free SDL module; Codegen CLI 8 on Node 26 bypasses path aliases and reports false success, so the CommonJS 5.x line stays pinned.
+
+## [2026-12-01] update | Bora Payout Details Rules Settled
+
+What changed:
+
+- Recorded the owner's correction: which payout fields each type needs, and that no `walletId` means no `PayoutDetails` (BCL holds the details in Flex). Removed the item from the BCL open list.
+
+Files touched:
+
+- `raw/sources/2026-12-01-bora-payout-details-rules-owner-correction.md`
+- `wiki/sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents stop listing omitted payout fields or a missing `PayoutDetails` as questions for BCL.
