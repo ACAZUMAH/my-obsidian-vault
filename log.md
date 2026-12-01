@@ -8712,3 +8712,18 @@ Files touched:
 Key result:
 
 - Foundry is multi-tenant with Imperium as first tenant; website and customer portal are separate apps; UK/GBP first; build starts with the backend foundation and the marketing website.
+
+## [2026-12-01] update | Foundry Backend Phase 1 Slice 1
+
+What changed:
+
+- Recorded Foundry's migrations runner, organization and client-app registry, `client` header resolution, the user's move of the env module and switch to a hosted development cluster.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
+Key result:
+
+- Imperium's organization and three client apps exist through migration `2026-12-01-imperium-organization-v1`; every app request now carries its tenant.
