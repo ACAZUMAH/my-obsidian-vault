@@ -38,8 +38,7 @@ Mirrors [[livelycura-backend|LivelyCura Backend]]: `src/graphql/<domain>` thin t
 
 ## Commands
 
-- `yarn dev`, `yarn build`, `yarn start`, `yarn generate`, `yarn typecheck`, `yarn lint`, `yarn format:check`, `yarn test:unit`, `yarn test:integration`.
-- Local MongoDB on port 27020: `docker-compose.db.yml`, or the `mongodb-memory-server` mongod binary from `node_modules/.cache` with `--dbpath ./mongo_database`.
+- `yarn dev` (runs `yarn migrate:dev` first), `yarn build`, `yarn start` (runs `yarn migrate` first), `yarn generate`, `yarn typecheck`, `yarn lint`, `yarn format:check`, `yarn test:unit`, `yarn test:integration`.
 
 ## Runtime/Deployment
 
