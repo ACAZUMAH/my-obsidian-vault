@@ -8675,3 +8675,19 @@ Files touched:
 Key result:
 
 - Agents know the review-account code is built and where to find it.
+
+## [2026-12-01] update | Bora Store Review Account Committed
+
+What changed:
+
+- Recorded that the store review account's fixed code was committed as `a607d70` and pushed to `feature/updates` at the owner's instruction; not deployed.
+
+Files touched:
+
+- `wiki/sources/bora-store-review-account.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Agents treat the review-account code as committed and pushed, awaiting deploy.
