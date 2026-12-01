@@ -8727,3 +8727,21 @@ Files touched:
 Key result:
 
 - Imperium's organization and three client apps exist through migration `2026-12-01-imperium-organization-v1`; every app request now carries its tenant.
+
+## [2026-12-01] update | Foundry Customer Authentication
+
+What changed:
+
+- Recorded the user's auth decisions (revocable sessions, Argon2id, Resend) and the built customer authentication slice.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-auth-decisions.md`
+- `wiki/sources/imperium-vault-guard-platform-brief.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/concepts/imperium-vault-guard-platform-architecture.md`
+- `log.md`
+
+Key result:
+
+- Customers register, verify by emailed code, sign in and hold rotating refresh sessions scoped to one organization; email needs Resend keys in `.env`.

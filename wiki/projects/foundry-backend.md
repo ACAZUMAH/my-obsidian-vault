@@ -52,13 +52,15 @@ Local development only. No Dockerfile, CI or deployment target yet.
 - `GET /health` and the `health` query share one service: `OK` only while MongoDB is connected, otherwise `DEGRADED` with HTTP 503.
 - The environment contract is Foundry's own `.env.default` (`NODE_ENV`, `PORT`, `MONGO_URL`, `JWT_SECRET_KEY`, `CORS_ALLOWED_ORIGINS`), validated in `src/common/config/env.ts` (moved there by the user, 2026-12-01) and read through `getEnv`. Never copy LivelyCura's variables; add a variable only with the Foundry feature that reads it. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 - Migrations live in `scripts/migrations`, are registered with immutable versioned ids, record a marker only after success, and run before the server in `yarn dev` and `yarn start` (LivelyCura runner). The first, `2026-12-01-imperium-organization-v1`, creates the Imperium organization (GB, GBP, Europe/London) and its client apps with insert-only upserts.
+- Customer authentication (user decisions, 2026-12-01): one global `User` per email with an Argon2id hash and a `CustomerProfile` per organization; email verification and password reset by emailed 6-digit code (HMAC-hashed, 15 minutes, 5 attempts) because no per-tenant portal URL exists; sessions are a 15-minute access JWT carrying user, session, organization and realm plus a refresh token stored hashed and rotated on every refresh, where reuse revokes the session and a password reset revokes all of the user's sessions. Customer operations require a customer-facing client, are rate-limited in memory by IP and email, and a token only works at the organization that issued it. Email goes through Resend under the organization's name; until `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` are set, email flows return 503 `SERVICE_UNAVAILABLE`. Source: [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]].
+- Client resolution is one aggregation (`$lookup`) per request: about 290 ms against the remote development cluster, a few milliseconds when co-located; no cache, so suspensions apply immediately.
 - Client identification: apps send `client: IMPERIUM_WEBSITE`, `IMPERIUM_CUSTOMER_PORTAL` or `IMPERIUM_ADMIN_PORTAL`. `verifyClient` resolves the key to an active app of an active organization and puts `clientApp` and `organization` on the request and the GraphQL HTTP and WebSocket contexts. No header is anonymous; an unknown or inactive client is a 401.
 - Shutdown mirrors LivelyCura: the signal handler logs and exits. Do not add an app-level stop or drain function. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 - Logging redacts sensitive keys, bearer tokens and JWTs on a copy, never mutating caller objects, and request logs omit query strings.
 
 ## Constraints
 
-- Phase 1 slice 1 (2026-12-01) added organizations, the client-app registry and migrations; users, authentication and business domains do not exist yet. `verifyToken` attaches only the token's user ID.
+- Phase 1 slices 1 and 2 (2026-12-01) added organizations, the client-app registry, migrations and customer authentication. Staff accounts, roles, MFA and business domains do not exist yet. Access tokens are not checked against the session store per request, so a revoked session's access token works until it expires (at most 15 minutes).
 - `MONGO_URL` must be a replica set for transactions. Development uses the user's hosted cluster (`foundry` database), set by the user on 2026-12-01; `docker-compose.db.yml` is standalone and cannot run transactions.
 
 ## Decisions And Rationale
@@ -68,6 +70,8 @@ Local development only. No Dockerfile, CI or deployment target yet.
 - Deny-by-default Shield chosen because a new project has no compatibility constraint, per the bootstrap manual.
 
 ## Verification Expectations
+
+Verified 2026-12-01 (slice 2): 35 unit and 42 integration tests covering registration, unverified sign-in refusal, wrong and reused codes, sign-in message parity, admin-client refusal, cross-organization token refusal (mutation-checked), refresh rotation and reuse revocation, sign-out, password reset revoking sessions, 503 without email configuration and rate limiting; live checks against the development server without sending email.
 
 Verified 2026-12-01 (slice 1): 25 unit and 24 integration tests (migration runner once-only and failure retry, idempotent seed that never overwrites edits, resolver for unknown/disabled/suspended cases, middleware and WebSocket context), live `yarn dev` against the hosted cluster (migration applied, three keys accepted over HTTP and WebSocket, unknown key 401), compiled `yarn migrate` rerun reports already applied. Client resolution costs two database round trips per request (about 600 ms against the remote development cluster); LivelyCura has no cache because its first-party apps are code constants.
 
@@ -88,4 +92,4 @@ High for the verified foundation; medium overall because the product scope and c
 ## Open Questions
 
 - Deployment target and hosting region.
-- Confirmation of the proposed session design (short access token plus rotating refresh session) and Argon2id hashing.
+- When a second tenant arrives: how an existing user from another organization joins (registration currently refuses any existing email).

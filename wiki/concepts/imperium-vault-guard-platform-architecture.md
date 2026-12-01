@@ -46,11 +46,11 @@ Purchases happen in the customer portal: the website shows catalogue and product
 - `ClientApp` registry: each request sends a `client` header resolving to an app kind (`WEBSITE`, `CUSTOMER_PORTAL`, `ADMIN_PORTAL`) and its organization. Unknown clients are refused. Registered web origins can feed CORS.
 - Platform operators (Foundry staff) use platform roles on `User`, separate from organization roles (LivelyCura platform-role pattern).
 
-#### Identity and sessions (proposed)
+#### Identity and sessions (built 2026-12-01 for customers)
 
 - One global `User` per email (LivelyCura "one account, many apps" pattern). Organization relationships are memberships: `CustomerProfile` (customer of an organization) and `Employee` (staff of an organization), each unique per user and organization.
-- Email and password per the brief: Argon2id hashing, email verification, password reset with single-use hashed tokens that revoke sessions, lockout and rate limits on auth operations.
-- Sessions: short-lived access JWT plus rotating opaque refresh token stored hashed in `Session` (user, organization, client app, realm, IP, user agent, expiry, revocation), with reuse detection. This departs from the family's 50-day JWT on purpose: a custody platform needs revocable sessions.
+- Email and password per the brief: Argon2id hashing (user decision), email verification and password reset by emailed 6-digit codes (no per-tenant link URL needed), resets revoke every session, rate limits on auth operations.
+- Sessions: short-lived access JWT plus rotating opaque refresh token stored hashed in `Session` (user, organization, client app, realm, IP, user agent, expiry, revocation), with reuse detection. This departs from the family's 50-day JWT on purpose, chosen by the user on 2026-12-01: a custody platform needs revocable sessions.
 - MFA: TOTP required for staff; optional for customers, with step-up for withdrawals and other sensitive changes. Recovery codes stored hashed.
 - Staff sign in only through the admin client; customers only through customer-facing clients.
 

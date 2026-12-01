@@ -6,6 +6,7 @@ updated: 2026-12-01
 tags: [imperium-vault-guard, foundry, product-brief, gold-trading, custody]
 sources:
   - ../../raw/sources/2026-12-01-imperium-vault-guard-platform-brief.md
+  - ../../raw/sources/2026-12-01-foundry-auth-decisions.md
 confidence: medium
 ---
 
@@ -14,6 +15,7 @@ confidence: medium
 ## Source
 
 - Raw file: [2026-12-01-imperium-vault-guard-platform-brief.md](../../raw/sources/2026-12-01-imperium-vault-guard-platform-brief.md)
+- Raw file: [2026-12-01-foundry-auth-decisions.md](../../raw/sources/2026-12-01-foundry-auth-decisions.md)
 - Date: 2026-12-01
 - Author: User (draft brief and architecture answers)
 - Ingested: 2026-12-01
@@ -26,6 +28,7 @@ confidence: medium
 - The brief is a draft. It forbids assuming business rules the company has not confirmed, fabricating gold prices, fake transactions, mock payment success and frontend-only permission checks.
 - User answers: Foundry is multi-tenant; the website is a separate app from the customer portal; the customer portal is rebuilt in place; the first market is the United Kingdom in GBP.
 - The user chose to start with the backend and the marketing website.
+- Auth decisions: revocable sessions (15-minute access token, rotating hashed refresh token) instead of LivelyCura's 50-day JWT, Argon2id instead of bcrypt, Resend for email.
 
 ## Useful Details
 
