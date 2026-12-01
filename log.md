@@ -8642,3 +8642,20 @@ Files touched:
 Key result:
 
 - Agents build the review account on source constants and never propose environment variables for it.
+
+## [2026-12-01] update | Foundry Backend Environment Contract
+
+What changed:
+
+- Recorded that Foundry's environment contract is its own `.env.default`; LivelyCura's variables are not copied.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-backend-env-contract-decision.md`
+- `wiki/sources/foundry-backend-bootstrap-directive.md`
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
+Key result:
+
+- Foundry reads only `NODE_ENV`, `PORT`, `MONGO_URL`, `JWT_SECRET_KEY` and `CORS_ALLOWED_ORIGINS`; new variables arrive with the feature that reads them.

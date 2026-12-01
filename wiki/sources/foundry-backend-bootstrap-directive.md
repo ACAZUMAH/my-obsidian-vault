@@ -7,6 +7,7 @@ tags: [foundry, backend, project-bootstrap, graphql-codegen]
 sources:
   - ../../raw/sources/2026-12-01-foundry-backend-bootstrap-directive.md
   - ../../raw/sources/2026-12-01-foundry-backend-shutdown-correction.md
+  - ../../raw/sources/2026-12-01-foundry-backend-env-contract-decision.md
 confidence: high
 ---
 
@@ -16,6 +17,7 @@ confidence: high
 
 - Raw file: [2026-12-01-foundry-backend-bootstrap-directive.md](../../raw/sources/2026-12-01-foundry-backend-bootstrap-directive.md)
 - Raw file: [2026-12-01-foundry-backend-shutdown-correction.md](../../raw/sources/2026-12-01-foundry-backend-shutdown-correction.md)
+- Raw file: [2026-12-01-foundry-backend-env-contract-decision.md](../../raw/sources/2026-12-01-foundry-backend-env-contract-decision.md)
 - Date: 2026-12-01
 - Author: User (request); agent (observed tooling behavior)
 - Ingested: 2026-12-01
@@ -26,6 +28,7 @@ confidence: high
 - The backend must be started with the vault's established backend bootstrap procedure before any domain work; the user explains the product scope afterwards.
 - GraphQL Codegen CLI 8 on Node 26 loads a TypeScript schema file through native ESM, bypassing `ts-node`/`tsconfig-paths`, and reports success while writing nothing.
 - User correction: an app-level stop function is not necessary. Shutdown mirrors LivelyCura, where the signal handler logs and exits.
+- User instruction: do not copy LivelyCura's environment variables; Foundry's own `.env.default` is the environment contract.
 - Codegen that loads the runtime schema (resolvers and services) cannot run on a fresh clone when services import generated enums.
 
 ## Useful Details
