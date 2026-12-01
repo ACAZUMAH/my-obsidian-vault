@@ -8569,3 +8569,22 @@ Files touched:
 Key result:
 
 - Withdrawals go to `/api/partner/postdata`, not `addcicashwithdrawal_bcl`; values are XML-escaped; BCL's response shape and acceptance of omitted payout fields are still unconfirmed.
+
+## [2026-12-01] ingest | Foundry Backend Bootstrap
+
+What changed:
+
+- Recorded the Foundry Backend directive (general multi-client backend modelled on LivelyCura), its verified foundation, and the GraphQL Codegen bootstrap lesson.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-backend-bootstrap-directive.md`
+- `wiki/sources/foundry-backend-bootstrap-directive.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/syntheses/new-project-bootstrap-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Backend codegen reads a resolver-free SDL module; Codegen CLI 8 on Node 26 bypasses path aliases and reports false success, so the CommonJS 5.x line stays pinned.
