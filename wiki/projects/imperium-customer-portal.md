@@ -1,0 +1,75 @@
+---
+type: project
+status: active
+created: 2026-12-01
+updated: 2026-12-01
+tags: [project, imperium-vault-guard, customer-portal, frontend, react]
+sources:
+  - ../sources/imperium-vault-guard-platform-brief.md
+confidence: medium
+---
+
+# Imperium Customer Portal
+
+## Summary
+
+The signed-in customer application of [[imperium-vault-guard|Imperium Vault Guard]]. Today it is the prototype behind the live imperiumvaultguard.com; it is to be rebuilt in place on the family web stack against [[foundry-backend|Foundry Backend]].
+
+## Purpose
+
+After the rebuild: sign-up and sign-in, KYC, cart and checkout, purchases, stored assets, deposit requests, storage agreements, billing and invoices, payments, withdrawals, notifications and support.
+
+## Stack
+
+Current (2026-12-01): Vite 6, React 18, TypeScript 5.6, Mantine 7, Redux Toolkit with redux-persist, React Router 7, Supabase client; Apollo Client and Sanity installed but unused. Yarn. Build output goes to `../live`. Package name is still `findjobs`.
+
+## Architecture
+
+Current: feature folders directly under `src` (`home`, `buy`, `cart`, `deposit`, `payment`, `billing`, `tracking`, `contacts`, `about`, `user`, `login`), with hooks calling Supabase tables from the browser and client-side route protection.
+
+## Folder Ownership
+
+To be re-established by the rebuild following the family web baseline.
+
+## Commands
+
+Current: `yarn dev`, `yarn build`, `yarn lint`, `yarn preview`.
+
+## Runtime/Deployment
+
+Current site serves imperiumvaultguard.com; hosting details not inspected.
+
+## Durable Conventions
+
+- Rebuild in place on a branch in the same repository (user decision, 2026-12-01). Keep the crest logo, product and vault photography and the dark-vault-and-gold direction; drop the Supabase data code.
+- The public marketing site moves to a separate website application.
+
+## Constraints
+
+- The current browser-side data access and payment handling are unsafe and must not be reused. Specifics were reported to the user directly and are withheld from this public vault until remediated.
+- Products and prices are hardcoded test data; site statistics and testimonials are unverified.
+
+## Decisions And Rationale
+
+See [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]].
+
+## Verification Expectations
+
+After the rebuild: generation, type check, lint, tests, build, and real-browser checks of each flow against the backend.
+
+## Evidence
+
+- Repository inspection on 2026-12-01 (remote `vault`, first commit 2025-09-06) and [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]].
+
+## Contradictions
+
+- None recorded.
+
+## Confidence
+
+High for the current-state inventory; medium for the rebuild plan.
+
+## Open Questions
+
+- Must existing Supabase customer, billing or appointment data be migrated?
+- Rebuild branch name and cut-over plan for the live domain.

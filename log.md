@@ -8691,3 +8691,24 @@ Files touched:
 Key result:
 
 - Agents treat the review-account code as committed and pushed, awaiting deploy.
+
+## [2026-12-01] ingest | Imperium Vault Guard Platform Brief
+
+What changed:
+
+- Ingested the draft Imperium Vault Guard brief with the user's architecture decisions and created the project hub, architecture and build plan, and the existing customer-portal assessment.
+
+Files touched:
+
+- `raw/sources/2026-12-01-imperium-vault-guard-platform-brief.md`
+- `wiki/sources/imperium-vault-guard-platform-brief.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/concepts/imperium-vault-guard-platform-architecture.md`
+- `wiki/projects/foundry-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Foundry is multi-tenant with Imperium as first tenant; website and customer portal are separate apps; UK/GBP first; build starts with the backend foundation and the marketing website.
