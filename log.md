@@ -8606,3 +8606,21 @@ Files touched:
 Key result:
 
 - Agents stop listing omitted payout fields or a missing `PayoutDetails` as questions for BCL.
+
+## [2026-12-01] update | Foundry Backend Shutdown Correction
+
+What changed:
+
+- Recorded the user's correction that backend bootstraps need no app-level stop function; shutdown logs and exits like LivelyCura.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-backend-shutdown-correction.md`
+- `wiki/sources/foundry-backend-bootstrap-directive.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/syntheses/new-project-bootstrap-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Signal handlers in new backends log and exit; Apollo's own drain plugins stay inside the GraphQL server factory as in the reference.

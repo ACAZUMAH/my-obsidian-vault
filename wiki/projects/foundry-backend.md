@@ -29,7 +29,7 @@ Provide one API and domain runtime for several client applications. Which client
 
 ## Architecture
 
-`src/main.ts` loads dotenv, validates the whole environment with `loadEnv()`, starts the app, and handles SIGINT/SIGTERM with a bounded graceful stop. `src/app.ts` connects MongoDB before anything listens, then mounts middlewares, REST routes, GraphQL over HTTP and WebSocket, the 404 handler and the error handler, and returns `stopApp` (Apollo drain, WebSocket dispose, Mongo disconnect). Express, Apollo, graphql-ws, subscription context and GraphQL error formatting have separate factories in `src/servers`.
+`src/main.ts` loads dotenv, validates the whole environment with `loadEnv()`, starts the app, and on SIGINT/SIGTERM logs and exits, as LivelyCura does. `src/app.ts` connects MongoDB before anything listens, then mounts middlewares, REST routes, GraphQL over HTTP and WebSocket, the 404 handler and the error handler, and returns the listening HTTP server. There is no app-level stop function (user correction, 2026-12-01). Express, Apollo, graphql-ws, subscription context and GraphQL error formatting have separate factories in `src/servers`.
 
 ## Folder Ownership
 
@@ -49,6 +49,7 @@ Local development only. No Dockerfile, CI or deployment target yet.
 - Codegen reads `src/graphql/typeDefs.ts`, a resolver-free SDL module; domains add their `typeDefs.ts` there directly, never through an index that loads resolvers.
 - Shield is deny-by-default on Query, Mutation and Subscription through `"*": deny`, with `fallbackRule: allow` for object fields reachable only through permitted roots. Refusals return 401 signed out and 403 signed in.
 - `GET /health` and the `health` query share one service: `OK` only while MongoDB is connected, otherwise `DEGRADED` with HTTP 503.
+- Shutdown mirrors LivelyCura: the signal handler logs and exits. Do not add an app-level stop or drain function. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 - Logging redacts sensitive keys, bearer tokens and JWTs on a copy, never mutating caller objects, and request logs omit query strings.
 
 ## Constraints
@@ -63,7 +64,7 @@ Local development only. No Dockerfile, CI or deployment target yet.
 
 ## Verification Expectations
 
-Verified 2026-12-01: codegen, type check, ESLint, Prettier, 25 unit tests, 8 integration tests (REST and GraphQL health, Shield 401/403, invalid token, 404, graphql-ws execution, graceful stop), production build, live `yarn dev` against a real local MongoDB, built-server SIGTERM drain (exit 0), invalid environment and unreachable database fail-fast (exit 1, never listens).
+Verified 2026-12-01: codegen, type check, ESLint, Prettier, 25 unit tests, 7 integration tests (REST and GraphQL health, Shield 401/403, invalid token, 404, graphql-ws execution), production build, live `yarn dev` against a real local MongoDB, built-server SIGTERM log-and-exit (exit 0), invalid environment and unreachable database fail-fast (exit 1, never listens).
 
 ## Evidence
 

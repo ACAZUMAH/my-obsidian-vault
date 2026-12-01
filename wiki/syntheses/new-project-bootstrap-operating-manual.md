@@ -107,7 +107,7 @@ This manual captures conventions verified from representative LivelyCura, CompFl
 
 Before business features, every project should promise a small observable baseline:
 
-- Backend: process starts, database policy is explicit, `/health` responds, GraphQL accepts a basic operation, subscriptions initialize, errors are formatted, and shutdown behavior is defined.
+- Backend: process starts, database policy is explicit, `/health` responds, GraphQL accepts a basic operation, subscriptions initialize, errors are formatted, and shutdown behavior is defined. Shutdown mirrors LivelyCura: `main.ts` logs and exits on SIGINT/SIGTERM; do not add an app-level stop or drain function (user correction, 2026-12-01, [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]]).
 - Web/admin: providers initialize, root route renders, Apollo and Redux are wired, generated GraphQL types exist, theme/styles load, and browser console is clean.
 - Mobile: Expo starts, navigation renders, theme/safe-area behavior works, auth persistence is wired, and native type/export verification passes.
 
