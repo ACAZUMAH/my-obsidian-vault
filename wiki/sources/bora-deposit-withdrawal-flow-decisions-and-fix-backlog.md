@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-11-21
-updated: 2026-11-24
+updated: 2026-12-01
 tags: [bora-capital, backend, mobile, payments, paystack, bcl, withdrawals, notifications, security]
 sources:
   - ../../raw/sources/2026-11-21-bora-deposit-withdrawal-flow-decisions-and-fix-backlog.md
@@ -31,6 +31,7 @@ sources:
   - ../../raw/sources/2026-11-24-bora-bcl-production-live-and-payout-fields-request.md
   - ../../raw/sources/2026-11-24-bora-withdrawal-payouts-built.md
   - ../../raw/sources/2026-11-24-bora-withdrawal-reason-comment.md
+  - ../../raw/sources/2026-12-01-bora-bcl-withdrawal-postdata-contract.md
 source_date: 2026-11-21
 ingested: 2026-11-21
 confidence: high
@@ -66,6 +67,7 @@ confidence: high
 - Raw file: [BCL live in production, payout field names requested](../../raw/sources/2026-11-24-bora-bcl-production-live-and-payout-fields-request.md) (owner statement, paraphrased BCL chat and agent mapping, 2026-11-24)
 - Raw file: [Withdrawal payouts built](../../raw/sources/2026-11-24-bora-withdrawal-payouts-built.md) (owner decisions, production bank-list check and repository change, 2026-11-24)
 - Raw file: [Optional withdrawal reason](../../raw/sources/2026-11-24-bora-withdrawal-reason-comment.md) (owner decision and repository change, 2026-11-24)
+- Raw file: [BCL withdrawal moved to postdata](../../raw/sources/2026-12-01-bora-bcl-withdrawal-postdata-contract.md) (owner message with BCL's request sample, and repository change, 2026-12-01)
 - Date: 2026-11-19 to 2026-11-21
 - Author: Direct user (repository owner) statements in a Claude Code session; repository facts from a read-only, double-checked review of the backend, mobile app and admin portal on 2026-11-20/21
 - Ingested: 2026-11-21
@@ -144,7 +146,7 @@ confidence: high
 - Supersedes the backend page's "deposit initialization must always route through the real configured subaccount with the subaccount as fee bearer". The customer now bears the fee; the subaccount routing itself stays.
 - Supersedes the 2026-08-28 choice to send the withdrawal `TransactionDate` as `YYYY-MM-DD`; the owner approved BCL's `DD MMM YYYY`, built on 2026-11-21 (uncommitted; [evidence](../../raw/sources/2026-11-21-bora-a6-withdrawal-date-implementation.md)). Withdrawal records saved before it keep `YYYY-MM-DD` dates; nothing reads the field.
 - Supersedes the backend page's "Separate signup channel codes prove ownership of both registered contacts". The owner chose one shared code on 2026-11-19.
-- The BCL flow document lists a "Payout account" field that BCL's API does not yet accept; it depends on BCL adding the fields. Update 2026-11-24: BCL enabled production deposits and withdrawals, agreed to add payout fields, and asked what Bora calls them. The agent proposed `PayoutType`, `PayoutAccountName`, `PayoutAccountNumber`, `PayoutBankID`, `PayoutBankName`, `PayoutNetwork` (not yet approved). Bora cannot send a bank payout yet: bank wallets keep only the last 4 digits, the holder name is a nickname, and `BankID` is not stored ([evidence](../../raw/sources/2026-11-24-bora-bcl-production-live-and-payout-fields-request.md)). Built the same day as `4310bb5`, pushed ([evidence](../../raw/sources/2026-11-24-bora-withdrawal-payouts-built.md)). BCL's bank list has no `BankCode`, so banks go by `BankID`. No payout account name is sent and no name check is made (owner). `PayoutNetwork` is `MTN`, `TELECEL` or `AT`. Production `fetchbanks` returns `{}`, and BCL must load it.
+- The BCL flow document lists a "Payout account" field that BCL's API does not yet accept; it depends on BCL adding the fields. Update 2026-11-24: BCL enabled production deposits and withdrawals, agreed to add payout fields, and asked what Bora calls them. The agent proposed `PayoutType`, `PayoutAccountName`, `PayoutAccountNumber`, `PayoutBankID`, `PayoutBankName`, `PayoutNetwork` (not yet approved). Bora cannot send a bank payout yet: bank wallets keep only the last 4 digits, the holder name is a nickname, and `BankID` is not stored ([evidence](../../raw/sources/2026-11-24-bora-bcl-production-live-and-payout-fields-request.md)). Built the same day as `4310bb5`, pushed ([evidence](../../raw/sources/2026-11-24-bora-withdrawal-payouts-built.md)). BCL's bank list has no `BankCode`, so banks go by `BankID`. No payout account name is sent and no name check is made (owner). `PayoutNetwork` is `MTN`, `TELECEL` or `AT`. Production `fetchbanks` returns `{}`, and BCL must load it. Update 2026-12-01: BCL delivered the payout fields in a new contract, `POST /api/partner/postdata` with `RequestID` `WithdrawalRequest` and the fields as XML in `xmlDetail`, payout fields inside `<PayoutDetails>`; it replaces `addcicashwithdrawal_bcl`. Built and pushed as `5c759b4`: values XML-escaped, the other payout type's fields left out, no `PayoutDetails` when no account was chosen, response handling unchanged ([evidence](../../raw/sources/2026-12-01-bora-bcl-withdrawal-postdata-contract.md)).
 
 ## Open Questions
 

@@ -8551,3 +8551,21 @@ Files touched:
 Key result:
 
 - The next agent attaches the multi-branch plan to first messages and keeps it general (no client names, no price figures).
+
+## [2026-12-01] update | Bora BCL Withdrawal Postdata Contract
+
+What changed:
+
+- Recorded BCL's new withdrawal contract (postdata `WithdrawalRequest` with an XML `xmlDetail` and `PayoutDetails`) and the backend change that uses it.
+
+Files touched:
+
+- `raw/sources/2026-12-01-bora-bcl-withdrawal-postdata-contract.md`
+- `wiki/sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Withdrawals go to `/api/partner/postdata`, not `addcicashwithdrawal_bcl`; values are XML-escaped; BCL's response shape and acceptance of omitted payout fields are still unconfirmed.
