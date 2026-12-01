@@ -6,6 +6,7 @@ updated: 2026-12-01
 tags: [imperium-vault-guard, foundry, architecture, custody, gold-trading, billing, multi-tenant]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
+  - ../sources/foundry-livelycura-structure-correction.md
 confidence: medium
 ---
 
@@ -33,7 +34,7 @@ Independent folders with their own Yarn lifecycles; no monorepo.
 | Foundry Backend | `Foundry-Backend` | Multi-tenant GraphQL API, database, auth, business logic, jobs, webhooks |
 | Public website | `Imperium-website` (proposed name, not yet created) | Marketing pages, marketplace browsing, contact and appointment requests, links to sign-up |
 | Customer portal | `Imperium-customer-portal` (rebuilt in place) | Sign-up/sign-in, KYC, cart and checkout, assets, deposits, agreements, billing, withdrawals, notifications, support |
-| Admin portal | `Imperium-admin-portal` | Staff operations, permissions, reports, settings |
+| Admin portal | `Imperium-admin-portal` | The platform's shared multi-tenant admin portal: each organization's staff operations, permissions, reports and settings |
 
 Purchases happen in the customer portal: the website shows catalogue and product detail and hands "Buy" to the portal, where identity, KYC gates and payment live. Web apps follow the family web baseline (Vite, React, Mantine, Apollo Client, Redux Toolkit, React Router, GraphQL Codegen). Website SEO approach (LivelyCura-style crawler SSR versus prerendering) is decided when the website is scaffolded.
 
@@ -43,16 +44,16 @@ Purchases happen in the customer portal: the website shows catalogue and product
 
 - `Organization` is the tenant; Imperium Vault Guard is the first. It carries country (GB), currency (GBP), time zone (Europe/London), status and settings.
 - Every business record carries `organizationId`; every tenant query filters it (LivelyCura multi-tenant scoping rule). Cross-organization reads are impossible through services.
-- `ClientApp` registry: each request sends a `client` header resolving to an app kind (`WEBSITE`, `CUSTOMER_PORTAL`, `ADMIN_PORTAL`) and its organization. Unknown clients are refused. Registered web origins can feed CORS.
+- Apps: each request sends a `client` header. An organization's registered apps (`WEBSITE`, `CUSTOMER_PORTAL`, in `clientapps`) resolve to that organization; the shared admin portal is the built-in `ADMIN_PORTAL` constant and names no organization (staff pick the organization per operation). Unknown clients are refused. Built 2026-12-01.
 - Platform operators (Foundry staff) use platform roles on `User`, separate from organization roles (LivelyCura platform-role pattern).
 
-#### Identity and sessions (built 2026-12-01 for customers)
+#### Identity and sessions (built 2026-12-01)
 
-- One global `User` per email (LivelyCura "one account, many apps" pattern). Organization relationships are memberships: `CustomerProfile` (customer of an organization) and `Employee` (staff of an organization), each unique per user and organization.
+- One global `User` per email in the `users` domain (LivelyCura "one account, many apps" pattern). A tenant's customer is a CRM record (`crm/customers`, `upsertCustomer`) created on the first business action at that organization, never at signup; staff are employees (later slice). Built 2026-12-01 after the user's correction; the earlier `CustomerProfile` design was dropped.
 - Email and password per the brief: Argon2id hashing (user decision), email verification and password reset by emailed 6-digit codes (no per-tenant link URL needed), resets revoke every session, rate limits on auth operations.
 - Sessions: short-lived access JWT plus rotating opaque refresh token stored hashed in `Session` (user, organization, client app, realm, IP, user agent, expiry, revocation), with reuse detection. This departs from the family's 50-day JWT on purpose, chosen by the user on 2026-12-01: a custody platform needs revocable sessions.
 - MFA: TOTP required for staff; optional for customers, with step-up for withdrawals and other sensitive changes. Recovery codes stored hashed.
-- Staff sign in only through the admin client; customers only through customer-facing clients.
+- Login follows LivelyCura's flow with a password: `loginWithEmail(email, password)` emails a code and `completeLoginWithToken(email, token)` returns `Authenticated`. Customers sign up only through customer-facing apps; staff will sign in through the shared admin portal once employees exist.
 
 #### Authorization
 
@@ -88,7 +89,7 @@ Every entity below carries `organizationId`, timestamps and soft-archive metadat
 
 - `Organization`; `ClientApp` (key, kind, organization, origins).
 - `User` (email unique, password hash, email verified at, MFA secret encrypted, platform roles); `Session`; `EmailVerificationToken` / `PasswordResetToken` (hashed, single use).
-- `CustomerProfile` (user, legal name, date of birth, phone, address, KYC status snapshot); unique `(organizationId, userId)`.
+- `Customer` (`crm/customers`: organization, user, names, email, phone; KYC fields to come) created by `upsertCustomer`.
 - `Employee` (user, job title, status, role IDs); `Role` (name, permission keys, system flag).
 
 #### KYC
@@ -140,7 +141,7 @@ Every entity below carries `organizationId`, timestamps and soft-archive metadat
 
 ### Module Breakdown
 
-- Backend domains (`src/graphql|services|models/<domain>`): organizations, clientApps, auth, users, customers, employees, access, kyc, catalog, pricing, inventory, commerce, vaults, custody, deposits, agreements, billing, payments, withdrawals, deliveries, engagement (appointments, enquiries, support), notifications, uploads, audit, settings, reports.
+- Backend domains (`src/graphql|services|models/<domain>`): organizations, clientApps, auth, users, crm (customers), employees, access, kyc, catalog, pricing, inventory, commerce, vaults, custody, deposits, agreements, billing, payments, withdrawals, deliveries, engagement (appointments, enquiries, support), notifications, uploads, audit, settings, reports.
 - Website: home, about, services, gold trading, vault storage, safe deposit boxes, secure delivery and collection, marketplace (list, filter, detail), FAQ, contact and appointments, legal pages, delivery tracking.
 - Customer portal: auth (sign-up, verify email, sign-in, reset, MFA), overview, profile and security, KYC, cart and checkout, purchases, assets and asset detail, vaults, deposits, agreements, billing and invoices, payments, withdrawals, transactions, notifications, support.
 - Admin portal: dashboard analytics, customers, KYC review, products, inventory, pricing, orders, facilities, storage units, deposits, custody, agreements, recurring billing, invoices, payments and reconciliation, withdrawals and approvals, deliveries, employees, roles and permissions, reports, notification templates, settings, audit log.

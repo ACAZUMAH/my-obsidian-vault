@@ -8745,3 +8745,24 @@ Files touched:
 Key result:
 
 - Customers register, verify by emailed code, sign in and hold rotating refresh sessions scoped to one organization; email needs Resend keys in `.env`.
+
+## [2026-12-01] ingest | Foundry LivelyCura Structure Correction
+
+What changed:
+
+- Recorded the user's correction and answers, and rewrote the Foundry page around the LivelyCura layout: users, auth, crm/customers, notifications/emails, tenant-neutral platform, shared admin portal.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-livelycura-structure-correction.md`
+- `wiki/sources/foundry-livelycura-structure-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/concepts/imperium-vault-guard-platform-architecture.md`
+- `wiki/syntheses/new-project-bootstrap-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Map a named reference backend's domain ownership before creating domains; Foundry now mirrors LivelyCura's structure without tenant names, verified by 102 tests and an adversarial review.

@@ -31,6 +31,7 @@ sources:
   - ../sources/compflow-proper-stack-hermes-continuations.md
   - ../sources/compflow-backend-auth-hermes-continuations.md
   - ../sources/foundry-backend-bootstrap-directive.md
+  - ../sources/foundry-livelycura-structure-correction.md
 confidence: medium
 ---
 
@@ -78,6 +79,7 @@ This manual captures conventions verified from representative LivelyCura, CompFl
 - Shared frontend appearance establishes one accessible System/Dark/Light state across authentication, discovery, and application shells; decorative transitions preserve readability and honor reduced-motion preferences.
 - Retryable create operations distinguish an in-flight UI lock from request idempotency. The idempotency key remains stable for the same semantic payload and rotates when meaningful input changes or the operation completes.
 - A generation script is not proof of generated-contract readiness. Verify that its config exists, its schema path resolves, and its output ownership matches the consuming application.
+- When the user names a reference backend, map its domain ownership before creating domains: accounts belong where the reference keeps them (LivelyCura: `users`, with a tenant's customer in `crm/customers`), email under `notifications/emails`, and auth through the reference's operations. Mirror structure and conventions, not every feature. A general multi-tenant platform never names a tenant in code, constants, migrations, docs or tests. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
 - Point backend GraphQL Codegen at a resolver-free SDL module, not the runtime schema: when services import generated enums, a runtime-schema source cannot generate on a fresh clone. On Node 26, `@graphql-codegen/cli` 8 loads a `.ts` schema through native ESM, bypassing `ts-node` and `tsconfig-paths`, and reports success while writing nothing; pin the CommonJS 5.x line used by the reference and confirm the output file exists. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 
 - A scaffold is not complete until install, generation, type checking, tests, build, startup, and real endpoint/page checks have been attempted and accurately reported.
@@ -704,6 +706,7 @@ Do not add these without project evidence or explicit scope:
 - [[../sources/hermes-vault-infrastructure-continuation-batch-2|Hermes Vault Infrastructure Continuation — Batch 2]]
 - [[../sources/graphql-product-bora-paystack-hermes-chain|GraphQL Product And Bora Paystack Hermes Chain]]
 - [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]]
+- [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]]
 - Live representative project manifests and startup/source layouts inspected on 2026-07-21 under `/Users/acazumah/Documents/LivelyCura`, `/Users/acazumah/Documents/compFlow`, `/Users/acazumah/Documents/C.E.Q.A`, and `/Users/acazumah/Documents/Portfolio`.
 - Coder-profile `project-scaffolding-workflows` skill and linked correction references inspected on 2026-07-21.
 

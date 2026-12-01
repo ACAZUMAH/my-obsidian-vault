@@ -7,6 +7,7 @@ tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
   - ../sources/imperium-vault-guard-platform-brief.md
+  - ../sources/foundry-livelycura-structure-correction.md
 confidence: medium
 ---
 
@@ -14,27 +15,33 @@ confidence: medium
 
 ## Summary
 
-Multi-tenant TypeScript backend modelled on the LivelyCura backend. Its first tenant is [[imperium-vault-guard|Imperium Vault Guard]], whose website, customer portal and admin portal are its first clients. Foundation only as of 2026-12-01.
+General multi-tenant TypeScript backend that mirrors the LivelyCura backend's structure, naming and flows without copying every LivelyCura feature. Organizations are tenants. Platform code never names a tenant; [[imperium-vault-guard|Imperium Vault Guard]] is the first organization that uses it.
 
 ## Purpose
 
-Provide one API and domain runtime for several organizations and their client applications. Target design: [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]].
+One API and domain runtime for many organizations: each registers its own customer-facing apps (website, customer portal), and one built-in admin portal serves every organization's staff (user topology, 2026-12-01).
 
 ## Stack
 
 - Node `>=26.12.1 <27`, Yarn 1, TypeScript 6 (TypeScript 7 lacks the compiler API that `ts-node` and codegen use).
-- Express 5, Apollo Server 5 via `@as-integrations/express5` (Apollo Server 4 is end-of-life), GraphQL 16 (Shield and graphql-middleware do not support 17), graphql-ws on `/graphql`.
-- MongoDB/Mongoose 8 (kept on the LivelyCura major for model-pattern compatibility), GraphQL Shield, zod environment and input validation, Winston, JWT (HS256 pinned).
-- Vitest 4 unit and integration suites; integration uses an in-memory MongoDB replica set.
+- Express 5, Apollo Server 5 via `@as-integrations/express5` (Apollo Server 4 is end-of-life), GraphQL 16 (Shield and graphql-middleware do not support 17), graphql-ws on `/graphql` (subscriptions only).
+- MongoDB/Mongoose 8, GraphQL Shield, graphql-rate-limit, zod, Winston, Resend, `@node-rs/argon2`, JWT (HS256 pinned).
+- Vitest 4 unit and integration suites; integration uses an in-memory MongoDB replica set and creates its own test organizations.
 - GraphQL Codegen CLI 5.0.5 with typescript 4.1.5 and typescript-resolvers 4.4.4 (pinned, see Decisions).
 
 ## Architecture
 
-`src/main.ts` loads dotenv, validates the whole environment with `loadEnv()`, starts the app, and on SIGINT/SIGTERM logs and exits, as LivelyCura does. `src/app.ts` connects MongoDB before anything listens, then mounts middlewares, REST routes, GraphQL over HTTP and WebSocket, the 404 handler and the error handler, and returns the listening HTTP server. There is no app-level stop function (user correction, 2026-12-01). Express, Apollo, graphql-ws, subscription context and GraphQL error formatting have separate factories in `src/servers`.
+`src/main.ts` loads dotenv, validates the environment with `loadEnv()`, starts the app, and on SIGINT/SIGTERM logs and exits as LivelyCura does. `src/app.ts` connects MongoDB before anything listens, then mounts `logResponseTime`, `verifyToken` and `verifyClient`, REST routes, GraphQL over HTTP and WebSocket, the 404 handler and the error handler. Request context carries `user` (loaded by `loadSignedInUser`), `sessionId`, `clientApp` and, for an organization's app, `organization`.
 
 ## Folder Ownership
 
-Mirrors [[livelycura-backend|LivelyCura Backend]]: `src/graphql/<domain>` thin typeDefs/resolvers, `src/services/<domain>` one action per file, `src/models/<domain>`, `src/dataloaders`, `src/routes`, `src/middlewares`, `src/logger`, types in `src/common/interfaces`, enums in `src/common/enums`, generated types in `src/common/interfaces/graphql/graphql.ts`. Repository rules live in its `AGENTS.md`.
+Mirrors [[livelycura-backend|LivelyCura Backend]]:
+
+- `src/graphql/<domain>/{index,typeDefs,resolvers}.ts` exporting `<domain>TypeDefs`/`<domain>Resolvers`; root types only in `general/typeDefs.ts`, domains use `extend type`.
+- `src/services/<domain>` one action per file with an `index.ts` barrel; `src/models/<domain>/index.ts` holds the main model.
+- `src/common/interfaces/<domain>/` folders with an `index.ts`, all re-exported by `src/common/interfaces/index.ts`; generated types through `src/common/interfaces/graphql`.
+- Shield in `src/graphql/shield/{general,auth,users,health}`; shared rules `isAuthenticated`, `hasClientApp`, `rateLimitRule`, `accountRateLimitRule`.
+- Domains now: `users`, `auth`, `crm/customers`, `notifications/emails` (with `templates`), `clientApps`, `organizations`, `health`. Repository rules live in its `AGENTS.md`.
 
 ## Commands
 
@@ -42,44 +49,43 @@ Mirrors [[livelycura-backend|LivelyCura Backend]]: `src/graphql/<domain>` thin t
 
 ## Runtime/Deployment
 
-Local development only. No Dockerfile, CI or deployment target yet.
+Local development against the user's hosted cluster (`foundry` database). No Dockerfile, CI or deployment target yet.
 
 ## Durable Conventions
 
-- Multi-tenant: every business record carries `organizationId`; client apps identify themselves with the `client` header and resolve to an organization (user decision, 2026-12-01). Source: [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]].
-- Codegen reads `src/graphql/typeDefs.ts`, a resolver-free SDL module; domains add their `typeDefs.ts` there directly, never through an index that loads resolvers.
-- Shield is deny-by-default on Query, Mutation and Subscription through `"*": deny`, with `fallbackRule: allow` for object fields reachable only through permitted roots. Refusals return 401 signed out and 403 signed in.
-- `GET /health` and the `health` query share one service: `OK` only while MongoDB is connected, otherwise `DEGRADED` with HTTP 503.
-- The environment contract is Foundry's own `.env.default` (`NODE_ENV`, `PORT`, `MONGO_URL`, `JWT_SECRET_KEY`, `CORS_ALLOWED_ORIGINS`), validated in `src/common/config/env.ts` (moved there by the user, 2026-12-01) and read through `getEnv`. Never copy LivelyCura's variables; add a variable only with the Foundry feature that reads it. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
-- Migrations live in `scripts/migrations`, are registered with immutable versioned ids, record a marker only after success, and run before the server in `yarn dev` and `yarn start` (LivelyCura runner). The first, `2026-12-01-imperium-organization-v1`, creates the Imperium organization (GB, GBP, Europe/London) and its client apps with insert-only upserts.
-- Customer authentication (user decisions, 2026-12-01): one global `User` per email with an Argon2id hash and a `CustomerProfile` per organization; email verification and password reset by emailed 6-digit code (HMAC-hashed, 15 minutes, 5 attempts) because no per-tenant portal URL exists; sessions are a 15-minute access JWT carrying user, session, organization and realm plus a refresh token stored hashed and rotated on every refresh, where reuse revokes the session and a password reset revokes all of the user's sessions. Customer operations require a customer-facing client, are rate-limited in memory by IP and email, and a token only works at the organization that issued it. Email goes through Resend under the organization's name; until `RESEND_API_KEY` and `EMAIL_FROM_ADDRESS` are set, email flows return 503 `SERVICE_UNAVAILABLE`. Source: [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]].
-- Client resolution is one aggregation (`$lookup`) per request: about 290 ms against the remote development cluster, a few milliseconds when co-located; no cache, so suspensions apply immediately.
-- Client identification: apps send `client: IMPERIUM_WEBSITE`, `IMPERIUM_CUSTOMER_PORTAL` or `IMPERIUM_ADMIN_PORTAL`. `verifyClient` resolves the key to an active app of an active organization and puts `clientApp` and `organization` on the request and the GraphQL HTTP and WebSocket contexts. No header is anonymous; an unknown or inactive client is a 401.
-- Shutdown mirrors LivelyCura: the signal handler logs and exits. Do not add an app-level stop or drain function. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
-- Logging redacts sensitive keys, bearer tokens and JWTs on a copy, never mutating caller objects, and request logs omit query strings.
+- Mirror LivelyCura's domain layout, file naming and flows, not every feature; never invent a parallel domain (`customers`, `email`) where LivelyCura has one (`users` + `crm/customers`, `notifications/emails`). Platform code, constants, migrations, docs and tests never name a tenant; tests create their own organizations. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- Users: one global `User` per email (Argon2id `passwordHash`, `emailVerifiedAt`, names, `disabled`); `getUserByEmail`, `getUserById`, `getUserPasswordHash`, atomic `upsertUser` keyed on email that never overwrites email, password or existing names; `me`. Phone numbers are not on users (shared phones are normal); they live on CRM customers.
+- Auth (LivelyCura names, user choices on password and sessions): `signupWithEmail` (customer apps only) and `loginWithEmail(email, password)` email a code from `createAuthToken`; `completeLoginWithToken(email, token)` consumes it with `consumeAuthToken`, verifies the email and returns `Authenticated { user, token, refreshToken, tokenExpiresAt }`; `refreshSession` rotates the refresh token (reuse revokes the session; it works only in the app that opened it); `logout`; `requestPasswordReset` then `completePasswordResetWithToken` (ends every session). Access tokens last 15 minutes and carry `{ id, sessionId }`. Codes: 6 digits, HMAC-hashed, one per user and purpose, 15 minutes, 5 guesses counted atomically before comparison. In `NODE_ENV=development` only, `LoginResponse.code` returns the code; `NODE_ENV` is required with no default so this can never switch on by accident. Codes are delivered after the response; a failed delivery is logged by `reportAuthDeliveryError`. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- CRM: `upsertCustomer` creates an organization's customer (and links or creates the user for its email) on the first business action at that organization, never at signup (LivelyCura lazy pattern). A customer created by staff has no password; signup says so and password reset sets one.
+- Apps: organizations register `WEBSITE` and `CUSTOMER_PORTAL` apps in `clientapps`; the shared admin portal is the built-in `ADMIN_PORTAL` constant found by `getApp`. `resolveClientAppRequestContext` resolves an organization's key with its organization in one aggregation and ignores retired kinds. Admin-portal login is refused until staff access exists.
+- Notifications: `sendEmail` (Resend) and `getEmailFrom` (organization or platform name with `EMAIL_FROM_ADDRESS`) in `notifications/emails`; plain TypeScript templates in `notifications/emails/templates` (no React).
+- Rate limits: each credential step is limited per IP and email, per IP overall and per email across IPs; the `EmailAddress` scalar trims and lower-cases first so letter-case variants share a limit. Limits are in memory per process.
+- WebSocket accepts subscriptions only, with the HTTP depth limit, introspection rule, `formatError` and proxy-aware IP. Shield checks subscriptions only when events resolve, so every subscription guards its own `subscribe`.
+- `formatError` never logs input-validation messages (they quote passwords); user-facing 5xx errors need `expose: true`.
+- Codegen reads the resolver-free `src/graphql/typeDefs.ts`. Shield is deny-by-default on root operations. Migrations live in `scripts/migrations`, are tenant-neutral, registered with versioned ids, and run before the server. Shutdown logs and exits. Environment contract is Foundry's own `.env.default`, validated in `src/common/config/env.ts`.
 
 ## Constraints
 
-- Phase 1 slices 1 and 2 (2026-12-01) added organizations, the client-app registry, migrations and customer authentication. Staff accounts, roles, MFA and business domains do not exist yet. Access tokens are not checked against the session store per request, so a revoked session's access token works until it expires (at most 15 minutes).
-- `MONGO_URL` must be a replica set for transactions. Development uses the user's hosted cluster (`foundry` database), set by the user on 2026-12-01; `docker-compose.db.yml` is standalone and cannot run transactions.
+- No staff accounts, employees, roles, organization or client-app creation API, or business domains yet. Access tokens are not checked against the session store per request, so a revoked session's token works until it expires (at most 15 minutes).
+- `MONGO_URL` must be a replica set for transactions; `docker-compose.db.yml` is standalone.
+- The development database still holds the retired seed's records (the Imperium organization, its website and portal apps, a retired admin-portal app record that no longer resolves, and the old migration marker); they are data, not code.
 
 ## Decisions And Rationale
 
 - Built from the bootstrap manual and the live LivelyCura backend, using current majors only where the reference's are end-of-life and reference majors where the next major breaks family code or tooling.
 - Codegen pinned to CLI 5.0.5 because CLI 8 bypassed path aliases on Node 26 and reported a false success. See [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 - Deny-by-default Shield chosen because a new project has no compatibility constraint, per the bootstrap manual.
+- The first customer-auth design (a `customers` domain, `CustomerProfile` at signup, tokens bound to an organization) was replaced the same day after the user's correction.
 
 ## Verification Expectations
 
-Verified 2026-12-01 (slice 2): 35 unit and 42 integration tests covering registration, unverified sign-in refusal, wrong and reused codes, sign-in message parity, admin-client refusal, cross-organization token refusal (mutation-checked), refresh rotation and reuse revocation, sign-out, password reset revoking sessions, 503 without email configuration and rate limiting; live checks against the development server without sending email.
+Verified 2026-12-01 (LivelyCura restructure): a read-only workflow mapped LivelyCura with file-level evidence (59 of 72 plan claims verified, the rest corrected); an adversarial review confirmed 22 findings and refuted 8, all fixed. 40 unit and 62 integration tests pass, including concurrent code guessing, letter-case and cross-IP rate limits, disabled users, password-less CRM accounts, WebSocket token handling, phone sharing and the index-drop migration. Five security tests were mutation-checked (each mutant compiled and failed its test). Live: signup, code completion, `me`, wrong password, refresh rotation, reuse revocation, admin-portal refusal and logout against the development server; delivery failures logged without codes or addresses.
 
-Verified 2026-12-01 (slice 1): 25 unit and 24 integration tests (migration runner once-only and failure retry, idempotent seed that never overwrites edits, resolver for unknown/disabled/suspended cases, middleware and WebSocket context), live `yarn dev` against the hosted cluster (migration applied, three keys accepted over HTTP and WebSocket, unknown key 401), compiled `yarn migrate` rerun reports already applied. Client resolution costs two database round trips per request (about 600 ms against the remote development cluster); LivelyCura has no cache because its first-party apps are code constants.
-
-Verified 2026-12-01 (foundation): codegen, type check, ESLint, Prettier, 25 unit tests, 7 integration tests (REST and GraphQL health, Shield 401/403, invalid token, 404, graphql-ws execution), production build, live `yarn dev` against a real local MongoDB, built-server SIGTERM log-and-exit (exit 0), invalid environment and unreachable database fail-fast (exit 1, never listens).
+Verified 2026-12-01 (foundation): codegen, type check, lint, build, startup, health, Shield, graphql-ws, fail-fast startup and signal exit.
 
 ## Evidence
 
-- [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]] and the repository at `/Users/acazumah/Documents/Foundry/Foundry-Backend` (no commits yet).
+- [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]], [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]], [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]] and the repository at `/Users/acazumah/Documents/Foundry/Foundry-Backend` (no commits yet).
 
 ## Contradictions
 
@@ -87,9 +93,9 @@ Verified 2026-12-01 (foundation): codegen, type check, ESLint, Prettier, 25 unit
 
 ## Confidence
 
-High for the verified foundation; medium overall because the product scope and client list are not yet defined.
+High for the verified foundation and auth; medium overall because staff access and business domains are not built.
 
 ## Open Questions
 
-- Deployment target and hosting region.
-- When a second tenant arrives: how an existing user from another organization joins (registration currently refuses any existing email).
+- Staff access for the shared admin portal: employees, roles and permissions per organization, and how a platform admin creates organizations and their apps.
+- Whether to add a per-request session check for sensitive operations, or keep the 15-minute access-token window.

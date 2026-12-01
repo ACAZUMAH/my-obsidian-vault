@@ -1,0 +1,46 @@
+---
+type: source
+status: active
+created: 2026-12-01
+updated: 2026-12-01
+tags: [foundry, livelycura, correction, auth, multi-tenant]
+sources:
+  - ../../raw/sources/2026-12-01-foundry-livelycura-structure-correction.md
+confidence: high
+---
+
+# Foundry LivelyCura Structure Correction
+
+## Source
+
+- Raw file: [2026-12-01-foundry-livelycura-structure-correction.md](../../raw/sources/2026-12-01-foundry-livelycura-structure-correction.md)
+- Date: 2026-12-01
+- Author: User (correction and answers)
+- Ingested: 2026-12-01
+
+## Core Claims
+
+- Foundry mirrors LivelyCura's domain layout, file naming and auth flow: the account lives in `users`, a tenant's customer in `crm/customers`, email under `notifications/emails` with `templates` inside, and login follows `loginWithEmail` then `completeLoginWithToken`.
+- Mirror structure and conventions, not every LivelyCura feature.
+- Foundry is a general multi-tenant platform: no tenant name in platform code, constants, migrations, docs or tests.
+- App topology: the marketing site and customer portal belong to the Imperium tenant; the admin portal is shared by every tenant, which uses it to manage its customers, portal and website.
+- Sign-in keeps the user's password choice inside LivelyCura's two-step flow (password, then emailed code); sessions stay revocable; CRM customers are created lazily on the first business action.
+
+## Useful Details
+
+- The agent had invented a `customers` domain with `CustomerProfile`, a `services/email` folder, customer-named auth operations, an Imperium seed migration and `IMPERIUM_*` keys; all were removed.
+- A read-only mapping workflow documented LivelyCura's auth, users, CRM, notifications, tenancy and naming with file-level evidence before the rebuild; an adversarial review then confirmed 22 findings (8 refuted), all fixed.
+
+## Connections
+
+- [[../projects/foundry-backend|Foundry Backend]]
+- [[../projects/livelycura-backend|LivelyCura Backend]]
+- [[../projects/imperium-vault-guard|Imperium Vault Guard]]
+
+## Contradictions Or Tensions
+
+- Supersedes the earlier same-day customer-auth design (`registerCustomer`, `CustomerProfile`, tokens bound to an organization) recorded in [[imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]].
+
+## Open Questions
+
+- How staff sign in to the shared admin portal (employees, roles and permissions per organization) is the next slice.

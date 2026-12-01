@@ -6,6 +6,7 @@ updated: 2026-12-01
 tags: [project, imperium-vault-guard, foundry, gold-trading, custody, hub]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
+  - ../sources/foundry-livelycura-structure-correction.md
 confidence: medium
 ---
 
@@ -27,10 +28,10 @@ Family baseline: Foundry Backend (Express 5, Apollo 5, MongoDB/Mongoose 8, Graph
 
 Four independent applications in `/Users/acazumah/Documents/Foundry`:
 
-- [[foundry-backend|Foundry Backend]] (`Foundry-Backend`): shared multi-tenant API; Imperium is the first organization.
+- [[foundry-backend|Foundry Backend]] (`Foundry-Backend`): the general multi-tenant platform API; Imperium is one organization on it, and platform code never names it.
 - Public website and marketplace (`Imperium-website`, proposed name, not yet created).
 - [[imperium-customer-portal|Imperium Customer Portal]] (`Imperium-customer-portal`): rebuilt in place for signed-in customers; purchases happen here.
-- Admin portal (`Imperium-admin-portal`, empty).
+- Admin portal (`Imperium-admin-portal`, empty): the platform's shared, multi-tenant admin portal (built-in `ADMIN_PORTAL` client). Imperium staff use it to manage their customers, customer portal and website; other organizations use the same app.
 
 Design, domain model, module breakdown, build plan and open questions: [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]].
 
@@ -48,7 +49,7 @@ Not decided. Domains, hosting region and providers are open questions.
 
 ## Durable Conventions
 
-- Foundry is multi-tenant: every business record carries `organizationId`, and requests identify their client app through the `client` header (user decision, 2026-12-01).
+- Foundry is multi-tenant: every business record carries `organizationId`, and requests identify their client app through the `client` header (user decision, 2026-12-01). The Imperium website and customer portal are Imperium's registered apps; the admin portal is shared by every organization (user topology, 2026-12-01). Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
 - The public website is a separate application from the customer portal (user decision, 2026-12-01).
 - First market: United Kingdom, GBP (user decision, 2026-12-01).
 - Never present unverified company statistics, testimonials or invented gold prices; the catalogue is filled by staff, never seeded with invented products.
