@@ -22,7 +22,7 @@ Target architecture, domain model, module breakdown, phased build plan and open 
 
 - `Foundry-Backend`: verified foundation only (Express 5, Apollo 5, Mongoose 8, Shield deny-by-default, health, logging, tests). No domains yet.
 - `Imperium-customer-portal` (repository `vault`, first commit 2025-09-06): the current live `imperiumvaultguard.com`. Vite + React 18 + Mantine 7 + Redux; talks to Supabase directly from the browser; Apollo and Sanity are installed but unused; products and prices are hardcoded test data; route protection is client-side only. Its data access and payment handling are not safe to retain. Specific findings were given to the user directly and are withheld from this public vault until remediated. Reusable: crest logo, product and vault photography, the dark-vault-and-gold visual direction, page inventory.
-- `Imperium-admin-portal`: empty folder.
+- `Imperium-admin-portal`: empty folder. Superseded the same day by `Foundry-tenants-portal` (shared tenant management) and `Foundry-admin-portal` (platform owner).
 - The live site's statistics, founding year, insurance figure and testimonials are unverified (some testimonials name another brand). None carries over without company confirmation.
 
 ### Applications
@@ -34,7 +34,8 @@ Independent folders with their own Yarn lifecycles; no monorepo.
 | Foundry Backend | `Foundry-Backend` | Multi-tenant GraphQL API, database, auth, business logic, jobs, webhooks |
 | Public website | `Imperium-website` (proposed name, not yet created) | Marketing pages, marketplace browsing, contact and appointment requests, links to sign-up |
 | Customer portal | `Imperium-customer-portal` (rebuilt in place) | Sign-up/sign-in, KYC, cart and checkout, assets, deposits, agreements, billing, withdrawals, notifications, support |
-| Admin portal | `Imperium-admin-portal` | The platform's shared multi-tenant admin portal: each organization's staff operations, permissions, reports and settings |
+| Tenants portal | `Foundry-tenants-portal` (built-in `TENANTS_PORTAL`) | The platform's shared management system: each organization's staff operations, permissions, reports and settings |
+| Foundry admin | `Foundry-admin-portal` (built-in `ADMIN_PORTAL`) | Platform owner's console: users, organizations, platform roles and permissions; not a tenant tool |
 
 Purchases happen in the customer portal: the website shows catalogue and product detail and hands "Buy" to the portal, where identity, KYC gates and payment live. Web apps follow the family web baseline (Vite, React, Mantine, Apollo Client, Redux Toolkit, React Router, GraphQL Codegen). Website SEO approach (LivelyCura-style crawler SSR versus prerendering) is decided when the website is scaffolded.
 
@@ -44,7 +45,7 @@ Purchases happen in the customer portal: the website shows catalogue and product
 
 - `Organization` is the tenant; Imperium Vault Guard is the first. It carries country (GB), currency (GBP), time zone (Europe/London), status and settings.
 - Every business record carries `organizationId`; every tenant query filters it (LivelyCura multi-tenant scoping rule). Cross-organization reads are impossible through services.
-- Apps: each request sends a `client` header. An organization's registered apps (`WEBSITE`, `CUSTOMER_PORTAL`, in `clientapps`) resolve to that organization; the shared admin portal is the built-in `ADMIN_PORTAL` constant and names no organization (staff pick the organization per operation). Unknown clients are refused. Built 2026-12-01.
+- Apps: each request sends a `client` header. An organization's registered apps (`WEBSITE`, `CUSTOMER_PORTAL`, in `clientapps`) resolve to that organization; the built-in `TENANTS_PORTAL` (shared by every organization's staff) and `ADMIN_PORTAL` (platform owner) are code constants and name no organization; tenant operations carry `organizationId` in their arguments. Unknown clients are refused. Built 2026-12-01.
 - Platform operators (Foundry staff) use platform roles on `User`, separate from organization roles (LivelyCura platform-role pattern).
 
 #### Identity and sessions (built 2026-12-01)
@@ -53,7 +54,7 @@ Purchases happen in the customer portal: the website shows catalogue and product
 - Email and password per the brief: Argon2id hashing (user decision), email verification and password reset by emailed 6-digit codes (no per-tenant link URL needed), resets revoke every session, rate limits on auth operations.
 - Sessions: short-lived access JWT plus rotating opaque refresh token stored hashed in `Session` (user, organization, client app, realm, IP, user agent, expiry, revocation), with reuse detection. This departs from the family's 50-day JWT on purpose, chosen by the user on 2026-12-01: a custody platform needs revocable sessions.
 - MFA: TOTP required for staff; optional for customers, with step-up for withdrawals and other sensitive changes. Recovery codes stored hashed.
-- Login follows LivelyCura's flow with a password: `loginWithEmail(email, password)` emails a code and `completeLoginWithToken(email, token)` returns `Authenticated`. Customers sign up only through customer-facing apps; staff will sign in through the shared admin portal once employees exist.
+- Login follows LivelyCura's flow with a password: `loginWithEmail(email, password)` emails a code and `completeLoginWithToken(email, token)` returns `Authenticated`. Customers sign up only through customer-facing apps; staff sign in to the tenants portal as employees with an active organization role at an `ACTIVE` organization (built 2026-12-01); platform roles never open it.
 
 #### Authorization
 
@@ -144,7 +145,7 @@ Every entity below carries `organizationId`, timestamps and soft-archive metadat
 - Backend domains (`src/graphql|services|models/<domain>`): organizations, clientApps, auth, users, crm (customers), employees, access, kyc, catalog, pricing, inventory, commerce, vaults, custody, deposits, agreements, billing, payments, withdrawals, deliveries, engagement (appointments, enquiries, support), notifications, uploads, audit, settings, reports.
 - Website: home, about, services, gold trading, vault storage, safe deposit boxes, secure delivery and collection, marketplace (list, filter, detail), FAQ, contact and appointments, legal pages, delivery tracking.
 - Customer portal: auth (sign-up, verify email, sign-in, reset, MFA), overview, profile and security, KYC, cart and checkout, purchases, assets and asset detail, vaults, deposits, agreements, billing and invoices, payments, withdrawals, transactions, notifications, support.
-- Admin portal: dashboard analytics, customers, KYC review, products, inventory, pricing, orders, facilities, storage units, deposits, custody, agreements, recurring billing, invoices, payments and reconciliation, withdrawals and approvals, deliveries, employees, roles and permissions, reports, notification templates, settings, audit log.
+- Tenants portal: dashboard analytics, customers, KYC review, products, inventory, pricing, orders, facilities, storage units, deposits, custody, agreements, recurring billing, invoices, payments and reconciliation, withdrawals and approvals, deliveries, employees, roles and permissions, reports, notification templates, settings, audit log.
 
 ### Build Plan
 
@@ -152,7 +153,7 @@ The user chose to start with the backend and the marketing website. Each phase e
 
 1. **Phase 1 — Platform foundation (backend).** Replica-set local MongoDB; migrations runner; organizations and client-app registry with the `client` header; per-organization reference counters; users, registration, email verification, sign-in, refresh sessions, sign-out, password reset, rate limits; Resend email for auth messages; employees, permission catalog, seeded roles, Shield rules, staff TOTP; audit log; private uploads.
 2. **Phase 1W — Website (in parallel once the client registry exists).** Scaffold `Imperium-website`, design system (near-black and navy, metallic gold, ivory), layout, homepage and company pages with company-approved content, contact enquiries and appointment requests (backend engagement module with rate limiting).
-3. **Phase 2 — Catalogue and commerce.** Catalogue, pricing (manual first, provider once chosen), inventory; admin portal scaffold with product management (the catalogue is filled by staff, never seeded with invented products); website marketplace pages; customer portal rebuild with auth screens, cart, checkout, payments, orders.
+3. **Phase 2 — Catalogue and commerce.** Catalogue, pricing (manual first, provider once chosen), inventory; tenants portal product management (the catalogue is filled by staff, never seeded with invented products); website marketplace pages; customer portal rebuild with auth screens, cart, checkout, payments, orders.
 4. **Phase 3 — KYC, vaults, deposits, custody.**
 5. **Phase 4 — Agreements, recurring billing, withdrawals, deliveries.**
 6. **Phase 5 — Administration depth.** Analytics, reports, notification templates, settings, audit views.

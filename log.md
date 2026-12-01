@@ -8783,3 +8783,23 @@ Files touched:
 Key result:
 
 - Production CORS accepts built-in app domains and registered apps' `webBaseUrl`; development and staging accept every origin.
+
+## [2026-12-01] ingest | Foundry Admin And Tenants Portal Directive
+
+What changed:
+
+- Recorded the user's directive for two built-in apps: Foundry admin for the platform owner, and the shared tenants portal. Then recorded the verified backend slice: platform roles, organizations, hrm roles/employees/assignments, a permission catalog, Shield permission rules, per-app login access, the separation rule and the grant script.
+
+Files touched:
+
+- `raw/sources/2026-12-01-foundry-admin-and-tenants-portal-directive.md`
+- `wiki/sources/foundry-admin-and-tenants-portal-directive.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/concepts/imperium-vault-guard-platform-architecture.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Imperium staff use the shared tenants portal, and Foundry admin is the owner's console. Platform roles never grant access inside an organization. This is verified by 125 tests and 4 caught mutants.
