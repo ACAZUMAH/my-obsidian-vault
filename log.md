@@ -8659,3 +8659,19 @@ Files touched:
 Key result:
 
 - Foundry reads only `NODE_ENV`, `PORT`, `MONGO_URL`, `JWT_SECRET_KEY` and `CORS_ALLOWED_ORIGINS`; new variables arrive with the feature that reads them.
+
+## [2026-12-01] update | Bora Store Review Account Built
+
+What changed:
+
+- Recorded the build of the store review account's fixed code (uncommitted): where the rule lives, which flows skip sending and the cooldown, and the verification results.
+
+Files touched:
+
+- `wiki/sources/bora-store-review-account.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Agents know the review-account code is built and where to find it.
