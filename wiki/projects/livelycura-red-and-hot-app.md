@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-12-02
 tags: [project, livelycura, expo, mobile, ordering, red-and-hot]
 sources:
   - ../sources/livelycura-red-and-hot-app-kickoff.md
@@ -88,4 +88,4 @@ Medium: the code state is verified and the UI direction is chosen, but the ident
 
 - Device review of the built Chop Bar screens; brand assets.
 - Confirmation of identity defaults; real web domain; support phone and WhatsApp number.
-- Own or shared PostHog and Maps keys; whether customer push tokens are kept separate per custom app in the backend.
+- Own or shared Maps key; whether customer push tokens are kept separate per custom app in the backend. (PostHog is settled: the shared Production and Staging projects with `app_name: red_and_hot_app`; see [[../sources/livelycura-posthog-one-project|LivelyCura PostHog One Project]].)

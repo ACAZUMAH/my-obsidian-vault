@@ -8860,3 +8860,22 @@ Files touched:
 Key result:
 
 - Every project can use the two global design skills; Foundry projects also have Impeccable.
+
+## [2026-12-02] ingest | LivelyCura PostHog One Project
+
+What changed:
+
+- Recorded the owner's decision to move every LivelyCura app, portal, the SERLP website and the backend onto one PostHog Production project and one Staging project, with apps told apart by a permanent `app_name` tag added in `before_send`. Added the rule to the LivelyCura Family section of the development manual and settled Red and Hot's PostHog open question.
+
+Files touched:
+
+- `raw/sources/2026-12-02-livelycura-posthog-one-project.md`
+- `wiki/sources/livelycura-posthog-one-project.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/livelycura-red-and-hot-app.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- New LivelyCura apps reuse the shared PostHog keys and pick a new `app_name`; no new PostHog project.
