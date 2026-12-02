@@ -2,9 +2,10 @@
 type: synthesis
 status: active
 created: 2026-07-21
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [software-development, project-bootstrap, backend, frontend, mobile]
 sources:
+  - ../sources/foundry-own-ui-design-directive.md
   - ../sources/project-knowledge-completion-and-bootstrap-directive.md
   - ../sources/livelycura-project-knowledge-harvest-batch-2.md
   - ../sources/livelycura-project-knowledge-harvest-batch-3.md
@@ -79,7 +80,7 @@ This manual captures conventions verified from representative LivelyCura, CompFl
 - Shared frontend appearance establishes one accessible System/Dark/Light state across authentication, discovery, and application shells; decorative transitions preserve readability and honor reduced-motion preferences.
 - Retryable create operations distinguish an in-flight UI lock from request idempotency. The idempotency key remains stable for the same semantic payload and rotates when meaningful input changes or the operation completes.
 - A generation script is not proof of generated-contract readiness. Verify that its config exists, its schema path resolves, and its output ownership matches the consuming application.
-- When the user names a reference backend, map its domain ownership before creating domains: accounts belong where the reference keeps them (LivelyCura: `users`, with a tenant's customer in `crm/customers`), email under `notifications/emails`, and auth through the reference's operations. Mirror structure and conventions, not every feature. A general multi-tenant platform never names a tenant in code, constants, migrations, docs or tests. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- When the user names a reference backend, map its domain ownership before creating domains: accounts belong where the reference keeps them (LivelyCura: `users`, with a tenant's customer in `crm/customers`), email under `notifications/emails`, and auth through the reference's operations. Mirror structure and conventions, not every feature, and never the reference's visual design: the new product gets its own UI, colors and layout ([[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]]). A general multi-tenant platform never names a tenant in code, constants, migrations, docs or tests. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
 - Point backend GraphQL Codegen at a resolver-free SDL module, not the runtime schema: when services import generated enums, a runtime-schema source cannot generate on a fresh clone. On Node 26, `@graphql-codegen/cli` 8 loads a `.ts` schema through native ESM, bypassing `ts-node` and `tsconfig-paths`, and reports success while writing nothing; pin the CommonJS 5.x line used by the reference and confirm the output file exists. Source: [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 
 - A scaffold is not complete until install, generation, type checking, tests, build, startup, and real endpoint/page checks have been attempted and accurately reported.

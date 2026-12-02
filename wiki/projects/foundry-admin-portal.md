@@ -5,6 +5,7 @@ created: 2026-12-02
 updated: 2026-12-02
 tags: [project, foundry, admin-portal, react, vite]
 sources:
+  - ../sources/foundry-own-ui-design-directive.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
 confidence: medium
 ---
@@ -46,6 +47,7 @@ Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then
 
 ## Durable Conventions
 
+- Foundry has its own visual identity: UI, colors, typography and layout are not copied from LivelyCura or any other reference project. Those stay references for structure, naming and flows (user directive, 2026-12-02, [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]]).
 - **Components and data access.** Components render and hooks hold the logic. ESLint bans `@apollo/client` and its subpaths in `.tsx` files outside hooks, `App.tsx` and tests.
 - **Public operations.** Every request sends `client: ADMIN_PORTAL`. Public operations (login, code completion, refresh, password reset) never carry `Authorization`, because the API answers a stale Bearer token with HTTP 401 before GraphQL runs.
 - **Refresh.** Refresh is single-flight per tab, and per browser through the Web Lock `foundry-admin-portal:refresh`.

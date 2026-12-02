@@ -2,9 +2,10 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-11-26
+updated: 2026-12-02
 tags: [software-development, operating-manual, project-conventions]
 sources:
+  - ../sources/foundry-own-ui-design-directive.md
   - ../sources/agent-workload-limit-on-owner-laptop.md
   - ../sources/livelycura-serlp-mobile-portal-parity.md
   - ../sources/livelycura-serlp-mobile-create-in-drawer.md
@@ -145,6 +146,7 @@ This page centralizes durable development preferences and project conventions th
 - Never read `.env` or other secret-bearing files (credentials, keys, tokens), not even to make a live or staging provider call. When a check needs real credentials, give the user the exact call to run instead. See [[../sources/bora-bcl-error-passthrough-and-secret-files|Bora BCL Error Passthrough And Secret-File Boundary]].
 - Mirror exact UI and scaffolding references when the user asks for exact fidelity. When screenshots are examples, preserve the established system visual language and extract only the requested interaction pattern.
 - When the user asks to copy a sibling implementation exactly, transfer its real components, dependencies, theme/form contracts, and platform assumptions; adapt only the destination project’s business hooks and navigation. A visual approximation is not equivalent.
+- The user's existing projects (LivelyCura, SERLP and other sibling apps) are references for structure, naming, flows and method, never visual templates. A new product gets its own UI, colors, typography and layout unless the user explicitly asks for exact visual fidelity. In the user's words: "you can reference my existing projects that doesn't mean copy and past" (Foundry, 2026-12-02; the same rule as Altin and SERLP, 2026-11-24). See [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]].
 - When the user names a reference implementation, build to that reference's scope and shape. Do not add defensive layers it lacks, such as outcome classification, fallback paths, send budgets, extra interfaces, or startup checks; if one seems warranted, propose it separately. The first Bora Nalo SMS build was cut back for this reason. See [[../sources/bora-notifications-marketing|Bora Notifications, Campaigns, And Banners]].
 - Treat visual references as inspiration unless exact fidelity is requested. Preserve approved regions while iterating on unresolved regions, and validate real asset formats before integration rather than trusting filename extensions.
 - Stay within requested scope and distinguish launch blockers from long-term roadmap work.

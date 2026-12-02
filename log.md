@@ -8821,3 +8821,24 @@ Files touched:
 Key result:
 
 - Both portals have a session foundation that is verified in a real browser and mutation-checked: login, refresh, cross-tab sync, logout, the separation between platform and tenant access, and the organization switcher. Neither has business screens yet.
+
+## [2026-12-02] ingest | Foundry Own UI Design Directive
+
+What changed:
+
+- Recorded the user's instruction that Foundry gets its own UI, colors and design, and that reference projects are never copied visually. Promoted this into the development and bootstrap manuals as a general rule.
+
+Files touched:
+
+- `raw/sources/2026-12-02-foundry-own-ui-design-directive.md`
+- `wiki/sources/foundry-own-ui-design-directive.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/syntheses/new-project-bootstrap-operating-manual.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Reference projects supply structure, naming, flows and method; each new product designs its own visual identity.

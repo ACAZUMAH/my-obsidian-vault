@@ -5,6 +5,7 @@ created: 2026-12-02
 updated: 2026-12-02
 tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
+  - ../sources/foundry-own-ui-design-directive.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
 confidence: medium
 ---
@@ -50,6 +51,7 @@ Not deployed. `VITE_API_BASE_URL` handling is the same as Foundry admin's. Produ
 
 ## Durable Conventions
 
+- Foundry has its own visual identity: UI, colors, typography and layout are not copied from LivelyCura or any other reference project. Those stay references for structure, naming and flows (user directive, 2026-12-02, [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]]).
 - **Session handling** is the same as [[foundry-admin-portal|Foundry Admin Portal]]: Web Lock `foundry-tenants-portal:refresh`, re-read inside the lock, a 15 s timeout, the server-clock offset, cross-tab following, retries only for the user who sent the request, no-cache auth mutations and devtools off.
 - **Refresh keeps the workspace.** Every login, refresh and `me` selects the same user fragment, including `employeeAt`, and the reducer merges. A refresh therefore never wipes the organizations or the active organization.
 - **Cache on session change.** The Apollo cache is cleared when the session ends, and reset (refetched) when another user's session replaces it.
