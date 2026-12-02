@@ -15,3 +15,9 @@ Establishes that Foundry has its own visual identity: UI design, style, colors a
 ## Follow-Up Answer (same session)
 
 - The agent offered three directions: Cast (industrial), Technical (cobalt) and Molten (custom). The user chose "Cast (industrial) (Recommended)": warm concrete grey and near-black ink, condensed capital headings (Oswald) over a plain sans (Archivo), square edges and hard offset shadows, and one safety-orange signal. This is Hallmark's Formwork theme, applied to app screens.
+
+## Correction (same session, after the Cast build started)
+
+> what you are doing is bull shit, don't waste my tokens, check pinterest and other ui inspo sites to look for something nice what stupid ass ui is that you building for me
+
+- The user rejected the Cast (Formwork) identity once the build was under way: the concrete-grey industrial look was not what they want. They asked the agent to research real UI inspiration (Pinterest and other inspiration sites) and to stop spending tokens on large build runs before the look is agreed.
