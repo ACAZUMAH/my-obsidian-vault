@@ -25,6 +25,8 @@ One API and domain runtime for many organizations. Each organization registers i
 - Foundry admin (`ADMIN_PORTAL`, `Foundry-admin-portal`) is the platform owner's console for users, organizations, platform roles and permissions.
 - The tenants portal (`TENANTS_PORTAL`, `Foundry-tenants-portal`) is the one management system every organization's staff share.
 
+App pages: [[foundry-admin-portal|Foundry Admin Portal]] and [[foundry-tenants-portal|Foundry Tenants Portal]].
+
 Source: user directive, 2026-12-01, in [[../sources/foundry-admin-and-tenants-portal-directive|Foundry Admin And Tenants Portal Directive]].
 
 ## Stack

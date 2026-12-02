@@ -8803,3 +8803,21 @@ Files touched:
 Key result:
 
 - Imperium staff use the shared tenants portal, and Foundry admin is the owner's console. Platform roles never grant access inside an organization. This is verified by 125 tests and 4 caught mutants.
+
+## [2026-12-02] update | Foundry Admin And Tenants Portal Foundations
+
+What changed:
+
+- Added project pages for the two built-in Foundry apps, and linked them from the Foundry Backend page.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/foundry-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Both portals have a session foundation that is verified in a real browser and mutation-checked: login, refresh, cross-tab sync, logout, the separation between platform and tenant access, and the organization switcher. Neither has business screens yet.
