@@ -8960,3 +8960,18 @@ Files touched:
 Key result:
 
 - One slide-over pattern across organizations, users and roles.
+
+## [2026-12-02] update | Foundry Admin Screens Approved
+
+What changed:
+
+- Recorded the user's approval of the Foundry admin screens (Organizations, Users, Roles with tabbed slide-overs) and the move to the tenants portal mock.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `log.md`
+
+Key result:
+
+- Admin look and structure are the approved baseline for the tenants portal.
