@@ -8945,3 +8945,18 @@ Files touched:
 Key result:
 
 - No centred max-width on Foundry admin pages.
+
+## [2026-12-02] update | Foundry Admin Slide-Over, Toast And Title Choices
+
+What changed:
+
+- Recorded three design choices the user made for Foundry admin: every slide-over uses tabs with a pinned footer, toasts sit bottom-right, and page titles are 24px.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `log.md`
+
+Key result:
+
+- One slide-over pattern across organizations, users and roles.

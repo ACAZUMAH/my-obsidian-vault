@@ -79,6 +79,10 @@ Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then
   - a bordered table card with status tabs and counts plus search inside it, a tinted header band, 56px rows, monogram tiles or initials, and soft status pills;
   - a footer with rows per page, the range and page numbers.
   Only controls the API supports appear. Rows open a slide-over (`?selected=`) for all three registers.
+- **Slide-overs, toasts and titles (user choices, 2026-12-02).**
+  - Every record slide-over (organizations, users, roles) uses underline tabs, one section at a time, with its actions pinned in a footer. Stacked cards are not used in the drawer.
+  - Toasts sit bottom-right, clear of the drawer's header buttons.
+  - Page titles are 24px, as in the approved mock.
 - **Page width (user correction, 2026-12-02: "the pages is too limited to the middle open up a bit").** Content fills the width beside the sidebar, with only the gutter (40px on desktop). There is no centred max-width. Create forms alone stop at 80rem (`--form-max`), aligned left, so field rows stay readable.
 
 ## Constraints
