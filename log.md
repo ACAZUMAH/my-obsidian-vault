@@ -8975,3 +8975,18 @@ Files touched:
 Key result:
 
 - Admin look and structure are the approved baseline for the tenants portal.
+
+## [2026-12-02] update | Foundry Tenants Portal Design Approved
+
+What changed:
+
+- Recorded the user's approval of the tenants portal mock (switcher-topped sidebar, Organization overview cards, No workspace, Sign in) and the decision to drop the Home launcher.
+
+Files touched:
+
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- The tenants portal build follows the approved mock and the user's code standard.

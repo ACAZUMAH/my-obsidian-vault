@@ -52,6 +52,13 @@ Not deployed. `VITE_API_BASE_URL` handling is the same as Foundry admin's. Produ
 ## Durable Conventions
 
 - Foundry has its own visual identity: UI, colors, typography and layout are not copied from LivelyCura or any other reference project. Those stay references for structure, naming and flows (user directive, 2026-12-02, [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]]). The Cast identity (concrete grey, Oswald capitals, orange) was rejected on 2026-12-02. The new direction (user pick, 2026-12-02) follows Dribbble's "Mate" by Shakuro: charcoal sidebar, light content, dense crisp tables, slide-over detail, and colour only for status. Other gallery shots and Pinterest are inspiration.
+- **Approved design (user, 2026-12-02: "Approved, build it").** The mock is `design-inspo/tenants-mock.html`. It uses the Foundry admin look:
+  - an organization switcher at the top of the sidebar (tile, name, your role);
+  - sidebar groups per app (Organization > Overview); the Home launcher is dropped and the index opens the first app;
+  - the Overview page: a breadcrumb, then the tile, the name and a status pill; then Details, Locale and Your access cards (your roles and permissions there);
+  - a centred-card No workspace page with Sign out and Check again, and the admin sign-in card labelled "Workspace";
+  - only what the API supports: staff can read their own organization and rename themselves. There is no edit on the organization.
+  The code follows the user's standard, as Foundry admin's does.
 - **Session handling** is the same as [[foundry-admin-portal|Foundry Admin Portal]]: Web Lock `foundry-tenants-portal:refresh`, re-read inside the lock, a 15 s timeout, the server-clock offset, cross-tab following, retries only for the user who sent the request, no-cache auth mutations and devtools off.
 - **Refresh keeps the workspace.** Every login, refresh and `me` selects the same user fragment, including `employeeAt`, and the reducer merges. A refresh therefore never wipes the organizations or the active organization.
 - **Cache on session change.** The Apollo cache is cleared when the session ends, and reset (refetched) when another user's session replaces it.
