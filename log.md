@@ -8842,3 +8842,21 @@ Files touched:
 Key result:
 
 - Reference projects supply structure, naming, flows and method; each new product designs its own visual identity.
+
+## [2026-12-02] ingest | Design Skills Install
+
+What changed:
+
+- Recorded the user's install directive: frontend-design and ui-ux-pro-max are global; Impeccable is installed per Foundry project with its hooks off.
+
+Files touched:
+
+- `raw/sources/2026-12-02-design-skills-install-directive.md`
+- `wiki/sources/design-skills-install.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Every project can use the two global design skills; Foundry projects also have Impeccable.
