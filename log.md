@@ -8930,3 +8930,18 @@ Files touched:
 Key result:
 
 - 548 tests pass; the three registers were checked in a browser, light and dark, against a seeded backend.
+
+## [2026-12-02] update | Foundry Admin Full-Width Pages
+
+What changed:
+
+- Recorded the user's correction that admin pages were boxed into the middle of the screen. Content now fills the width beside the sidebar; only create forms keep a left-aligned 80rem cap.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `log.md`
+
+Key result:
+
+- No centred max-width on Foundry admin pages.
