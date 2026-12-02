@@ -8897,3 +8897,36 @@ Files touched:
 Key result:
 
 - The next agent picks the proposal by the lead's audience and never claims an unbuilt feature.
+
+## [2026-12-02] ingest | Owner Reports Are Facts Correction
+
+What changed:
+
+- Recorded the owner's correction that a reported observation (CI didn't start) is fact, and that the agent finds the cause instead of saying what it can't see. Added it to the personal operating manual.
+
+Files touched:
+
+- `raw/sources/2026-12-02-owner-reports-are-facts-correction.md`
+- `wiki/sources/owner-reports-are-facts-correction.md`
+- `wiki/syntheses/personal-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- For CI that didn't run, check GitHub's public status page first and lead with the cause.
+
+## [2026-12-02] update | Foundry Admin Portal Refactor And Register Design
+
+What changed:
+
+- Recorded the admin portal's state after it was refactored to the user's own frontend code standard and given the approved register design. Organizations, Users and Roles are built with slide-over detail; React Hook Form replaced Formik; the standard is enforced by a structure test and ESLint.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `log.md`
+
+Key result:
+
+- 548 tests pass; the three registers were checked in a browser, light and dark, against a seeded backend.

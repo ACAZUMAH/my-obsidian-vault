@@ -14,7 +14,7 @@ confidence: medium
 
 ## Summary
 
-Foundry admin (`/Users/acazumah/Documents/Foundry/Foundry-admin-portal`, built-in client `ADMIN_PORTAL`) is the platform owner's console for [[foundry-backend|Foundry Backend]]. The owner uses it to manage users, organizations, platform roles and permissions. It mirrors [[livelycura-admin-portal|LivelyCura Admin Portal]], trimmed to a foundation: login, password set/reset, session handling and the app shell. Users, Roles and Organizations are permission-gated "coming soon" placeholders.
+Foundry admin (`/Users/acazumah/Documents/Foundry/Foundry-admin-portal`, built-in client `ADMIN_PORTAL`) is the platform owner's console for [[foundry-backend|Foundry Backend]]. The owner uses it to manage users, organizations, platform roles and permissions. Its code structure follows the user's own frontend standard (see Durable Conventions); its look is Foundry's own (the Mate direction). As of 2026-12-02 it has login and password reset, the session foundation, and working Organizations, Users and Roles screens: registers, slide-over detail, full pages and create pages. None of it is committed yet.
 
 ## Purpose
 
@@ -22,7 +22,7 @@ The platform owner's own tool, from the user directive of 2026-12-01 in [[../sou
 
 ## Stack
 
-- React 19, TypeScript (strict), Vite 6, Mantine 9, Apollo Client 3, Redux Toolkit with redux-persist, React Router 7, Formik and yup.
+- React 19, TypeScript (strict), Vite 6, Mantine 9, Apollo Client 3, Redux Toolkit with redux-persist, React Router 7, React Hook Form with yup (Formik removed and banned by ESLint). Geist variable font.
 - Vitest with jsdom and Testing Library; GraphQL Codegen CLI 5.0.5 (types only, generated from the running backend). Yarn 1.
 
 ## Architecture
@@ -65,9 +65,24 @@ Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then
   - The password lives only in form state.
 - **Logout** renews an expiring token first, so the server can revoke the session, and is never retried.
 
+- **Code structure (user correction, 2026-12-02).** The first build's structure was rejected as messy. The portal now follows the user's own standard, derived from Keks, Call Center and the LivelyCura portals:
+  - domain folders split into flow folders (`organizations/{organizations,createOrganization,organizationDetails}`), each with `components/`, `hooks/`, `helpers/`, `constants/`, `interfaces/` and `__tests__/`;
+  - one component per file, typed `React.FC<Props>` with props in the flow's `interfaces/`;
+  - one GraphQL operation per hook;
+  - React Hook Form with yup, where screens own submit;
+  - `<Conditional>` for branches;
+  - no `shared/`, `common/` or `utils/` folders, and domains never import each other.
+  `src/structure.test.ts` and ESLint import bans enforce the standard, and `AGENTS.md` states it with templates.
+- **Register design (user approved, 2026-12-02).** The mock is `design-inspo/organizations-mock.html`, without its totals strip:
+  - the sidebar grouped under Network (Organizations) and Platform (Users, Roles);
+  - a breadcrumb, then the title with a count chip of the whole register, a one-line description and the primary action;
+  - a bordered table card with status tabs and counts plus search inside it, a tinted header band, 56px rows, monogram tiles or initials, and soft status pills;
+  - a footer with rows per page, the range and page numbers.
+  Only controls the API supports appear. Rows open a slide-over (`?selected=`) for all three registers.
+
 ## Constraints
 
-- No business screens yet (users, roles, organizations, client apps).
+- No client-app registration screens. The backend has no user disable, no organization owner or staff view, and no client-app registration API.
 - The main JS chunk is over 500 kB. Code splitting is deferred until real screens exist.
 
 ## Decisions And Rationale
@@ -76,6 +91,9 @@ Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then
 - A router revalidation keyed on the user id replaced recreating the router, which leaks history listeners.
 
 ## Verification Expectations
+
+2026-12-02, after the code-standard refactor and redesign: type check, lint, format and build pass, and 548 tests in 98 files pass on repeated runs. The Organizations, Users and Roles registers, slide-overs and the create page were checked in light and dark mode against a seeded isolated backend.
+
 
 Verified 2026-12-01 against an isolated backend (in-memory replica set, seeded test accounts, email stubbed), in a real browser:
 
