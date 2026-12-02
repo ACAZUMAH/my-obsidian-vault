@@ -21,3 +21,12 @@ Establishes that Foundry has its own visual identity: UI design, style, colors a
 > what you are doing is bull shit, don't waste my tokens, check pinterest and other ui inspo sites to look for something nice what stupid ass ui is that you building for me
 
 - The user rejected the Cast (Formwork) identity once the build was under way: the concrete-grey industrial look was not what they want. They asked the agent to research real UI inspiration (Pinterest and other inspiration sites) and to stop spending tokens on large build runs before the look is agreed.
+
+## Direction Pick (same session, from a visual gallery)
+
+- The agent showed a gallery of eight Dribbble admin designs in the browser pane (`/Users/acazumah/Documents/Foundry/design-inspo/admin-portal.html`). The user answered:
+
+> 1, you can use all of them as inspiration, check pinterest to
+
+- Primary direction: no. 1, "Mate" by Shakuro (https://dribbble.com/shots/25228606-E-Commerce-Admin-Dashboard-Design-Concept). Charcoal sidebar, light content area, a crisp dense table, initials avatars, filter chips, a slide-over detail panel, and colour only for status.
+- The other seven may be used as inspiration: Equify CRM, Kindstep, Integrate, Oplata, TidalFlow, an untitled admin dashboard, and a fintech SaaS concept. The user also asked for Pinterest references.
