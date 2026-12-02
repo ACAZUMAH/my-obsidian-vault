@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-11-30
+updated: 2026-12-02
 tags: [project, serlp, marketing, web, seo, sales]
 sources:
   - ../sources/livelycura-project-knowledge-harvest-batch-1.md
@@ -70,7 +70,8 @@ A static SPA plus narrowly scoped crawler renderer keeps the public experience i
 - From 2026-11-30, SERLP's sales leads live in SERLP's own CRM (SERLP HQ organization → CRM → Leads), with every outreach touch logged as a lead activity. See [[../sources/serlp-lead-generation-directive|SERLP Lead Generation Directive]].
 - Target multi-branch businesses (Ghana first, food first, any industry) that take phone/WhatsApp orders, deliver, or juggle stock across branches. Skip businesses that already have their own developers or a mandated group system.
 - Outreach is one-to-one only; no bulk messaging.
-- Every first message carries the general multi-branch plan PDF (own app, one number and call centre, management system, own riders, staff and shifts; a pilot first; setup priced after a call). The source lives in the LivelyCura workspace under `sales/multi-branch-plan/`.
+- Every first message carries the proposal for that lead's audience (owner, 2026-12-02). Restaurants get the full restaurant plan, a call-centre-only proposal or an app-only proposal. Pharmacies, shops, supermarkets and single-branch businesses get the core ERP proposal. All are price-free, and the sources live in the LivelyCura workspace under `sales/`.
+- Proposals and outreach messages claim only features verified in the code. Anything not built (for example automatic nearest-branch routing for phone orders, a live rider map, loyalty or promo codes, barcode scanning) stays out.
 
 ## Verification Expectations
 

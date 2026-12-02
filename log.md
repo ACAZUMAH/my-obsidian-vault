@@ -8879,3 +8879,21 @@ Files touched:
 Key result:
 
 - New LivelyCura apps reuse the shared PostHog keys and pick a new `app_name`; no new PostHog project.
+
+## [2026-12-02] update | SERLP Proposals By Audience
+
+What changed:
+
+- Recorded the owner's direction to split sales proposals by audience: restaurant full plan, call-centre-only and app-only proposals for restaurants, and a core ERP proposal for pharmacies, retailers, supermarkets and single-branch businesses, all price-free and limited to verified features.
+
+Files touched:
+
+- `raw/sources/2026-12-02-serlp-proposals-by-audience-directive.md`
+- `wiki/sources/serlp-lead-generation-directive.md`
+- `wiki/projects/serlp.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The next agent picks the proposal by the lead's audience and never claims an unbuilt feature.
