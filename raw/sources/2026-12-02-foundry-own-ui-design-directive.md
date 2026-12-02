@@ -30,3 +30,11 @@ Establishes that Foundry has its own visual identity: UI design, style, colors a
 
 - Primary direction: no. 1, "Mate" by Shakuro (https://dribbble.com/shots/25228606-E-Commerce-Admin-Dashboard-Design-Concept). Charcoal sidebar, light content area, a crisp dense table, initials avatars, filter chips, a slide-over detail panel, and colour only for status.
 - The other seven may be used as inspiration: Equify CRM, Kindstep, Integrate, Oplata, TidalFlow, an untitled admin dashboard, and a fintech SaaS concept. The user also asked for Pinterest references.
+
+## Feedback On The Mate Pass (same session)
+
+> the sidebar is looking great, but arrange them under labels, ones under platform, network. then to the tab page it self I still don't like how the page is designed yet, the page header and the tables and pagination still needs work, and I just looked at the codebase and it's very messy, you don't standard of code structuring and architecture, please refresh my projects, you will se how I do things
+
+- Sidebar approved. Group the items under labels: Platform (Users, Roles) and Network (Organizations).
+- The page header, tables and pagination still need design work.
+- The code structure and architecture were rejected as messy. Refactor the admin portal to the user's own frontend conventions: study the user's existing projects and the vault's development manual first.
