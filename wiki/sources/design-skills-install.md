@@ -21,12 +21,15 @@ confidence: high
 ## Core Claims
 
 - `frontend-design` (Anthropic) and `ui-ux-pro-max` (uupm.cc) are global Claude Code skills for all existing and future projects (`~/.claude/skills`).
-- Impeccable (impeccable.style) is installed only for the Foundry projects (project scope), without its design-check hooks.
+- Impeccable (impeccable.style) is installed only for the Foundry projects (project scope), with its design-check hooks ON (user choice, same day).
 
 ## Useful Details
 
 - UI UX Pro Max: only the core skill (v2.15.0) was installed, not the plugin's six extra skills.
-- Impeccable: its engine binary lives in `~/.impeccable/bin/`. Each Foundry project also has five `impeccable-*` subagents. Turn the design checks on per project with `npx impeccable hooks on`; refresh with `npx impeccable update`.
+- Impeccable: its engine binary lives in `~/.impeccable/bin/`. Each Foundry project also has five `impeccable-*` subagents. The design checks are on in every Foundry project:
+  - `.claude/settings.local.json` runs the Impeccable hook on SessionStart, after Edit/Write on UI files, and as a deep pass on Stop.
+  - `.impeccable/config.json` holds the shared config.
+  - Check with `npx impeccable hooks status`, turn off with `npx impeccable hooks off`, refresh with `npx impeccable update`.
 
 ## Connections
 
@@ -39,4 +42,4 @@ confidence: high
 
 ## Open Questions
 
-- Whether to turn Impeccable's design-check hooks on in the Foundry UI projects.
+- None.

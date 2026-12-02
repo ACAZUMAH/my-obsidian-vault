@@ -16,3 +16,10 @@
 ## Evidence Boundary
 
 Records which design skills are available where. It does not record any design decision.
+
+## Follow-Up (same session)
+
+- The agent asked whether to turn on Impeccable's design-check hooks in the Foundry projects. The user answered "Yes, turn them on".
+- `npx impeccable hooks on` was run in the Foundry root and in all five projects.
+  - It wrote `.impeccable/config.json`, a local consent file `.impeccable/config.local.json`, and hooks in `.claude/settings.local.json`.
+  - The hooks: SessionStart; PostToolUse on Edit|Write (immediate checks on UI files); and a full-rule deep pass on Stop.
