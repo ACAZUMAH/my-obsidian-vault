@@ -11,3 +11,7 @@
 ## Evidence Boundary
 
 Establishes that Foundry has its own visual identity: UI design, style, colors and layout are not copied from LivelyCura. LivelyCura and the user's other projects remain references for structure, naming and flows only. The concrete Foundry identity is recorded in the project pages once designed.
+
+## Follow-Up Answer (same session)
+
+- The agent offered three directions: Cast (industrial), Technical (cobalt) and Molten (custom). The user chose "Cast (industrial) (Recommended)": warm concrete grey and near-black ink, condensed capital headings (Oswald) over a plain sans (Archivo), square edges and hard offset shadows, and one safety-orange signal. This is Hallmark's Formwork theme, applied to app screens.

@@ -22,6 +22,11 @@ confidence: high
 
 - Foundry gets its own UI: its own design, style, colors and layout. Nothing visual is copied from LivelyCura.
 - The user's existing projects stay references for structure, naming, flows and method. "Reference" never means copy and paste.
+- The chosen identity is **Cast** (user choice, same day), built from Hallmark's Formwork theme:
+  - warm concrete-grey paper and near-black ink;
+  - Oswald 700 capital headings over Archivo body text;
+  - radius 0, hard offset shadows in ink;
+  - one safety-orange signal, used only for the primary action, the current selection and the focus ring.
 
 ## Useful Details
 
