@@ -38,3 +38,13 @@ Establishes that Foundry has its own visual identity: UI design, style, colors a
 - Sidebar approved. Group the items under labels: Platform (Users, Roles) and Network (Organizations).
 - The page header, tables and pagination still need design work.
 - The code structure and architecture were rejected as messy. Refactor the admin portal to the user's own frontend conventions: study the user's existing projects and the vault's development manual first.
+
+## Page Design Approved (same session)
+
+- The agent mocked a redesigned Organizations page (`/Users/acazumah/Documents/Foundry/design-inspo/organizations-mock.html`):
+  - the sidebar grouped under Network and Platform;
+  - a breadcrumb, then the title with a total count and a primary action;
+  - the table in a bordered card with status tabs, counts and search inside it, and a tinted header band;
+  - monogram tiles and soft status pills;
+  - a footer with rows per page, a range and page numbers.
+- The user approved it ("yes"), except the totals strip: "this section is not necessary". The strip was removed.
