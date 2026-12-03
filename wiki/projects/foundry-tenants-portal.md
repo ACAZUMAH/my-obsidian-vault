@@ -27,7 +27,7 @@ The shared tenant management system, from the user directive of 2026-12-01 in [[
 
 ## Stack
 
-Same as [[foundry-admin-portal|Foundry Admin Portal]]: React 19, Vite 6, Mantine 9, Apollo Client 3, Redux Toolkit with redux-persist, React Router 7, Formik and Yup, and Vitest. It also uses `@mantine/modals`.
+Same as [[foundry-admin-portal|Foundry Admin Portal]]: React 19, Vite 6, Mantine 9, Apollo Client 3, Redux Toolkit with redux-persist, React Router 7, React Hook Form and Yup (Formik removed and banned), and Vitest. It also uses `@mantine/modals`.
 
 ## Architecture
 
@@ -66,6 +66,15 @@ Not deployed. `VITE_API_BASE_URL` handling is the same as Foundry admin's. Produ
 
 ## Constraints
 
+- **Built (2026-12-03).** The tenants portal was rebuilt to the approved mock and the user's code standard, with Foundry admin as the model:
+  - a sidebar topped by the organization switcher, whose menu always opens and leads to the overview;
+  - the Organization overview;
+  - sign in, password reset and No workspace;
+  - React Hook Form;
+  - `src/structure.test.ts`, naming tests and ESLint import bans (checked by `importBans.test.ts`).
+  The frozen session and workspace files are byte-identical. 417 tests pass. Sign-in, the overview, switching organizations, dark mode and the phone layout were checked in a browser against the seeded backend.
+- An owner's access card reads "Every permission in this organization": the backend's Owner role holds `*`. Permission names come from a local map, because tenants cannot read the permission catalog (a backend gap).
+- The "System" tag on system roles needs `isSystem` in the frozen session fragment; this awaits the user's decision.
 - No staff management, business modules or i18n yet. The main JS chunk is over 500 kB.
 
 ## Decisions And Rationale

@@ -8990,3 +8990,18 @@ Files touched:
 Key result:
 
 - The tenants portal build follows the approved mock and the user's code standard.
+
+## [2026-12-03] update | Foundry Tenants Portal Built To Approved Mock
+
+What changed:
+
+- Recorded that the tenants portal was rebuilt to the approved mock and the user's code standard (switcher-topped sidebar, organization overview, auth screens, React Hook Form, structure and import-ban tests), with the session and workspace infrastructure unchanged.
+
+Files touched:
+
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- 417 tests pass; verified in a browser against the seeded backend. Open: `isSystem` in the session fragment; no tenant-readable permission catalog.
