@@ -9005,3 +9005,18 @@ Files touched:
 Key result:
 
 - 417 tests pass; verified in a browser against the seeded backend. Open: `isSystem` in the session fragment; no tenant-readable permission catalog.
+
+## [2026-12-03] update | Bora Withdrawal Flow Handoff
+
+What changed:
+
+- Recorded the new customer-app handoff `docs/frontend-handoff-2026-12-03-withdrawals.md`, which describes the whole withdrawal flow and restates the 24 Nov payout and reason changes the app has not built.
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Agents know the withdrawal-flow handoff exists and that the app's `develop` still lacks the 24 Nov withdrawal changes.
