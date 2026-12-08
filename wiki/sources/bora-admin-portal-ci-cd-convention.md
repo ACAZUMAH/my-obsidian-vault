@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-10-19
-updated: 2026-10-19
+updated: 2026-12-08
 tags: [bora-capital, admin-portal, ci, github-actions, netlify, correction]
 sources:
   - ../../raw/sources/2026-10-19-bora-admin-portal-ci-cd-convention.md
@@ -31,11 +31,35 @@ confidence: high
 - The Bora backend follows the same naming (`DIGITALOCEAN_STAGGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`).
 - Setup for the admin portal is documented in its `docs/admin-portal/CI_CD.md`.
 
+## Hardening Found When Copying It (2026-12-08)
+
+Provenance: agent findings, not a user directive. Two independent agent reviews of the Imperium Vault Guard website's copy of these workflows produced them, with adversarial verification and local reproduction. None has yet been observed on a real GitHub run. They apply to the reference `livelycura-pharmacy-portal` too.
+
+- **Deploy order is not push order.** A job joins a job-level `concurrency` group only when the deploy job's `needs` finish. Under GitHub's default `queue: single`, a newly waiting job cancels the one already waiting. A revert that skips CI through the "already passed" marker, or a re-run of an old run, can then deploy an older `dist/` over a newer one, or cancel the newest deploy. Fix used in the website:
+  - A `Check Latest Commit` job runs before the environment job and lets the deploy run only while `github.sha` is still the branch head. A stale run then records no deployment and asks no reviewer.
+  - The deploy job repeats the check inside its concurrency group.
+  - The group sets `queue: max`. actionlint 1.7.12 does not know that key yet, so it is ignored in `.github/actionlint.yaml`.
+- **The marker lookup trusts fork pull requests.** A fork's pull request runs its own copy of the workflow, so it can upload a `ci-passed-<fingerprint>` artifact for code it never checked. Only accept artifacts whose `workflow_run` is non-null and whose `head_repository_id` equals `repository_id`.
+- **Leaving `CHANGELOG.md` out of the fingerprint is sound only while no check reads it.** The reference achieves that by listing it in `.prettierignore`, and a copy must keep that entry.
+- **netlify-cli:**
+  - Pin an exact version. The website uses 17.38.1, which ships a shrinkwrap.
+  - Install it in its own step, with no secrets in that step.
+  - Pass `NETLIFY_AUTH_TOKEN` and the site ID only to the steps that use them.
+- **Environment reviewers do not gate repository-level secrets.** Any workflow on any branch can read repository secrets, so production reviewers protect the job, not the Netlify token. Gating production needs two things:
+  - the production token held as a `production` environment secret;
+  - the token left at repository level, which staging uses, unable to reach the production site.
+
+  That departs from this convention, so the decision is open with the team.
+- **Marketing sites with a single indexable origin:**
+  - The production build fails unless `robots.txt` allows crawling.
+  - The staging build refuses a site URL that is empty, not https, not a bare origin, or the production host with or without `www`. It reads the production origin from the code instead of typing it again.
+
 ## Connections
 
 - [[../projects/livelycura-pharmacy-portal|LivelyCura Pharmacy Portal]]
 - [[../projects/bora-capital-backend|Bora Capital Backend]]
 - [[../syntheses/software-development-operating-manual|Software Development Operating Manual]]
+- [[../projects/imperium-vault-guard|Imperium Vault Guard]]
 
 ## Contradictions Or Tensions
 

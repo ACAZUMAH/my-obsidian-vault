@@ -9020,3 +9020,406 @@ Files touched:
 Key result:
 
 - Agents know the withdrawal-flow handoff exists and that the app's `develop` still lacks the 24 Nov withdrawal changes.
+
+## [2026-12-03] ingest | Foundry Portal Runtime Reference Correction
+
+What changed:
+
+- Captured the user's correction that the Foundry portals' Redux, Apollo configuration and providers don't follow the user's standard and that Foundry admin lacks a `SystemProvider`. Recorded that the "frozen" session files were an agent constraint, not a user rule, and that a backend contract difference justifies behavior, not a foreign structure. Added the rule to the software development manual and corrected both Foundry portal project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-03-foundry-portal-runtime-reference-correction.md`
+- `wiki/sources/foundry-portal-runtime-reference-correction.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents no longer treat the agent-built session layer as the user's standard. The remediation design (cross-tab policy, renewal strategy, organization-loss handling) is pending the user's decision.
+
+## [2026-12-03] ingest | Chat Summaries Carry The Full Write-Up
+
+What changed:
+
+- Captured the user's correction during LivelyCura payroll P2: a decision message must explain each item (the issue with an example, the options, the pick and its reasons) in the chat itself. Many items in one message is fine; a raw, compressed summary or a pointer to a document is not. Added the raw evidence, extended the HRM write-up source record and the personal operating manual's communication rule.
+
+Files touched:
+
+- `raw/sources/2026-12-03-livelycura-chat-summary-needs-full-write-up.md`
+- `wiki/sources/livelycura-hrm-feature-by-feature-review.md`
+- `wiki/syntheses/personal-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Agents present decision items in full in chat and never send terse or shorthand summaries to the owner.
+
+## [2026-12-03] ingest | Foundry Portal Runtime Decisions
+
+What changed:
+
+- Captured the user's adoption ("Adopt all") of the four runtime decisions for the Foundry portals: the LivelyCura pharmacy portal's runtime shape in both portals, token refresh on HTTP 401 inside the Apollo errorLink, a backend reuse grace window for a just-retired refresh token with a small `SystemProvider` storage-follow hook for multiple tabs, and the pharmacy `lostOrganization` workspace check in the tenants portal. Marked the admin page's agent-built Refresh and Cross-tab conventions as superseded.
+
+Files touched:
+
+- `raw/sources/2026-12-03-foundry-portal-runtime-decisions.md`
+- `wiki/sources/foundry-portal-runtime-reference-correction.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The runtime rework has an agreed design. Each remediation step still needs its own go-ahead.
+
+## [2026-12-03] update | Foundry Admin SystemProvider
+
+What changed:
+
+- Recorded rework step 2 on the Foundry admin project page: `src/providers/system/SystemProvider` (named export, Keks' form) replaced the agent-built `SessionProvider`; its `useCurrentUserQuery` hook moved under it and writes the session through `useAppAuthentication().updateAuthentication`. Admin keeps the LivelyCura admin portal's hook name.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `log.md`
+
+Key result:
+
+- Agents find admin's session loading in `src/providers/system`, as in the pharmacy portal and Keks.
+
+## [2026-12-03] ingest | Reference, Never Copy And Paste (Third Repeat)
+
+What changed:
+
+- Captured the user's third correction against copying from reference projects ("how many times do you want to tell you reference rather than coping and pasting?"), given after the agent wrote "the pharmacy portal wins" into both Foundry portals' `AGENTS.md`, justified changes by matching pharmacy files, and asked which reference's names Foundry admin should copy. Promoted the rule to a cross-project bullet in the software development manual and reworded the runtime source record and both Foundry project pages from "take the pharmacy portal's shape" to "follow the user's method, written for Foundry".
+
+Files touched:
+
+- `raw/sources/2026-12-03-foundry-reference-not-copy-correction.md`
+- `wiki/sources/foundry-portal-runtime-reference-correction.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents treat reference projects as the user's method, in every project and every layer, and never copy their files, names or details or ask which reference to copy.
+
+## [2026-12-04] update | Foundry Access Recheck (Rework Step 3)
+
+What changed:
+
+- Recorded rework step 3 on both Foundry project pages: `useAccessRecheck` in each `SystemProvider` asks `CurrentUser` again on focus, tab shown and a `FORBIDDEN` answer, at most once per 30 s; `accessRefusalLink` in front of `errorLink` hears refusals, including on retried requests; every `CurrentUser` answer reaches the session. The first version had ported the pharmacy portal's recheck hook and listener bus with renamed identifiers; it was rewritten in Foundry's own terms after review.
+- Added a reusable Apollo Client 3 lesson to the software development manual: a query mirrored into Redux needs `notifyOnNetworkStatusChange` and an error guard when other code writes the same state, and a check that must hear every answer sits in its own link in front of a retrying link.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents know how Foundry rechecks access while the app stays open, and avoid Apollo's repeated-answer and first-attempt-only traps in every project.
+
+## [2026-12-04] update | Foundry Refresh-Token Reuse Window
+
+What changed:
+
+- Preserved the user's grace window answer as raw evidence: after asking why a repeated refresh token should not get a new pair, the user approved option 1. A repeat within 30 seconds gets the same next refresh token and a fresh access token; a real refresh always returns a new pair; a token family was not chosen.
+- Added it to the Foundry portal runtime Source Record.
+- Recorded on the Foundry Backend page the implemented rotation (next token as an HMAC of the presented token and a per-refresh random salt, `rotatedAt`, `REFRESH_TOKEN_REUSE_GRACE_SECONDS`), the decision and its rejected alternatives, the review finding that led to the salt, the plain-index fix and drop migration, the 2026-12-04 verification, and the open reuse-detection decision.
+- Added a MongoDB lesson to the software development manual: equality lookups never use a `$type` partial index, and Mongoose keeps an old index silently, so an index change needs a drop migration.
+- Recorded the user's decision to leave reuse detection as built (it matches only a token one refresh old) as an accepted risk, with the declined fixes.
+
+Files touched:
+
+- `raw/sources/2026-12-04-foundry-refresh-reuse-grace-decision.md`
+- `raw/sources/2026-12-04-foundry-refresh-reuse-detection-left-as-is.md`
+- `wiki/sources/foundry-portal-runtime-reference-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents know how Foundry-Backend tolerates a repeated refresh token, why it hands back the same replacement, that its one-step reuse detection is an accepted risk, and how to index equality lookups in MongoDB.
+
+## [2026-12-04] update | Foundry Auth Folder Correction
+
+What changed:
+
+- Preserved the user's correction that Foundry-Backend's auth folder had too many files nobody could explain and that the dummy password check for a missing user was unwanted.
+- Added it to the Foundry portal runtime Source Record, a service-file convention to the Foundry Backend page, and a general lesson to the software development manual.
+- After the user said "fix everything", recorded the cleanup on the Foundry Backend page: LivelyCura described as a method-only reference, the 16-file auth layout, logout's 401 without a session, the removed session fields, the two-way rate limits, and the 2026-12-04 verification.
+
+Files touched:
+
+- `raw/sources/2026-12-04-foundry-auth-folder-too-many-files-correction.md`
+- `wiki/sources/foundry-portal-runtime-reference-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Agents keep single-caller steps inside their flow, write no pass-through wrappers, and add no defensive code the owner did not ask for.
+
+## [2026-12-04] update | Foundry Cross-Tab Follow (Rework Step 4)
+
+What changed:
+
+- Recorded rework step 4 on both Foundry portal pages: the Web Lock, in-lock storage re-read, user pinning and the old cross-tab modules are gone. `useSessionFromOtherTabs` in each `SystemProvider` follows other tabs through the same `getStoredSessionAction` rules (R1 reset, R2 reload, R3 adopt or write back, R4 reload or write back), and a refresh answer counts only while the store still holds the refresh token that was sent.
+- Recorded on the tenants page that logout now drops the active organization (the slice's `reset` returns the initial state), pending the user's answer.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- Agents know how both portals follow other tabs after step 4, with no Web Lock and one rule set shared by both.
+
+## [2026-12-04] ingest | Fix All Steps, Not Step By Step
+
+What changed:
+
+- Captured the user's correction that an approved multi-step plan runs whole, with no per-step go-ahead, and that logout drops the tenants portal's active organization.
+- Added the rule to the personal operating manual (Change And Remediation Work) and the software development manual (Change Control); extended the Foundry runtime Source Record and marked its per-step go-ahead reading superseded.
+
+Files touched:
+
+- `raw/sources/2026-12-04-foundry-fix-all-steps-correction.md`
+- `wiki/sources/foundry-portal-runtime-reference-correction.md`
+- `wiki/syntheses/personal-operating-manual.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Agents execute an approved plan to the end instead of pausing between its steps.
+
+## [2026-12-05] update | Foundry Portal Rework Steps 5 To 15 Done And Pushed
+
+What changed:
+
+- Recorded on both Foundry portal pages that rework steps 5 to 15 are done: refresh only on HTTP 401 inside `errorLink` (no Web Lock, timeout, clock offset or operation list), the cache cleared before every reset, `useLogoutMutation` in `src/hooks`, the navigation registry and landing hook in `layouts/main`, router loaders with a `RouteError` error page, and the vite env check. On the tenants page: login opens the first organization, a lost organization leads to `/access-lost` (no silent switch), logout drops the active organization (user decision), and the session fragment selects `isSystem`.
+- Replaced the stale step-4 notes (timeout, clock offset, "awaiting the user's answer", `/no-workspace` return exclusion) with the current behaviour, and added the 2026-12-05 verification records.
+- Recorded the first commits, pushed to the Foundry-Ltd GitHub organization at the user's request: admin `6c88426`, tenants `dd29d89`.
+
+Files touched:
+
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- Both portal pages describe the runtime as built and pushed.
+
+## [2026-12-05] ingest | Foundry Page Width Cap And Switcher Rework
+
+What changed:
+
+- Preserved the user's correction verbatim in `raw/sources/2026-12-05-foundry-page-width-and-switcher-correction.md`: "widen the pages" meant do not cramp content at laptop size; the MacBook width is the cap for wider screens. The user also rejected the tenants portal's built organization switcher.
+- Added both claims to the Foundry Own UI Design Directive Source Record.
+- Recorded on both portal pages the `--content-max` cap (74rem, fluid up to the 14" MacBook Pro width, then centred), and on the tenants page the reworked switcher (no frame, sidebar monogram hues, the role line back, a menu as wide as the sidebar's content).
+
+Files touched:
+
+- `raw/sources/2026-12-05-foundry-page-width-and-switcher-correction.md`
+- `wiki/sources/foundry-own-ui-design-directive.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- Page width in Foundry follows "fluid to the MacBook width, then capped and centred".
+
+## [2026-12-05] ingest | Foundry Tenants Switcher Shows No Role
+
+What changed:
+
+- Preserved the user's correction verbatim in `raw/sources/2026-12-05-foundry-switcher-no-role-correction.md`: the tenants organization switcher shows no role, on its button or its menu rows.
+- Added the claim to the Foundry Own UI Design Directive Source Record, with the lesson that a mock detail the user objects to is dropped.
+- Corrected the tenants portal page: the switcher shows the monogram tile and the name only.
+
+Files touched:
+
+- `raw/sources/2026-12-05-foundry-switcher-no-role-correction.md`
+- `wiki/sources/foundry-own-ui-design-directive.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- The tenants switcher is tile and name only.
+
+## [2026-12-05] ingest | Imperium Website Full Redesign Directive
+
+What changed:
+
+- Preserved the user's directive verbatim in `raw/sources/2026-12-05-imperium-website-full-redesign-directive.md`: the website starts now in `imperium-vault-gaurd`, the old UI and logo are replaced with a new premium identity, and every service and product category must be on the site.
+- Added the Imperium Website Redesign Directive Source Record and indexed it.
+- Updated the Imperium Vault Guard and Imperium Customer Portal project pages and the platform architecture: the website repository, the replaced brand, and the superseded "keep the crest logo and dark-vault-and-gold look" decision.
+
+Files touched:
+
+- `raw/sources/2026-12-05-imperium-website-full-redesign-directive.md`
+- `wiki/sources/imperium-website-redesign-directive.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/concepts/imperium-vault-guard-platform-architecture.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The Imperium brand and website are a full redesign; the old look is evidence only.
+- Same entry, later the same day: preserved the user's product answers (SERLP stack, sell-back listed, no confirmed facts, labelled stock imagery) in `raw/sources/2026-12-05-imperium-website-product-answers.md` and added them to the Source Record.
+
+## [2026-12-05] ingest | Imperium Website Direction From Real Inspiration
+
+What changed:
+
+- Preserved the user's correction in `raw/sources/2026-12-05-imperium-website-inspiration-correction.md`: two rounds of agent-drawn concept sketches were rejected as "looking too ai"; the look comes from real references on the internet and UI inspiration sites, and the site gets motion design.
+- Added it to the Imperium Website Redesign Directive Source Record, the Imperium Vault Guard project page and its index entry.
+- Extended the software development manual's "agree a new visual identity from real references" rule to marketing websites and to agent-drawn sketches.
+
+Files touched:
+
+- `raw/sources/2026-12-05-imperium-website-inspiration-correction.md`
+- `wiki/sources/imperium-website-redesign-directive.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Visual directions are picked from real screenshots, never from the agent's own drawings.
+
+## [2026-12-05] ingest | Imperium Website Direction Picked
+
+What changed:
+
+- Preserved the user's pick from the 17-reference gallery in `raw/sources/2026-12-05-imperium-website-direction-pick.md`: "A, with C and 13, 15".
+- Added the pick to the Imperium Website Redesign Directive Source Record, the Imperium Vault Guard project page and its index entry.
+
+Files touched:
+
+- `raw/sources/2026-12-05-imperium-website-direction-pick.md`
+- `wiki/sources/imperium-website-redesign-directive.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The website builds on dark maison with gold as light, catalogue grammar for objects, and Cartier and Bulgari motion.
+
+## [2026-12-05] ingest | Imperium Website Images Carry No Credits
+
+What changed:
+
+- Preserved the user's instruction in `raw/sources/2026-12-05-imperium-website-no-image-credits.md`: visible credits and captions come off the website's photographs.
+- Updated the Imperium Website Redesign Directive Source Record (superseding the "labelled stock" answer) and the Imperium Vault Guard project page.
+
+Files touched:
+
+- `raw/sources/2026-12-05-imperium-website-no-image-credits.md`
+- `wiki/sources/imperium-website-redesign-directive.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Website photographs show no credit; provenance stays in the repository.
+
+## [2026-12-08] update | Imperium Website Pages Built
+
+What changed:
+
+- Recorded on the Imperium Vault Guard project page that every public website page is built in the approved homepage system, from shared inner-page components. Unconfirmed wording stays hidden, and the forms say that sending is not available yet because the backend has no engagement module.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- The project page shows the website's current build state.
+
+## [2026-12-08] decision | Bora CDH Balanced Fund Live Without A Benchmark
+
+What changed:
+
+- Recorded that `CBF1100` (CDH Balanced Fund) is seeded live from its 31 Oct 2026 sheet, that a fund's benchmark became optional because the sheet prints none, that fact formats read calendar quarters and Cocoa bonds, and that its journey keeps only its two dated points (user decisions).
+
+Files touched:
+
+- `raw/sources/2026-12-08-bora-cdh-balanced-fund-live.md`
+- `wiki/sources/bora-fund-administration-access-control.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The project page no longer says the CDH fund seed waits for a fact sheet, and it records the optional benchmark.
+
+
+## [2026-12-08] ingest | Imperium Courier Service Moves Into The Website
+
+What changed:
+
+- Preserved the user's message in `raw/sources/2026-12-08-imperium-courier-service-merge.md`. The courier service, which collects customers' gold for the vault and delivers gold to buyers, is part of Imperium's offer. Its own website (https://www.imperiumsecurelogistics.com/), order tracking included, moves into the new website.
+- Updated the Imperium Website Redesign Directive Source Record and the Imperium Vault Guard project page.
+
+Files touched:
+
+- `raw/sources/2026-12-08-imperium-courier-service-merge.md`
+- `wiki/sources/imperium-website-redesign-directive.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The courier part is planned after the new photographs and the storage and delivery pages.
+
+
+## [2026-12-08] update | CI/CD Convention Hardening From The Imperium Website
+
+What changed:
+
+- Added "Hardening Found When Copying It (2026-12-08)" to the Bora Admin Portal CI/CD Convention Source Record. It records agent findings, not a user directive, from two independent reviews of the Imperium website's copy of the shared workflows. The findings cover:
+  - deploy order (a latest-commit gate job, a recheck inside the concurrency group, and `queue: max`);
+  - fork-proof "already passed" marker lookups;
+  - `CHANGELOG.md` in `.prettierignore`;
+  - a pinned netlify-cli installed without the token;
+  - environment reviewers not gating repository-level secrets (open decision);
+  - robots and origin guards for single-origin marketing sites.
+
+Files touched:
+
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `log.md`
+
+Key result:
+
+- The findings also apply to the reference `livelycura-pharmacy-portal` workflows. They have not yet been observed on a real GitHub run.
