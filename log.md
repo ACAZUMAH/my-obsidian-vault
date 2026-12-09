@@ -9507,3 +9507,18 @@ Files touched:
 Key result:
 
 - `yarn run check` passed with full Jest at 226 suites and 2197 tests and the production audit at zero advisories; uncommitted in the repository and not yet run against a real MongoDB.
+
+## [2026-12-09] update | Bora Mongoose 9 Upgrade Committed And Pushed
+
+What changed:
+
+- At the user's request, the Mongoose 9 and `ws` audit fix was committed to `bora-capital-backend` as `e351344` and pushed to `feature/updates`; the project history entry now says so.
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- The pre-commit hook reran the full suite (226 suites, 2197 tests); production CI and a real MongoDB run are still ahead.
