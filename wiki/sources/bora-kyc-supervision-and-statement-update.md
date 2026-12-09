@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-09-06
-updated: 2026-11-12
+updated: 2026-12-09
 tags: [bora-capital, backend, kyc, bcl, nia, statements]
 sources:
   - ../../raw/sources/2026-09-06-bora-kyc-supervision-and-statement-update.md
@@ -17,6 +17,7 @@ sources:
   - ../../raw/sources/2026-11-10-bora-nia-live-selfie-results.md
   - ../../raw/sources/2026-11-12-bora-kyc-jpeg-selfie.md
   - ../../raw/sources/2026-11-12-bora-nia-live-jpeg-match.md
+  - ../../raw/sources/2026-12-09-bora-walk-in-nia-verification.md
 ---
 
 # Bora KYC Supervision And Statement Update
@@ -39,6 +40,7 @@ sources:
 - Confirmation: [Live NIA match and non-match](../../raw/sources/2026-11-10-bora-nia-live-selfie-results.md), two user-run checks on 2026-11-10.
 - Update: [The NIA selfie can be a JPEG](../../raw/sources/2026-11-12-bora-kyc-jpeg-selfie.md), direct user request on 2026-11-12.
 - Confirmation: [Live NIA matches a JPEG](../../raw/sources/2026-11-12-bora-nia-live-jpeg-match.md), a user-run check on 2026-11-12.
+- Extension: [Walk-in Ghana Card page](../../raw/sources/2026-12-09-bora-walk-in-nia-verification.md), direct user request and decisions on 2026-12-09.
 
 ## Core Claims
 
@@ -50,6 +52,7 @@ sources:
 - Live NIA confirms the binary outcome the user wants (2026-11-10): a non-match is HTTP 200, code `01`, "Not Matched Found", `verified` "FALSE", and the customer gets 400 "Your selfie did not match…"; a match is HTTP 200, code `00`, "Verified Successfully", `verified` "TRUE", and the KYC goes on to BCL. `success` is true for both, so it means NIA processed the request; only `code` and `verified` decide. See [raw evidence](../../raw/sources/2026-11-10-bora-nia-live-selfie-results.md).
 - The NIA selfie can be a PNG or a JPEG (user request, 2026-11-12). The backend reads the format from the image's bytes, not the data URL label, and sends NIA `dataType` `PNG` or `JPG`; anything else is 400 "The selfie must be a PNG or JPEG image." NIA's document shows only PNG and no JPEG `dataType` value; live NIA confirmed JPEG on 2026-11-12: the user's own selfie as a JPEG with `dataType` `JPG` returned HTTP 200, code `00`, "Verified Successfully". The JPEG was 129 KB against 915 KB for the same selfie as a PNG. App changes: `docs/frontend-handoff-2026-11-12.md`. See [raw evidence](../../raw/sources/2026-11-12-bora-kyc-jpeg-selfie.md) and [the live JPEG match](../../raw/sources/2026-11-12-bora-nia-live-jpeg-match.md).
 - Before 2026-11-12, `scripts/nia_staging/testNiaSelfie.ts` converted every photo to PNG, so a run with a `.jpg` file sent NIA a PNG; only a run with `--format jpg` sends a JPEG. Read the printed `dataType`, not the input filename.
+- Walk-in customers are checked with NIA outside KYC (user decisions, 2026-12-09): a no-login page at `/walk-in/` behind a secret-link key calls NIA's yes/no and KYC face endpoints through `verifyNiaSelfie` and `verifyNiaSelfieWithRecord`, which share one NIA request. NIA's `person` record reaches staff only for a match, because NIA sends it even on a non-match. Walk-in limits are separate from KYC limits, and the card limit is keyed by an HMAC of the PIN.
 - Refused forms are kept (2026-11-06, at the user's request). When NIA fails or BCL returns a 400, `releaseKycSubmission` restores the prior status and saves the form to `kycSubmissions` in one `withTransaction` (user decision, 2026-11-06). The restore applies only while the claim is still held. If the claim changed or either write fails, both roll back, the claim stays `SUBMITTED`, and the request answers 502 for reconciliation. `updateKyc` accepts `PENDING` as well as `REJECTED` (`SUBMITTED`/`APPROVED` get 409 "KYC already submitted for this user"), so the customer corrects only what was refused instead of recapturing every document after an app restart. An uncertain BCL outcome (502, reconciliation) keeps the claim and saves nothing.
 - The ID front image is sent once (user decision, 2026-11-06). The app sends `imgIDFrontString` (now required on `CreateKycInput`) and `imgIDBackString`; `imgIDString` is gone from `CreateKycInput` and `UpdateKycInput`, and `formatPayload` sends the front image to BCL as both `imgIDString` and `imgIDFString`.
 - The Express JSON body limit stays at 5 MB for security (user decision, 2026-11-06). Fix a 413 by shrinking the payload, never by raising the limit.
@@ -89,6 +92,8 @@ sources:
 - The 2026-10-16 `updateKyc` was `REJECTED`-only; since 2026-11-06 it also accepts `PENDING`.
 
 ## Open Questions
+
+- May Bora's NIA merchant key use NIA's KYC face endpoint (`base_64/verification/kyc/face`), and which `person` fields does NIA return for it? Not live-checked at 2026-12-09; only the yes/no endpoint has live evidence.
 
 - What does NIA code `11` mean? NIA's document lists only 00 to 04, and the user's 2026-11-10 match and non-match runs did not reproduce it (both HTTP 200). The next staging occurrence logs NIA's PIN-redacted `msg`; otherwise ask NIA.
 

@@ -9423,3 +9423,20 @@ Files touched:
 Key result:
 
 - The findings also apply to the reference `livelycura-pharmacy-portal` workflows. They have not yet been observed on a real GitHub run.
+
+## [2026-12-09] ingest | Bora Walk-In Ghana Card Verification Page
+
+What changed:
+
+- Recorded the user's 2026-12-09 request and decisions for a walk-in Ghana Card page with two NIA REST endpoints in `bora-capital-backend`: no login, a secret link carrying `WALK_IN_ACCESS_KEY`, isolation from the app and admin APIs, and the NIA record shown only for a match.
+- Added the walk-in rules and the build-and-verification history to the project page, including the review fix that keys the card limit with an HMAC of the PIN.
+
+Files touched:
+
+- `raw/sources/2026-12-09-bora-walk-in-nia-verification.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Built and verified locally, uncommitted. Not live-checked against NIA's KYC endpoint, and the access key is not set in any environment yet.
