@@ -9440,3 +9440,19 @@ Files touched:
 Key result:
 
 - Built and verified locally, uncommitted. Not live-checked against NIA's KYC endpoint, and the access key is not set in any environment yet.
+
+## [2026-12-09] update | Bora Walk-In Page Moved To /verify
+
+What changed:
+
+- The user moved the walk-in Ghana Card page and its NIA endpoints from `/walk-in` to `/verify`. Updated the paths on the project page and the KYC source page, and recorded that the page now links its files and API relatively so the mount can change again.
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- The page renders at `/verify/` on the user's dev server; still uncommitted in the repository and not live-checked against NIA.
