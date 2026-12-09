@@ -1,0 +1,18 @@
+# Bora Ghana Card verification page: naming and photo-upload correction
+
+Date: 2026-12-09
+Source: direct user correction in a `bora-capital-backend` Claude Code session, after the page from `2026-12-09-bora-walk-in-nia-verification.md` was built, plus the code changed and verified in response (paraphrased except where quoted; profanity elided as [...]).
+
+Correction, in the user's words: "customers who [come] to the company in person doesn't mean you should [...] use walkin naming"; "they not [...] supposed to take self with their own pc camera"; "they are [...] verifying the customer not their self"; "they should [...] upload it"; "improve the ui a bit".
+
+Before this, the user had already renamed the mount from `/walk-in` to `/verify` (`src/routes/verify.router.ts`, `verifyRouter`), the controller to `src/controllers/verify.controller.ts` with exports `niaYesNoVerification` and `niaKycVerification`, the page folder to `public/verify/`, and the access-key variable in `.env.default` to `NIA_VERIFY_ACCESS_KEY` (without a comment).
+
+What the agent got wrong: it turned the user's description of the customers (people who come to the office) into the feature's name ("walk-in" in routes, env var, header, services, enums, audit events and docs), and it built the page around the staff member's own webcam ("selfie"), when staff are verifying a customer and must upload the customer's photo.
+
+Changed in response (uncommitted at recording):
+
+- Naming: no "walk-in" remains in `src/`, `tests/`, `docs/`, `public/`, README or `.env.default`. The user's own names are kept (`/verify`, `verifyRouter`, `niaYesNoVerification`, `niaKycVerification`, `NIA_VERIFY_ACCESS_KEY`). The module is `src/services/ghanaCardVerification/` (`verifyGhanaCard`, `reserveGhanaCardCheck`), the middleware is `verifyPageAccessKey` reading header `X-Verify-Page-Key`, the rate-limit scopes are `GHANA_CARD_VERIFICATION` and `GHANA_CARD_VERIFICATION_DAILY`, the audit events are `GHANA_CARD_VERIFICATION_YES_NO` and `GHANA_CARD_VERIFICATION_KYC`, and the docs are `docs/ghana-card-verification.md`. Staff messages say "photo", not "selfie". The shared `readNiaSelfieImage` gained an optional `imageName` (default `selfie`), so the mobile app's KYC messages are unchanged while this page's API says "The photo must be ...".
+- Page: the camera is removed. Staff upload the customer's photo by click, drag and drop, or paste. The browser decodes it with EXIF orientation, rejects anything below 640 x 480 (480 x 640 portrait), never crops, scales the longest side to at most 1280 px, and sends PNG, or JPEG when PNG is not under 1,000,000 bytes. Previews use `data:` URLs because the CSP blocks `blob:`. The UI was refined with Bora's logo colours: a three-step form, a clear result band, and the NIA record beside the NIA photo.
+- Review: a three-lens adversarial review (naming and contract, page correctness, regressions and security) found no repository defect above low severity. It fixed an answer that could paint after the link was revoked in another tab (a check token now drops stale answers) and a result message screen readers would not hear (the focused heading is now described by it).
+
+Verification: `tsc` clean, `yarn build`, `yarn format:check`, full Jest at 226 suites and 2195 tests. The compiled app ran in production mode with the real CSP against a fake NIA in the in-app browser: an uploaded 2400 x 1800 photo was sent as a 1280 x 960 PNG; a KYC match showed the record and NIA photo; a non-match showed no record; "Next customer" cleared everything; the limiter got the HMAC card key under the new scopes; the audit held only NIA's code and reference. No live NIA call was made.

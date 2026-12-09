@@ -9456,3 +9456,20 @@ Files touched:
 Key result:
 
 - The page renders at `/verify/` on the user's dev server; still uncommitted in the repository and not live-checked against NIA.
+
+## [2026-12-09] update | Bora Ghana Card Verification Naming And Upload Correction
+
+What changed:
+
+- Recorded the user's correction that the `/verify` page must not be named "walk-in" and that staff upload the customer's photo instead of using their own camera. Rewrote the page rule on the project page with the user's own names, the upload processing and the renamed limit scopes, and added the correction to the project history and the KYC source page.
+
+Files touched:
+
+- `raw/sources/2026-12-09-bora-verify-page-naming-and-upload-correction.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Renamed and upload-only page verified locally (full Jest 226 suites and 2195 tests, compiled app end to end against a fake NIA); still uncommitted in the repository and not live-checked against NIA.
