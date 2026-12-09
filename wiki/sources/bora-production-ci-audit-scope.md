@@ -2,10 +2,11 @@
 type: source
 status: active
 created: 2026-09-18
-updated: 2026-09-18
+updated: 2026-12-09
 tags: [bora-capital, ci, dependencies]
 sources:
   - ../../raw/sources/2026-09-18-bora-production-ci-audit-scope.md
+  - ../../raw/sources/2026-12-09-bora-mongoose-9-upgrade-for-production-audit.md
 ---
 
 # Bora Production CI Audit Scope
@@ -13,6 +14,7 @@ sources:
 ## Source
 
 - Raw file: [Direct user instruction](../../raw/sources/2026-09-18-bora-production-ci-audit-scope.md)
+- Raw file: [Mongoose 9 upgrade for the production audit](../../raw/sources/2026-12-09-bora-mongoose-9-upgrade-for-production-audit.md) (user decision, 2026-12-09)
 - Date: 2026-09-18
 - Author: User
 - Ingested: 2026-09-18
@@ -20,6 +22,7 @@ sources:
 ## Core Claims
 
 - Run `yarn audit:production` only in the production CI workflow, not the reusable workflow shared by PR and staging CI.
+- Clear high and critical advisories by upgrading; `security/audit-exceptions.json` stays empty. When the fix needs a major upgrade, the user chose the upgrade (Mongoose 8 to 9 for the critical `mongodb` SRV advisory, 2026-12-09) over a dated exception.
 
 ## Useful Details
 

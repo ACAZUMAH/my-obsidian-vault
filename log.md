@@ -9490,3 +9490,20 @@ Files touched:
 Key result:
 
 - The server owns every staff-facing error message, the page shows it with the request ID, an unset access key answers an explained 503, and failed checks offer Try again; verified locally, uncommitted in the repository.
+
+## [2026-12-09] update | Bora Mongoose 9 Upgrade For The Production Audit
+
+What changed:
+
+- Recorded the user's choice to upgrade the Bora backend from Mongoose 8 to 9 instead of excepting the critical `mongodb` SRV advisory, the `ws` fix, the Mongoose 9 code conventions (`QueryFilter`, `returnDocument: 'after'`), and the rule that audit advisories are cleared by upgrading.
+
+Files touched:
+
+- `raw/sources/2026-12-09-bora-mongoose-9-upgrade-for-production-audit.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-production-ci-audit-scope.md`
+- `log.md`
+
+Key result:
+
+- `yarn run check` passed with full Jest at 226 suites and 2197 tests and the production audit at zero advisories; uncommitted in the repository and not yet run against a real MongoDB.
