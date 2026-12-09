@@ -9473,3 +9473,20 @@ Files touched:
 Key result:
 
 - Renamed and upload-only page verified locally (full Jest 226 suites and 2195 tests, compiled app end to end against a fake NIA); still uncommitted in the repository and not live-checked against NIA.
+
+## [2026-12-09] update | Bora Verify Page Error Consistency Correction
+
+What changed:
+
+- Recorded the user's correction that the `/verify` page and the backend must report the same error, and that staff should be able to try a failed check again. Added the rule to the Ghana Card verification page entry, the project history and the KYC source page.
+
+Files touched:
+
+- `raw/sources/2026-12-09-bora-verify-page-error-consistency-correction.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- The server owns every staff-facing error message, the page shows it with the request ID, an unset access key answers an explained 503, and failed checks offer Try again; verified locally, uncommitted in the repository.
