@@ -9607,3 +9607,21 @@ Files touched:
 Key result:
 
 - One backend, one database; a new React frontend replaces `public/verify`.
+
+## [2026-12-10] update | Bora Out-Of-Branch Ghana Card Capture
+
+What changed:
+
+- Recorded the user's decision that on an out-of-branch link the customer takes a selfie and types or scans their Ghana Card number, with the agent's defaults (on-device OCR, 24-hour links with 3 checks), and the GraphQL backend built for it in `bora-capital-backend`, which replaced the REST `/verify` page.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-out-of-branch-capture.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- The verification backend is built and checked; the React frontend is next.
+
