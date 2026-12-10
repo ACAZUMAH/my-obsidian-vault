@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Wallet Key Fix And Verification Delete
+
+What changed:
+
+- Recorded that the wallet credential helper now accepts the owner's generator keys while still opening ciphertexts written under a canonical base64 key, closing the open risk logged earlier today. Recorded the new staff delete for Ghana Card verifications and its `ghanaCardVerification.delete` permission.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-wallet-key-fix-and-verification-delete.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Agents stop treating the wallet key format as a risk, and know how verification deletion behaves and who can do it.
+
+Follow-ups:
+
+- Grant `ghanaCardVerification.delete` to officer roles that should delete verifications.
+
 ## [2026-12-10] project | Bora Ghana Card Key Accepts Generator Keys
 
 What changed:
