@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Admin Portal Not A Reference; Codegen From Local API
+
+What changed:
+
+- Recorded the user's correction that `bora-admin-portal` is not their pattern, and that their GraphQL Codegen reads the running local API without a schema folder.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-admin-portal-not-a-reference-codegen.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Agents copy the user's own frontends, not the admin portal, and never add a root schema folder or sync script.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-10] project | Bora Ghana Card Verification On DigitalOcean
 
 What changed:

@@ -34,6 +34,7 @@ sources:
   - ../../raw/sources/2026-12-10-bora-app-domain-constant-not-env.md
   - ../../raw/sources/2026-12-10-bora-frontends-move-to-digitalocean.md
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-digitalocean-domain.md
+  - ../../raw/sources/2026-12-10-bora-admin-portal-not-a-reference-codegen.md
 ---
 
 # Bora KYC Supervision And Statement Update
@@ -67,6 +68,7 @@ sources:
 - Extension: [App domains are code constants](../../raw/sources/2026-12-10-bora-app-domain-constant-not-env.md), direct user correction on 2026-12-10: the Ghana Card verification app's domain is a literal in the backend constants and CORS list, like the admin portal's, never an env variable.
 - Extension: [Frontends move to DigitalOcean](../../raw/sources/2026-12-10-bora-frontends-move-to-digitalocean.md), direct user decision on 2026-12-10: Netlify is replaced by App Platform static sites.
 - Extension: [Verification app's DigitalOcean address](../../raw/sources/2026-12-10-bora-ghana-card-verification-digitalocean-domain.md), the user's own constants edit on 2026-12-10: `https://verify-gh-card-qviy2.ondigitalocean.app`.
+- Extension: [Admin portal is not a reference; codegen reads the local API](../../raw/sources/2026-12-10-bora-admin-portal-not-a-reference-codegen.md), direct user correction on 2026-12-10.
 
 ## Core Claims
 
