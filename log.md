@@ -9539,3 +9539,20 @@ Files touched:
 Key result:
 
 - The 2026-12-09 `/verify` page decisions are superseded in scope; planning comes first, and nothing is built or removed yet.
+
+## [2026-12-10] update | Bora Ghana Card Verification Staff Login
+
+What changed:
+
+- Recorded the user's choice of staff login, over a secret-entry page, for the standalone Ghana Card verification system.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-staff-login.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Access is settled; hosting, names, NIA account, endpoint, capture, retention and the Bora removal timing are still open.
