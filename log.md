@@ -9573,3 +9573,20 @@ Files touched:
 Key result:
 
 - The reference's features and flows guide the rebuild; its on-premises specifications, client-supplied items and timeline are not requirements.
+
+## [2026-12-10] update | Bora Ghana Card Verification Client And Defaults
+
+What changed:
+
+- Recorded the user's correction that the client is Bora and the existing `/verify` page is the in-branch page, the defaults the agent set for the standalone system, and the rule not to ask what the context answers.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-client-is-bora.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- The plan runs on Bora's infrastructure and accounts with stated defaults; only the go-ahead to build is pending.
