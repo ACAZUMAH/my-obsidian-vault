@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Ghana Card Key Accepts Generator Keys
+
+What changed:
+
+- Recorded the user's decision that `GHANA_CARD_ENCRYPTION_KEY` accepts any random secret of at least 32 characters, including the owner's alphanumeric 256-bit generator keys. Also recorded the open risk that the wallet helper still rejects such keys.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-key-any-secret.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Agents stop requiring base64 keys from the owner, and know an alphanumeric wallet key breaks wallet encryption.
+
+Follow-ups:
+
+- Confirm each environment's wallet key format before relying on wallet credential encryption.
+
 ## [2026-12-10] project | Bora Ghana Card Limit Kept Under Its Own Key
 
 What changed:
