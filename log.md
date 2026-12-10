@@ -9556,3 +9556,20 @@ Files touched:
 Key result:
 
 - Access is settled; hosting, names, NIA account, endpoint, capture, retention and the Bora removal timing are still open.
+
+## [2026-12-10] update | Bora Verification Proposal Is A Reference
+
+What changed:
+
+- Recorded the user's correction that the verification proposal belongs to another company and is only a reference for the system the client wants; the project page no longer calls it the client's proposal or assumes its hosting and NIA account.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-proposal-is-reference.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- The reference's features and flows guide the rebuild; its on-premises specifications, client-supplied items and timeline are not requirements.
