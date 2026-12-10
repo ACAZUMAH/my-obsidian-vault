@@ -9522,3 +9522,20 @@ Files touched:
 Key result:
 
 - The pre-commit hook reran the full suite (226 suites, 2197 tests); production CI and a real MongoDB run are still ahead.
+
+## [2026-12-10] update | Bora Ghana Card Verification Standalone Rebuild
+
+What changed:
+
+- Recorded the user's decision to rebuild the Ghana Card verification as its own project, out of the Bora backend, to the scope of the client's written proposal (out-of-branch SMS links, in-branch webcam capture, stored records, user management, roles, audit and reports), with access still open between a login and a secret-entry page.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-standalone-rebuild.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- The 2026-12-09 `/verify` page decisions are superseded in scope; planning comes first, and nothing is built or removed yet.

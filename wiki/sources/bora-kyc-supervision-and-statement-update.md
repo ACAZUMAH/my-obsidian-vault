@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-09-06
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [bora-capital, backend, kyc, bcl, nia, statements]
 sources:
   - ../../raw/sources/2026-09-06-bora-kyc-supervision-and-statement-update.md
@@ -20,6 +20,7 @@ sources:
   - ../../raw/sources/2026-12-09-bora-walk-in-nia-verification.md
   - ../../raw/sources/2026-12-09-bora-verify-page-naming-and-upload-correction.md
   - ../../raw/sources/2026-12-09-bora-verify-page-error-consistency-correction.md
+  - ../../raw/sources/2026-12-10-bora-ghana-card-verification-standalone-rebuild.md
 ---
 
 # Bora KYC Supervision And Statement Update
