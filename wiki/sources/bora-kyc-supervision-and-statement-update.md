@@ -27,6 +27,7 @@ sources:
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-same-backend.md
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-out-of-branch-capture.md
   - ../../raw/sources/2026-12-10-bora-ghana-card-own-encryption-key.md
+  - ../../raw/sources/2026-12-10-bora-ghana-card-limit-kept-own-key.md
 ---
 
 # Bora KYC Supervision And Statement Update
@@ -53,6 +54,7 @@ sources:
 - Extension: [Ghana Card verification page correction](../../raw/sources/2026-12-09-bora-verify-page-naming-and-upload-correction.md), direct user correction of the naming and photo capture on 2026-12-09.
 - Extension: [Ghana Card verification page error-consistency correction](../../raw/sources/2026-12-09-bora-verify-page-error-consistency-correction.md), direct user correction on 2026-12-09: the page must show the server's own error message, and failed checks offer Try again.
 - Extension: [Ghana Card verification's own encryption key](../../raw/sources/2026-12-10-bora-ghana-card-own-encryption-key.md), direct user correction on 2026-12-10: the PIN and NIA record use a Ghana Card helper and key of their own, never the wallet credential envelope.
+- Extension: [Ghana Card per-card limit kept, under its own key](../../raw/sources/2026-12-10-bora-ghana-card-limit-kept-own-key.md), direct user decision on 2026-12-10: keep 5 checks per card per 24 hours; the card's lookup key moves off `NIA_MERCHANT_KEY`.
 
 ## Core Claims
 

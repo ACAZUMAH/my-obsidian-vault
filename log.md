@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Ghana Card Limit Kept Under Its Own Key
+
+What changed:
+
+- Recorded the user's decision to keep the per-card daily limit (5 checks per Ghana Card per 24 hours) and that its lookup key now uses Ghana Card's own key instead of `NIA_MERCHANT_KEY`.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-limit-kept-own-key.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- No Ghana Card secret depends on another feature's or provider's key.
+
+Follow-ups:
+
+- The 100-a-day cap for all of Bora is still an agent default awaiting the user's number.
+
 ## [2026-12-10] project | Bora Features Own Their Helpers And Keys
 
 What changed:
