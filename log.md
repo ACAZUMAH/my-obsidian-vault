@@ -2,6 +2,45 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Features Own Their Helpers And Keys
+
+What changed:
+
+- Recorded the user's correction that every Bora feature owns its helpers, keys and secrets. Ghana Card verification now encrypts the PIN and NIA record under its own `GHANA_CARD_ENCRYPTION_KEY`, not the wallet credential envelope.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-own-encryption-key.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Agents stop reusing one feature's security helper or key for another.
+
+Follow-ups:
+
+- None.
+
+## [2026-12-10] synthesis | Existing Client Brands Beat Outside References
+
+What changed:
+
+- Added to the UI-reference rule that a client with an existing brand keeps it: outside references shape layout and flow only. Recorded Bora's brand sources (admin portal tokens, Inter for staff tools, Manrope for customer pages).
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Agents stop offering third-party colour directions for Bora apps.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-10] maintenance | Bora Ghana Card Verification Frontend Built
 
 What changed:
