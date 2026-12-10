@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora App Domains Are Code Constants
+
+What changed:
+
+- Recorded the user's correction that Bora client app domains are literals in the backend constants and CORS whitelist, as the admin portal's is, never env variables. Replaced the Ghana Card verification app's env-based address on the project page.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-app-domain-constant-not-env.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Agents copy the admin portal's domain pattern instead of adding configuration.
+
+Follow-ups:
+
+- Confirm the Netlify site name matches `bora-ghana-card-verification`.
+
 ## [2026-12-10] project | Bora Ghana Card Verification Production-Only CI/CD
 
 What changed:
