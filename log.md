@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Ghana Card Verification Production-Only CI/CD
+
+What changed:
+
+- Recorded the user's decision that the Ghana Card verification frontend deploys to production only, and the GitHub Actions and Netlify setup built for it.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-production-only-cicd.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Agents do not add a staging pipeline for this app, and know the repository secrets and backend setting it needs.
+
+Follow-ups:
+
+- Confirm the first GitHub run once the repository exists.
+
 ## [2026-12-10] project | Bora Wallet Key Fix And Verification Delete
 
 What changed:
