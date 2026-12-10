@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] project | Bora Frontends Move To DigitalOcean
+
+What changed:
+
+- Recorded the user's decision to move every Bora web frontend from Netlify to DigitalOcean App Platform, with the free-tier limits and the loss of custom response headers checked against DigitalOcean's docs.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-frontends-move-to-digitalocean.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- Agents plan frontend hosting on App Platform, within three free static apps, and change the backend's app domains when the apps exist.
+
+Follow-ups:
+
+- Record the new app domains once the apps exist.
+
 ## [2026-12-10] project | Bora App Domains Are Code Constants
 
 What changed:

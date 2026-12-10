@@ -32,6 +32,7 @@ sources:
   - ../../raw/sources/2026-12-10-bora-wallet-key-fix-and-verification-delete.md
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-production-only-cicd.md
   - ../../raw/sources/2026-12-10-bora-app-domain-constant-not-env.md
+  - ../../raw/sources/2026-12-10-bora-frontends-move-to-digitalocean.md
 ---
 
 # Bora KYC Supervision And Statement Update
@@ -63,6 +64,7 @@ sources:
 - Extension: [Wallet key fix and verification delete](../../raw/sources/2026-12-10-bora-wallet-key-fix-and-verification-delete.md), direct user request on 2026-12-10: the wallet helper accepts generator keys while still opening canonical-base64-key ciphertexts, and staff with `ghanaCardVerification.delete` can delete a verification from its detail page.
 - Extension: [Ghana Card verification frontend deploys to production only](../../raw/sources/2026-12-10-bora-ghana-card-verification-production-only-cicd.md), direct user request on 2026-12-10: GitHub Actions CI and a Netlify production deploy, with no staging.
 - Extension: [App domains are code constants](../../raw/sources/2026-12-10-bora-app-domain-constant-not-env.md), direct user correction on 2026-12-10: the Ghana Card verification app's domain is a literal in the backend constants and CORS list, like the admin portal's, never an env variable.
+- Extension: [Frontends move to DigitalOcean](../../raw/sources/2026-12-10-bora-frontends-move-to-digitalocean.md), direct user decision on 2026-12-10: Netlify is replaced by App Platform static sites.
 
 ## Core Claims
 
