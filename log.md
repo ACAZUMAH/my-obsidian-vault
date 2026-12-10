@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-10] maintenance | Bora Ghana Card Verification Frontend Built
+
+What changed:
+
+- Recorded the React frontend `bora-ghana-card-verification`, its end-to-end check against a throwaway local stack, the four bugs that run fixed, and the local-stack lessons (staging `.env` fallback, hard-coded SMS URLs, migrations failing on a fresh database, the admin portal stack seeding no administrator).
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Agents can run the verification app locally without reaching staging, NIA or real SMS, and know what the local stack cannot show.
+
+Follow-ups:
+
+- Commit both repositories when the user asks; check the camera and scan on a real phone and against live NIA.
+
 ## [2026-11-30] ingest | Bora Oye Moves To OpenAI gpt-6-luna
 
 What changed:
