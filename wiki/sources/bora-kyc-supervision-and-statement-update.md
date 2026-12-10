@@ -24,6 +24,7 @@ sources:
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-staff-login.md
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-proposal-is-reference.md
   - ../../raw/sources/2026-12-10-bora-ghana-card-verification-client-is-bora.md
+  - ../../raw/sources/2026-12-10-bora-ghana-card-verification-same-backend.md
 ---
 
 # Bora KYC Supervision And Statement Update

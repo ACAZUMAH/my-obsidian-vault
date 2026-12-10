@@ -9590,3 +9590,20 @@ Files touched:
 Key result:
 
 - The plan runs on Bora's infrastructure and accounts with stated defaults; only the go-ahead to build is pending.
+
+## [2026-12-10] update | Bora Ghana Card Verification Stays In The Backend
+
+What changed:
+
+- Recorded the user's correction that the Ghana Card verification system keeps `bora-capital-backend` and its database, and only its frontend becomes a separate React project; the second-backend plan is withdrawn and the defaults now reuse Bora's staff accounts, permissions, audit, SMS and NIA client.
+
+Files touched:
+
+- `raw/sources/2026-12-10-bora-ghana-card-verification-same-backend.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/sources/bora-kyc-supervision-and-statement-update.md`
+- `log.md`
+
+Key result:
+
+- One backend, one database; a new React frontend replaces `public/verify`.
