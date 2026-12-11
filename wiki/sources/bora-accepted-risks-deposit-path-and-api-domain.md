@@ -7,6 +7,7 @@ tags: [bora-capital, backend, security, rate-limiting, payments, paystack, digit
 sources:
   - ../../raw/sources/2026-11-19-bora-accepted-risks-deposit-path-and-api-domain.md
   - ../../raw/sources/2026-12-11-bora-subdomains-on-boradvisors.md
+  - ../../raw/sources/2026-12-11-bora-admin-portal-subdomain.md
 source_date: 2026-11-19
 ingested: 2026-11-19
 confidence: high
@@ -46,7 +47,7 @@ confidence: high
 
 - Supersedes the flat 20-per-IP-per-hour signup cap recorded on 2026-10-12 in [[bora-client-ip-app-platform|Bora Client IP Behind DigitalOcean App Platform]]; the code has held 200 since 2026-10-30.
 - Supersedes the project page's "legacy direct-deposit mutation remains for compatibility" and its open `depositCash` concern, once deployed.
-- **Superseded (user, 2026-12-11):** the `api.boradvisors.com` recommendation. That name belongs to a different server and must not be repointed or deleted. The staging API now answers at `staging.app.api.boradvisors.com` and the Ghana Card verification app at `verify.boradvisors.com`; no production API name is chosen yet ([raw evidence](../../raw/sources/2026-12-11-bora-subdomains-on-boradvisors.md)).
+- **Superseded (user, 2026-12-11):** the `api.boradvisors.com` recommendation. That name belongs to a different server and must not be repointed or deleted. The staging API now answers at `staging.app.api.boradvisors.com` and the Ghana Card verification app at `verify.boradvisors.com`; no production API name is chosen yet ([raw evidence](../../raw/sources/2026-12-11-bora-subdomains-on-boradvisors.md)). The production admin portal is `admin.app.boradvisors.com` ([raw evidence](../../raw/sources/2026-12-11-bora-admin-portal-subdomain.md)).
 
 ## Open Questions
 

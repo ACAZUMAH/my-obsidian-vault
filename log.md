@@ -9938,3 +9938,20 @@ Key result:
 
 - The backend's verification app domain constant still needs to move to `verify.boradvisors.com`.
 
+
+## [2026-12-11] update | Bora Admin Portal Subdomain
+
+What changed:
+
+- Recorded the user's choice of `admin.app.boradvisors.com` for the production admin portal, the backend constant and CORS change that names it, and that staff invitation links still come from `ADMIN_PORTAL_URL`.
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-admin-portal-subdomain.md`
+- `wiki/sources/bora-accepted-risks-deposit-path-and-api-domain.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- The admin portal's production name is settled; the production API name is still open.
