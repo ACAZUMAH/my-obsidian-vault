@@ -9906,3 +9906,18 @@ Key result:
 
 - The change is uncommitted on the portal's `develop`; the backend's admin portal domain changes once the DigitalOcean app exists.
 
+## [2026-12-11] update | Bora Admin Portal CI Split Into Jobs
+
+What changed:
+
+- Recorded that the Bora admin portal's reusable CI now follows the jobs layout (Install, Lint and Format, Build Web, Test shards, CI Pipeline) adapted to npm, at the user's go-ahead.
+
+Files touched:
+
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `log.md`
+
+Key result:
+
+- Uncommitted on the portal's `develop`; the required branch check becomes `ci / CI Pipeline`.
+

@@ -42,6 +42,7 @@ Source: [raw evidence](../../raw/sources/2026-12-11-web-ci-jobs-layout-correctio
 - The Bora backend follows the same naming (`DIGITALOCEAN_STAGGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`).
 - Setup for the admin portal is documented in its `docs/admin-portal/CI_CD.md`.
 - Since 2026-12-11 (user instruction) the admin portal's production deploys to a DigitalOcean App Platform static site through the `production-build` branch and `doctl apps create-deployment --wait` (secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_PRODUCTION_APP_ID`); staging stays on Netlify. Its production domain in the backend constants changes when the app exists ([raw evidence](../../raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md)).
+- Since 2026-12-11 (user: "Yes, split it") the admin portal's `reusable.yml` follows the jobs layout with npm: `Install` (marker lookup, `npm ci` into an exact `node_modules` cache via `.github/actions/setup-dependencies`), `Lint and Format` (lint, format, `codegen:check`, `security:scan`, `security:audit`), `Build Web` (`tsc -b` + `vite build`, replacing the separate typecheck), two `Test` shards, and the gating `CI Pipeline`. The required branch check becomes `ci / CI Pipeline`.
 
 ## Hardening Found When Copying It (2026-12-08)
 
