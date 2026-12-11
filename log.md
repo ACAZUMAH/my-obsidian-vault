@@ -9851,3 +9851,22 @@ Key result:
 
 - The verification backend is built and checked; the React frontend is next.
 
+## [2026-12-11] update | Web CI Builds In The Deploy Job
+
+What changed:
+
+- Recorded the user's correction that web CI/CD copies their own `compflow-client-portal` workflows, whose production deploy job writes `.env` from `vars.PRODUCTION_API_BASE_URL`, builds and deploys `dist/`, replacing the agent's build → artifact → deploy and host-side-build layouts; and the DigitalOcean adaptation (push `dist/` to a `production-build` branch, then `doctl apps create-deployment --wait`) first used for `bora-ghana-card-verification`.
+
+Files touched:
+
+- `raw/sources/2026-12-11-web-ci-builds-in-deploy-job-correction.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The manual's web CI rule now points at the user's template; the verification app's CI follows it, uncommitted and not yet run on GitHub.
+
