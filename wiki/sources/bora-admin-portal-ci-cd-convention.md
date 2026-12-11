@@ -10,6 +10,7 @@ sources:
   - ../../raw/sources/2026-12-11-web-ci-jobs-layout-correction.md
   - ../../raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md
   - ../../raw/sources/2026-12-11-bora-do-static-sites-build-from-source.md
+  - ../../raw/sources/2026-12-11-bora-ci-bakes-envs-correction.md
 source_date: 2026-10-19
 ingested: 2026-10-19
 confidence: high
@@ -43,7 +44,8 @@ Source: [raw evidence](../../raw/sources/2026-12-11-web-ci-jobs-layout-correctio
 - The Bora backend follows the same naming (`DIGITALOCEAN_STAGGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`).
 - Setup for the admin portal is documented in its `docs/admin-portal/CI_CD.md`.
 - Since 2026-12-11 (user instruction) the admin portal's production deploys to a DigitalOcean App Platform static site through the `production-build` branch and `doctl apps create-deployment --wait` (secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_PRODUCTION_APP_ID`); staging stays on Netlify. Its production domain in the backend constants changes when the app exists ([raw evidence](../../raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md)).
-- **Correction (user, 2026-12-11):** DigitalOcean builds the Bora static sites from source, with the `VITE_*` variables set in the DigitalOcean app at build time; CI's `production-build` push and `doctl` call only trigger that rebuild, and the served bundle is DigitalOcean's. The admin portal needs `VITE_API_URL`, `VITE_APP_ENV` and optionally `VITE_WS_URL` there (the verification app needs `VITE_API_BASE_URL`). Never tell the user to switch an app's source to `production-build` ([raw evidence](../../raw/sources/2026-12-11-bora-do-static-sites-build-from-source.md)).
+- **Superseded (user, 2026-12-11):** the `VITE_*`-in-DigitalOcean advice below was wrong. The user's design is that CI bakes the environment from GitHub variables and the DigitalOcean static site serves `production-build` as-is (`environment_slug: html`, no build command, no environment variables); both DigitalOcean apps were found rebuilding from source instead, which is what the App Spec must fix ([raw evidence](../../raw/sources/2026-12-11-bora-ci-bakes-envs-correction.md)).
+- ~~Withdrawn:~~ DigitalOcean builds the Bora static sites from source, with the `VITE_*` variables set in the DigitalOcean app at build time; CI's `production-build` push and `doctl` call only trigger that rebuild, and the served bundle is DigitalOcean's. The admin portal needs `VITE_API_URL`, `VITE_APP_ENV` and optionally `VITE_WS_URL` there (the verification app needs `VITE_API_BASE_URL`). Never tell the user to switch an app's source to `production-build` ([raw evidence](../../raw/sources/2026-12-11-bora-do-static-sites-build-from-source.md)).
 - Since 2026-12-11 (user: "Yes, split it") the admin portal's `reusable.yml` follows the jobs layout with npm: `Install` (marker lookup, `npm ci` into an exact `node_modules` cache via `.github/actions/setup-dependencies`), `Lint and Format` (lint, format, `codegen:check`, `security:scan`, `security:audit`), `Build Web` (`tsc -b` + `vite build`, replacing the separate typecheck), two `Test` shards, and the gating `CI Pipeline`. The required branch check becomes `ci / CI Pipeline`.
 
 ## Hardening Found When Copying It (2026-12-08)

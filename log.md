@@ -9988,3 +9988,19 @@ Files touched:
 Key result:
 
 - Admin portal configuration errors on DigitalOcean come from missing or misnamed build-time `VITE_*` variables in the DigitalOcean app.
+
+## [2026-12-11] update | Bora Web Envs Baked By CI
+
+What changed:
+
+- Recorded the user's correction that `VITE_*` values come from GitHub CI, superseding the same-day note that told them to set the values in DigitalOcean, with the bundle comparison showing both DigitalOcean apps rebuild from source.
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-ci-bakes-envs-correction.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `log.md`
+
+Key result:
+
+- DigitalOcean static sites must serve CI's `production-build` without building; the App Spec, not DigitalOcean env vars, is the fix.
