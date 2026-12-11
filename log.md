@@ -10004,3 +10004,19 @@ Files touched:
 Key result:
 
 - DigitalOcean static sites must serve CI's `production-build` without building; the App Spec, not DigitalOcean env vars, is the fix.
+
+## [2026-12-11] update | Say Unknown Instead Of Guessing
+
+What changed:
+
+- Recorded the user's rule to say "I don't know why" when a cause sits in a system the agent cannot see, and marked the earlier "DigitalOcean rebuilds from source" claim as an unverified inference.
+
+Files touched:
+
+- `raw/sources/2026-12-11-say-unknown-instead-of-guessing.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `log.md`
+
+Key result:
+
+- Unverified explanations of external configuration are no longer recorded or presented as fact.
