@@ -9921,3 +9921,20 @@ Key result:
 
 - Uncommitted on the portal's `develop`; the required branch check becomes `ci / CI Pipeline`.
 
+## [2026-12-11] update | Bora Subdomains On boradvisors.com
+
+What changed:
+
+- Recorded that `api.boradvisors.com` belongs to a different server (user, 2026-12-11), superseding the recommendation to use it for the Bora API, and the subdomains the user added: `verify.boradvisors.com` and `staging.app.api.boradvisors.com`, both CNAMEs at Bluehost to App Platform and working over HTTPS.
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-subdomains-on-boradvisors.md`
+- `wiki/sources/bora-accepted-risks-deposit-path-and-api-domain.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- The backend's verification app domain constant still needs to move to `verify.boradvisors.com`.
+
