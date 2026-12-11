@@ -9972,3 +9972,19 @@ Files touched:
 Key result:
 
 - No Bora client app address is read from an environment variable any more.
+
+## [2026-12-11] update | Bora DigitalOcean Static Sites Build From Source
+
+What changed:
+
+- Recorded the user's correction, backed by the served bundles, that DigitalOcean builds the Bora static sites from source with `VITE_*` variables set in the DigitalOcean app, so CI's `production-build` branch is not what is served.
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-do-static-sites-build-from-source.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `log.md`
+
+Key result:
+
+- Admin portal configuration errors on DigitalOcean come from missing or misnamed build-time `VITE_*` variables in the DigitalOcean app.
