@@ -9870,3 +9870,22 @@ Key result:
 
 - The manual's web CI rule now points at the user's template; the verification app's CI follows it, uncommitted and not yet run on GitHub.
 
+## [2026-12-11] update | Web CI Jobs Layout Confirmed
+
+What changed:
+
+- Recorded the user's correction that every web CI is split into jobs (reusable install, lint-format, build, test; production build-production → deploy-production), copied from `livelycura-admin-portal`, and withdrew the same day's compflow-based note that the deploy job should build.
+
+Files touched:
+
+- `raw/sources/2026-12-11-web-ci-jobs-layout-correction.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The manual and the CI convention page say jobs layout again; the verification app's CI follows `livelycura-admin-portal`, uncommitted and not yet run on GitHub.
+

@@ -7,6 +7,7 @@ tags: [bora-capital, admin-portal, ci, github-actions, netlify, correction]
 sources:
   - ../../raw/sources/2026-10-19-bora-admin-portal-ci-cd-convention.md
   - ../../raw/sources/2026-12-11-web-ci-builds-in-deploy-job-correction.md
+  - ../../raw/sources/2026-12-11-web-ci-jobs-layout-correction.md
 source_date: 2026-10-19
 ingested: 2026-10-19
 confidence: high
@@ -27,14 +28,13 @@ confidence: high
 - API URLs are repository-level variables with the environment in the name (`STAGING_API_BASE_URL` / `PRODUCTION_API_BASE_URL` in the pharmacy portal, `STAGING_API_URL` / `PRODUCTION_API_URL` in the Bora admin portal). Never hardcode API URLs in workflow YAML, and never use one variable name scoped per GitHub environment.
 - Secrets are repository-level and environment-named: `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`. GitHub environments carry only protection rules, such as production reviewers.
 
-## Correction: The User's Own Template (2026-12-11)
+## Jobs Layout Confirmed (2026-12-11)
 
-Source: [raw evidence](../../raw/sources/2026-12-11-web-ci-builds-in-deploy-job-correction.md). User words: "is that fucking how I write cis in my other projects?? you fucking deploy without building".
+Source: [raw evidence](../../raw/sources/2026-12-11-web-ci-jobs-layout-correction.md). User words: "every fucking ci has jobs has steps", reusable "install, format, build, test", production "build for production, deploy to production", "even fucking foundary we started recently".
 
-- The canonical web CI/CD is `compFlow/compflow-client-portal`, byte-identical in `compflow` and `keks-admin-portal`, all authored by the user. Copy its three files as they are: `ci.yml` (pull request and push to `[main, develop]`), `ci_reuseable.yml` (install, `CI=false yarn build`, `yarn test --u`; tag-pinned actions, no lint, audit, permissions or concurrency) and `production.yml`.
-- The production deploy job builds what it ships: it writes `.env` in a "Create environment file" step from `vars.PRODUCTION_API_BASE_URL`, runs `CI=false yarn build`, then deploys `dist/`. There is no separate build job, no artifact, and no build on the hosting side.
-- The build-job → artifact → deploy-job layout in the Core Claims above, and the `bora-admin-portal`, current `livelycura-pharmacy-portal` and `imperium-vault-guard` workflows, are agent-written. Do not copy them for a new web app.
-- On DigitalOcean App Platform, whose static sites build only from git, the deploy step force-pushes the built `dist/` to a `production-build` branch and runs `doctl apps create-deployment <app id> --wait`. The static site sources that branch with no build command or output directory and no environment variables, and stays on the free tier at the same address. First used for `bora-ghana-card-verification` (secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_PRODUCTION_APP_ID`).
+- The Core Claims stand. Web CI/CD is split into jobs: `ci_reuseable.yml` runs `install`, then `lint-format`, `build` and `test`, then a `ci` job that gates on all of them; `production.yml` (and `staging.yml`) runs `ci`, `build-production` (build with the environment's variables, upload the bundle) and `deploy-production` (download, deploy). Copy `LivelyCura/livelycura-admin-portal/.github` (the same in `livelycura-pharmacy-portal` and Foundry's `imperium-vault-gaurd`), including `.github/actions/setup-dependencies` and `.github/scripts/report-tests.mjs`.
+- Withdrawn: earlier the same day an agent recorded `compflow-client-portal`'s single-job CI (build inside the deploy job) as the user's template ([raw evidence](../../raw/sources/2026-12-11-web-ci-builds-in-deploy-job-correction.md)). The user rejected it; compflow has nothing to do with other projects' CI.
+- On DigitalOcean App Platform, whose static sites deploy only from git, `deploy-production` force-pushes the downloaded bundle as the whole `production-build` branch and runs `doctl apps create-deployment <app id> --wait`. The static site sources that branch with no build command, output directory or environment variables, and stays on the free tier at the same address. First used for `bora-ghana-card-verification` (secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_PRODUCTION_APP_ID`; repository variable `PRODUCTION_API_BASE_URL`).
 
 ## Useful Details
 
@@ -73,7 +73,7 @@ Provenance: agent findings, not a user directive. Two independent agent reviews 
 
 ## Contradictions Or Tensions
 
-- The 2026-10-19 Core Claims name `livelycura-pharmacy-portal` and a build → artifact → deploy layout as the pattern. The user's 2026-12-11 correction supersedes the layout: the deploy job builds, as in `compflow-client-portal`. The environment-named variable and secret rule still holds.
+- An agent's 2026-12-11 note that the deploy job should build (`compflow-client-portal`) contradicted the Core Claims; the user rejected it the same day and confirmed the jobs layout. Resolved in favour of the Core Claims.
 
 ## Open Questions
 
