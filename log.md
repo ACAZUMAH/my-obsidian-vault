@@ -9889,3 +9889,20 @@ Key result:
 
 - The manual and the CI convention page say jobs layout again; the verification app's CI follows `livelycura-admin-portal`, uncommitted and not yet run on GitHub.
 
+## [2026-12-11] update | Bora Admin Portal Production To DigitalOcean
+
+What changed:
+
+- Recorded the user's instruction that the Bora admin portal deploys production to DigitalOcean App Platform while staging stays on Netlify, and the workflow change that does it (bundle pushed to `production-build`, then `doctl apps create-deployment --wait`).
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- The change is uncommitted on the portal's `develop`; the backend's admin portal domain changes once the DigitalOcean app exists.
+

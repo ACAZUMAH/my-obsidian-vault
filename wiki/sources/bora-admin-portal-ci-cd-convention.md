@@ -8,6 +8,7 @@ sources:
   - ../../raw/sources/2026-10-19-bora-admin-portal-ci-cd-convention.md
   - ../../raw/sources/2026-12-11-web-ci-builds-in-deploy-job-correction.md
   - ../../raw/sources/2026-12-11-web-ci-jobs-layout-correction.md
+  - ../../raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md
 source_date: 2026-10-19
 ingested: 2026-10-19
 confidence: high
@@ -40,6 +41,7 @@ Source: [raw evidence](../../raw/sources/2026-12-11-web-ci-jobs-layout-correctio
 
 - The Bora backend follows the same naming (`DIGITALOCEAN_STAGGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`).
 - Setup for the admin portal is documented in its `docs/admin-portal/CI_CD.md`.
+- Since 2026-12-11 (user instruction) the admin portal's production deploys to a DigitalOcean App Platform static site through the `production-build` branch and `doctl apps create-deployment --wait` (secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_PRODUCTION_APP_ID`); staging stays on Netlify. Its production domain in the backend constants changes when the app exists ([raw evidence](../../raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md)).
 
 ## Hardening Found When Copying It (2026-12-08)
 
