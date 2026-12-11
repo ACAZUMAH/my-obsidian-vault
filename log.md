@@ -9955,3 +9955,20 @@ Files touched:
 Key result:
 
 - The admin portal's production name is settled; the production API name is still open.
+
+## [2026-12-11] update | Bora Staff Invitation Link From Constants
+
+What changed:
+
+- Recorded the user's decision that staff invitation links use the backend's admin portal constants (staging, local and production literals) instead of the `ADMIN_PORTAL_URL` environment variable.
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-staff-invite-link-from-constants.md`
+- `wiki/sources/bora-accepted-risks-deposit-path-and-api-domain.md`
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- No Bora client app address is read from an environment variable any more.
