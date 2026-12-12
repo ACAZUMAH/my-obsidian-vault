@@ -10149,3 +10149,18 @@ Files touched:
 Key result:
 
 - Agents no longer propose moving the sender address into the environment.
+
+## [2026-12-12] update | Foundry EMAIL_FROM_ADDRESS Removed
+
+What changed:
+
+- Recorded that the unused `EMAIL_FROM_ADDRESS` variable was removed from the Foundry backend (user: "Yes, remove it"), commit `93e789d` on `fix/email-sender`.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
+Key result:
+
+- The backend's environment contract on the project page matches the code.
