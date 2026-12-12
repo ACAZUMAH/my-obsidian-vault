@@ -40,7 +40,7 @@ Source: user directive, 2026-12-01, in [[../sources/foundry-admin-and-tenants-po
 
 ## Architecture
 
-`src/main.ts` loads dotenv, validates the environment with `loadEnv()`, starts the app, and on SIGINT/SIGTERM logs and exits as LivelyCura does. `src/app.ts` connects MongoDB before anything listens, then mounts `logResponseTime`, `verifyToken` and `verifyClient`, REST routes, GraphQL over HTTP and WebSocket, the 404 handler and the error handler. Request context carries `user` (loaded by `loadSignedInUser`), `sessionId`, `clientApp` and, for an organization's app, `organization`.
+`src/main.ts` loads dotenv, validates the environment with `loadEnv()`, starts the app, and on SIGINT/SIGTERM logs and exits as LivelyCura does. `src/app.ts` connects MongoDB before anything listens, then mounts `logResponseTime`, `verifyToken` and `verifyClient`, REST routes, GraphQL over HTTP and WebSocket, the 404 handler and the error handler. `createExpressApp` answers `GET /` with `Hello world!`, as LivelyCura does (user correction 2026-12-12). Request context carries `user` (loaded by `loadSignedInUser`), `sessionId`, `clientApp` and, for an organization's app, `organization`.
 
 ## Folder Ownership
 

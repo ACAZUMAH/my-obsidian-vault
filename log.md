@@ -10095,3 +10095,21 @@ Files touched:
 Key result:
 
 - Unverified explanations of external configuration are no longer recorded or presented as fact.
+
+## [2026-12-12] update | Foundry Backend Root Route
+
+What changed:
+
+- Recorded the user's correction that the Foundry backend follows the existing backends' flow: `GET /` answers `Hello world!`, as `livelycura-backend` does.
+
+Files touched:
+
+- `raw/sources/2026-12-12-foundry-backend-root-hello-world.md`
+- `wiki/sources/foundry-livelycura-structure-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Foundry's Express app matches the reference backends at the root instead of answering 404.

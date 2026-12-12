@@ -2,11 +2,12 @@
 type: source
 status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-12
 tags: [foundry, livelycura, correction, auth, multi-tenant]
 sources:
   - ../../raw/sources/2026-12-01-foundry-livelycura-structure-correction.md
   - ../../raw/sources/2026-12-01-foundry-cors-not-in-env.md
+  - ../../raw/sources/2026-12-12-foundry-backend-root-hello-world.md
 confidence: high
 ---
 
@@ -16,6 +17,7 @@ confidence: high
 
 - Raw file: [2026-12-01-foundry-livelycura-structure-correction.md](../../raw/sources/2026-12-01-foundry-livelycura-structure-correction.md)
 - Raw file: [2026-12-01-foundry-cors-not-in-env.md](../../raw/sources/2026-12-01-foundry-cors-not-in-env.md)
+- Raw file: [2026-12-12-foundry-backend-root-hello-world.md](../../raw/sources/2026-12-12-foundry-backend-root-hello-world.md)
 - Date: 2026-12-01
 - Author: User (correction and answers)
 - Ingested: 2026-12-01
@@ -27,6 +29,7 @@ confidence: high
 - Foundry is a general multi-tenant platform: no tenant name in platform code, constants, migrations, docs or tests.
 - App topology: the marketing site and customer portal belong to the Imperium tenant; the admin portal is shared by every tenant, which uses it to manage its customers, portal and website.
 - Allowed CORS origins are not environment configuration ("allowed cors shouldn't be in env"): production accepts built-in app domains and registered apps' `webBaseUrl`, as LivelyCura does; development and staging accept every origin.
+- The Express app follows the existing backends' flow (user, 2026-12-12: "it should return hello world. why can't fucking follow existing projects flow"): `createExpressApp` ends with `GET /` answering `Hello world!`, as `livelycura-backend` does; `/health` stays the health check.
 - Sign-in keeps the user's password choice inside LivelyCura's two-step flow (password, then emailed code); sessions stay revocable; CRM customers are created lazily on the first business action.
 
 ## Useful Details
