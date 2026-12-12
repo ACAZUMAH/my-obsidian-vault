@@ -2,10 +2,11 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-05
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
+  - ../sources/imperium-website-redesign-directive.md
 confidence: medium
 ---
 
@@ -41,7 +42,7 @@ Current site serves imperiumvaultguard.com; hosting details not inspected.
 
 ## Durable Conventions
 
-- Rebuild in place on a branch in the same repository (user decision, 2026-12-01). Keep the crest logo, product and vault photography and the dark-vault-and-gold direction; drop the Supabase data code.
+- Rebuild in place on a branch in the same repository (user decision, 2026-12-01); drop the Supabase data code. The crest logo and the old look are no longer kept: the brand is replaced with a new identity and logo (user, 2026-12-05, [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]]).
 - The public marketing site moves to a separate website application.
 
 ## Constraints

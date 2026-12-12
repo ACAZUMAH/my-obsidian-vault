@@ -2,13 +2,14 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/foundry-livelycura-structure-correction.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
+  - ../sources/foundry-portal-runtime-reference-correction.md
 confidence: medium
 ---
 
@@ -16,7 +17,7 @@ confidence: medium
 
 ## Summary
 
-General multi-tenant TypeScript backend that mirrors the LivelyCura backend's structure, naming and flows without copying every LivelyCura feature. Organizations are tenants. Platform code never names a tenant; [[imperium-vault-guard|Imperium Vault Guard]] is the first organization that uses it.
+General multi-tenant TypeScript backend that follows the LivelyCura backend's method (domain layout and flows) without copying its files, names, comments or features. Organizations are tenants. Platform code never names a tenant; [[imperium-vault-guard|Imperium Vault Guard]] is the first organization that uses it.
 
 ## Purpose
 
@@ -43,7 +44,7 @@ Source: user directive, 2026-12-01, in [[../sources/foundry-admin-and-tenants-po
 
 ## Folder Ownership
 
-Mirrors [[livelycura-backend|LivelyCura Backend]]:
+Follows the method of [[livelycura-backend|LivelyCura Backend]]:
 
 - `src/graphql/<domain>/{index,typeDefs,resolvers}.ts` exporting `<domain>TypeDefs`/`<domain>Resolvers`; root types only in `general/typeDefs.ts`, domains use `extend type`.
 - `src/services/<domain>` one action per file with an `index.ts` barrel; `src/models/<domain>/index.ts` holds the main model.
@@ -61,9 +62,11 @@ Local development against the user's hosted cluster (`foundry` database). No Doc
 
 ## Durable Conventions
 
-- Mirror LivelyCura's domain layout, file naming and flows, not every feature; never invent a parallel domain (`customers`, `email`) where LivelyCura has one (`users` + `crm/customers`, `notifications/emails`). Platform code, constants, migrations, docs and tests never name a tenant; tests create their own organizations. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- Follow LivelyCura's domain layout and flows as method only (user correction 2026-12-04: its file names and wrappers are not copied); never invent a parallel domain (`customers`, `email`) where LivelyCura has one (`users` + `crm/customers`, `notifications/emails`). Platform code, constants, migrations, docs and tests never name a tenant; tests create their own organizations. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- Service files (user correction 2026-12-04): a service gets its own file only when it has its own job and real callers; a step of one flow with one caller stays inside that flow's file, and pass-through wrappers are not written. Generic helpers (password hashing, JWT, codes, token hashing) live in `src/common/helpers/index.ts`, where the user is moving them. Add no defensive code nobody asked for: `verifyPasswordAgainstDummy` (timing equalisation for unknown emails) was removed by the user, since signup already says when an account exists. Source: [[../sources/foundry-portal-runtime-reference-correction|Foundry Portal Runtime Reference Correction]].
 - Users: one global `User` per email (Argon2id `passwordHash`, `emailVerifiedAt`, names, `disabled`); `getUserByEmail`, `getUserById`, `getUserPasswordHash`, atomic `upsertUser` keyed on email that never overwrites email, password or existing names; `me`. Phone numbers are not on users (shared phones are normal); they live on CRM customers.
-- Auth (LivelyCura names, user choices on password and sessions): `signupWithEmail` (customer apps only) and `loginWithEmail(email, password)` email a code from `createAuthToken`; `completeLoginWithToken(email, token)` consumes it with `consumeAuthToken`, verifies the email and returns `Authenticated { user, token, refreshToken, tokenExpiresAt }`; `refreshSession` rotates the refresh token (reuse revokes the session; it works only in the app that opened it); `logout`; `requestPasswordReset` then `completePasswordResetWithToken` (ends every session). Access tokens last 15 minutes and carry `{ id, sessionId }`. Codes: 6 digits, HMAC-hashed, one per user and purpose, 15 minutes, 5 guesses counted atomically before comparison. In `NODE_ENV=development` only, `LoginResponse.code` returns the code; `NODE_ENV` is required with no default so this can never switch on by accident. Codes are delivered after the response; a failed delivery is logged by `reportAuthDeliveryError`. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- Auth (user choices on password and sessions): `signupWithEmail` (customer apps only) and `loginWithEmail(email, password)` email a code from `createAuthToken`; `completeLoginWithToken(email, token)` consumes it with `consumeAuthToken`, verifies the email and returns `Authenticated { user, token, refreshToken, tokenExpiresAt }`; `refreshSession` rotates the refresh token (it works only in the app that opened it; reuse rules below); `logout`; `requestPasswordReset` then `completePasswordResetWithToken` (ends every session). Access tokens last 15 minutes and carry `{ id, sessionId }`. Codes: 6 digits, HMAC-hashed, one per user and purpose, 15 minutes, 5 guesses counted atomically before comparison. In `NODE_ENV=development` only, `LoginResponse.code` returns the code; `NODE_ENV` is required with no default so this can never switch on by accident. Codes are delivered after the response; each flow logs its own failed delivery (user id only), never thrown. `logout` refuses a request without a session (401). Since the 2026-12-04 cleanup the folder holds one file per service with its own job (16 files, no helpers subfolder): login, signup, code completion (which opens the session), refresh (which holds the private rotation), logout, reset request and completion (which ends every session), code create and consume, code email, per-app access (`validateUserLoginAccess`), tenants-portal organizations (`getUserPortalAccess`, returns organization ids), `loadSignedInUser` (calls hrm's `findActivePlatformRolesByIds` directly), `authenticateAccessToken`, `isPlatformAdmin`. Sessions keep no IP, user agent or last-used time. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
+- Refresh rotation (user decision 2026-12-04): each refresh derives the next refresh token as an HMAC under `JWT_SECRET_KEY` of the presented token and a fresh random salt stored on the session (`refreshSalt`, replaced on every refresh); `rotatedAt` records when. A just-retired token sent again from the same app within `REFRESH_TOKEN_REUSE_GRACE_SECONDS` (30 s), before its replacement has been used, gets that same replacement and a freshly signed access token, with nothing rotated or revoked; later or from another app, reuse revokes the session; tokens two or more refreshes old are refused. A real refresh always returns a new pair. The database keeps only hashes; a changed key makes the recomputed replacement mismatch, which revokes and logs a key-or-build change rather than a leak. Lookups by `previousRefreshTokenHash` use a plain index; the earlier partial index (`$type: "string"`) was never chosen for equality lookups, and migration `2026-12-04-drop-sessions-partial-previous-refresh-token-index-v1` drops it. This lets two tabs, or a browser whose answer was lost, refresh with the same token without logging the user out, so the portals need no cross-tab lock. Source: [[../sources/foundry-portal-runtime-reference-correction|Foundry Portal Runtime Reference Correction]].
 - CRM: `upsertCustomer` creates an organization's customer (and links or creates the user for its email) on the first business action at that organization, never at signup (LivelyCura lazy pattern). A customer created by staff has no password; signup says so and password reset sets one.
 - CORS (as LivelyCura, user instruction 2026-12-01): no Origin passes; development and staging accept every origin; production accepts a built-in app's `domain` or an active registered app's `webBaseUrl`. Allowed origins never go in env. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
 - Apps: organizations register `WEBSITE` and `CUSTOMER_PORTAL` apps (with `webBaseUrl`) in `clientapps`. The built-in `ADMIN_PORTAL` and `TENANTS_PORTAL` are code constants found by `getApp`. `resolveClientAppRequestContext` resolves an organization's key together with its organization in one aggregation, and ignores retired kinds.
@@ -96,7 +99,7 @@ Local development against the user's hosted cluster (`foundry` database). No Doc
   - `scripts/grantPlatformSuperAdmin.ts` (`yarn grant:platform-admin:dev --email … --first-name … --last-name …`) grants the role. It is a one-off script, not a migration (user choice). It takes no password and does not log the email.
   - The user then sets a password through password reset in Foundry admin.
 - Notifications: `sendEmail` (Resend) and `getEmailFrom` (organization or platform name with `EMAIL_FROM_ADDRESS`) in `notifications/emails`; plain TypeScript templates in `notifications/emails/templates` (no React).
-- Rate limits: each credential step is limited per IP and email, per IP overall and per email across IPs; the `EmailAddress` scalar trims and lower-cases first so letter-case variants share a limit. Limits are in memory per process.
+- Rate limits: each credential step is limited per IP across every email (50 per 15 minutes) and per email across every IP (20 per 15 minutes); a reset request per IP (30 an hour) and per email (5 an hour). The per-IP-and-email limit was dropped on 2026-12-04 as redundant with the per-email one. Per-email limits stay because passwords can be guessed from many addresses; the `EmailAddress` scalar trims and lower-cases first so letter-case variants share a limit. Limits are in memory per process.
 - WebSocket accepts subscriptions only, with the HTTP depth limit, introspection rule, `formatError` and proxy-aware IP. Shield checks subscriptions only when events resolve, so every subscription guards its own `subscribe`.
 - `formatError` never logs input-validation messages (they quote passwords); user-facing 5xx errors need `expose: true`.
 - Codegen reads the resolver-free `src/graphql/typeDefs.ts`. Shield is deny-by-default on root operations. Migrations live in `scripts/migrations`, are tenant-neutral, registered with versioned ids, and run before the server. Shutdown logs and exits. Environment contract is Foundry's own `.env.default` (`NODE_ENV`, `PORT`, `MONGO_URL`, `JWT_SECRET_KEY`, `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS`), validated in `src/common/config/env.ts`.
@@ -113,10 +116,22 @@ Local development against the user's hosted cluster (`foundry` database). No Doc
 - Codegen pinned to CLI 5.0.5 because CLI 8 bypassed path aliases on Node 26 and reported a false success. See [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]].
 - Deny-by-default Shield chosen because a new project has no compatibility constraint, per the bootstrap manual.
 - The first customer-auth design (a `customers` domain, `CustomerProfile` at signup, tokens bound to an organization) was replaced the same day after the user's correction.
+- Refresh-token reuse (2026-12-04): the user chose a 30-second window in which a repeat gets the same next refresh token, over refusing without revoking (a lost answer still logs out) and over a second new pair (forks the chain; with one current token per session the last tab to write storage decides whether the session survives) or a token family (two live refresh tokens). The first build derived the next token from the presented one and the key alone; review found that anyone holding the key and one old token could compute every later token, even across a key change, so a per-refresh random salt was added.
 
 ## Verification Expectations
 
+Verified 2026-12-04 (auth cleanup after the user's "too many files" correction): `src/services/auth` went from 26 files to 16 with no helpers subfolder; behaviour kept except the intended changes (logout without a session is a 401, unused session fields gone, the per-IP-and-email rate limit dropped). Typecheck, lint, format check, 46 unit and 94 integration tests pass, `yarn generate` leaves the schema types unchanged, and a clean build holds none of the removed files. Three independent reviews (behaviour, security, owner conventions) found no behaviour drift; their three nits were fixed. 17 mutants of the changed code (refresh window, logout, reset, role narrowing, per-app access, portal organizations, session creation, rate limits, delivery logging) are all caught; three were caught only after new tests (logout ownership, switched-off platform role, no address or code in delivery logs).
+
 Verified 2026-12-01 (LivelyCura restructure): a read-only workflow mapped LivelyCura with file-level evidence (59 of 72 plan claims verified, the rest corrected); an adversarial review confirmed 22 findings and refuted 8, all fixed. 39 unit and 66 integration tests pass (after the CORS change), including concurrent code guessing, letter-case and cross-IP rate limits, disabled users, password-less CRM accounts, WebSocket token handling, phone sharing and the index-drop migration. Five security tests were mutation-checked (each mutant compiled and failed its test). Live: signup, code completion, `me`, wrong password, refresh rotation, reuse revocation, admin-portal refusal and logout against the development server; delivery failures logged without codes or addresses.
+
+Verified 2026-12-04 (refresh-token reuse window): type check, lint and build pass; 46 unit and 90 integration tests pass (11 files). Integration tests cover:
+  - a repeat within the window (same next token, fresh access token, the session document left unchanged, salt replaced on the next refresh) and in its last second;
+  - eight simultaneous refreshes of one token (one next token, nothing revoked);
+  - a fresh salt per refresh (the same token rotated twice from the same state gives two tokens);
+  - repeats after 31 s, from another app, after logout and after a key change (revoked, logged as a key change);
+  - a token two refreshes old;
+  - the drop migration and an explain check that a previous-token lookup reads one session among 200.
+- 18 mutants each failed a test, including the window's length (30 ms, 20 s, 40 s), a repeat that moves the window, a non-atomic rotation, a salt derived from the token, the app check and an unkeyed derivation. An independent review and five probe-backed verifiers confirmed the index scan, the test gaps and the reuse-detection gap below. `format:check` flags only `.impeccable/hook.cache.json`, a design-tool cache outside this work.
 
 Verified 2026-12-01 (Foundry admin and tenants portal backend):
 
@@ -157,3 +172,5 @@ High for the verified foundation, auth and platform/tenant access model; medium 
 
 - Staff management inside the tenants portal (inviting employees, organization roles beyond `Owner`) and client-app registration from Foundry admin.
 - Whether to add a per-request session check for sensitive operations, or keep the 15-minute access-token window.
+- Accepted risk, user decision 2026-12-04 ("can we focus on important things"): reuse detection matches only a token one refresh old. A thief who replays a token retired under 30 s earlier gets the live token and, after rotating twice, keeps the session silently until it expires (stealing a live token and rotating twice was already silent before the window). Declined fixes, if this is ever revisited: a session-bound signed refresh token (`<sessionId>.<nonce>.<mac>`, no storage) or a store of retired-token hashes. Neither catches a thief who stays within 30 s of every user refresh; only sender-constrained tokens do.
+- Follow-up: `clientApps.webBaseUrl` has the same unusable partial index; the production CORS check scans every registered app for an unknown Origin.

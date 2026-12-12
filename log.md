@@ -2,6 +2,30 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-11] ingest | Bora KYC Queue And Customer 360
+
+What changed:
+
+- Preserved the owner's instruction to build APIs for the admin portal's KYC queue and Customers tabs and to remove Finance operations.
+- Added a Source Record for the staff permissions, KYC stages, queries and the review fixes.
+
+Files touched:
+
+- `raw/sources/2026-12-11-bora-kyc-queue-and-customer-360-apis.md`
+- `wiki/sources/bora-kyc-queue-and-customer-360.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents know the `customers.*` and `kyc.*` permissions, that BCL decides KYC and Bora only derives a stage, and that the B10 reconciliation APIs have no portal screen after Finance operations was removed.
+
+Follow-ups:
+
+- The owner decides where staff close stuck deposits now.
+- Committed and pushed on 2026-12-12: backend `8d330d6`, portal `1a31b9b`.
+
 ## [2026-12-10] project | Bora Admin Portal Not A Reference; Codegen From Local API
 
 What changed:

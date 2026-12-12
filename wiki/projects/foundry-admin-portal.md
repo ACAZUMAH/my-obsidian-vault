@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-05
 tags: [project, foundry, admin-portal, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -27,15 +27,16 @@ The platform owner's own tool, from the user directive of 2026-12-01 in [[../sou
 
 ## Architecture
 
-- `App.tsx` nests the providers in this order: Provider, PersistGate, Mantine theme, ApolloProvider, SessionProvider, router.
-- `appRegistry.ts` is the single source for the launcher cards, sidebar and breadcrumbs.
-- Apollo links run `errorLink`, then `authLink`, then `httpLink`.
-- Session refresh lives in `src/apollo/sessionRefresh.ts`. Cross-tab session following lives in `src/redux/authentication/{persisted,crossTab}.ts`.
+- `App.tsx` nests the providers in this order: Provider, PersistGate, Mantine theme, ApolloProvider, SystemProvider, router. `src/providers/system/SystemProvider` (a named export, by admin's own no-default-exports rule) replaced the agent-built `SessionProvider` on 2026-12-03 (rework step 2); its hooks write the session through `useAppAuthentication().updateAuthentication`. Names stay admin's own; no rename to match any reference. Rework step 3 (2026-12-04) added `useAccessRecheck` beside `useCurrentUserQuery`: while the app stays open, `CurrentUser` is asked again on window focus, on the tab being shown, and when `accessRefusalLink` fires the window event `accessRefusedEvent` for a `FORBIDDEN` answer, at most once per 30 s (approved by the user). Every answer reaches the session (`notifyOnNetworkStatusChange`, failed asks ignored), so a revoked platform role stops counting without a reload.
+- The navigation registry (`NAVIGATION_GROUPS` in `src/layouts/main/constants`) is the single source for the sidebar groups, the landing route (`useLandingRoute`) and breadcrumbs. There is no Home launcher (rework step 12, 2026-12-05).
+- Apollo links run `accessRefusalLink`, then `errorLink`, then `authLink`, then `httpLink`. `accessRefusalLink` sits in front of `errorLink` so it also hears the answer to a request `errorLink` renewed and sent again.
+- Session refresh lives in `errorLink` in `src/services/apolloClient.ts` (rework step 5, 2026-12-05; `sessionRefresh.ts`, `accessToken.ts` and the clock offset are gone). Other tabs are followed by `useSessionFromOtherTabs` in `src/providers/system/hooks`, with its rules in `src/providers/system/helpers` (rework step 4, 2026-12-04).
+- **Rejected runtime (user correction, 2026-12-03).** The user rejected this Redux, Apollo and provider code ("doesn't follow how I do things") and the missing `SystemProvider` ("I don't see the system provider"). The runtime must follow the user's method, with a `src/providers/system/SystemProvider` (the pharmacy portal and Keks show the method), written for Foundry and never copied. The session layer above was agent-built; its "frozen" status was an agent constraint, not a user rule. See [[../sources/foundry-portal-runtime-reference-correction|Foundry Portal Runtime Reference Correction]].
 - The app's permissions are the union of `user.platformRoles[].permissions`, with `*` and `prefix.*` wildcards.
 
 ## Folder Ownership
 
-Its own Yarn project and git repository (no commits yet). Rules for agents live in its `AGENTS.md`; `CLAUDE.md` imports it.
+Its own Yarn project and git repository: first commit `6c88426 feat: foundry admin portal` (2026-12-05), pushed to `Foundry-Ltd/foundry-admin-portal` on GitHub (`main`), at the user's request. Rules for agents live in its `AGENTS.md`; `CLAUDE.md` imports it.
 
 ## Commands
 
@@ -43,27 +44,31 @@ Its own Yarn project and git repository (no commits yet). Rules for agents live 
 
 ## Runtime/Deployment
 
-Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then `.env` files and the environment. `vite.config.ts` refuses to build or start without a valid http(s) URL. Production CORS refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set.
+Not deployed. Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set.
 
 ## Durable Conventions
 
 - Foundry has its own visual identity: UI, colors, typography and layout are not copied from LivelyCura or any other reference project. Those stay references for structure, naming and flows (user directive, 2026-12-02, [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]]). The Cast identity (concrete grey, Oswald capitals, orange) was rejected on 2026-12-02. The new direction (user pick, 2026-12-02) follows Dribbble's "Mate" by Shakuro: charcoal sidebar, light content, dense crisp tables, slide-over detail, and colour only for status. Other gallery shots and Pinterest are inspiration.
-- **Components and data access.** Components render and hooks hold the logic. ESLint bans `@apollo/client` and its subpaths in `.tsx` files outside hooks, `App.tsx` and tests.
-- **Public operations.** Every request sends `client: ADMIN_PORTAL`. Public operations (login, code completion, refresh, password reset) never carry `Authorization`, because the API answers a stale Bearer token with HTTP 401 before GraphQL runs.
-- **Refresh.** Refresh is single-flight per tab, and per browser through the Web Lock `foundry-admin-portal:refresh`.
-  - Inside the lock it re-reads `persist:root` first. Presenting a retired refresh token revokes the whole session.
-  - The request is given up after 15 s.
-  - Only a refusal from the server resets the session; a network failure, timeout or rate limit keeps it.
-  - Renewal uses the server's clock, an offset read from the access token's `iat`.
-- **Cross-tab.**
-  - A tab adopts a newer session, follows logouts and repairs a retired token that a stale tab wrote back.
-  - A request is retried only for the user who sent it, never with another user's token.
-  - Route loaders revalidate when the signed-in user changes.
+- **Components and data access.** Components render and hooks hold the logic. ESLint bans `@apollo/client` outside hooks, the session layer (`src/apollo`, `src/services`), `App.tsx` and tests. The deep `src/components/<x>` and generated-types import bans were dropped on 2026-12-05 (no reference or owner rule supports them); barrel imports stay a written convention.
+- **Requests.** Every request sends `client: ADMIN_PORTAL`, and `Authorization` whenever the store holds a token (`authLink`). Login and password reset run only while logged out, so they go without one; RefreshSession is a plain `fetch` with the client header only.
+- **Runtime decisions (user, 2026-12-03, "Adopt all"; never-copy correction the same day).** Both portals follow the user's method, written for Foundry: a `SystemProvider` whose hooks write through `updateAuthentication`, state-only slices, session types from generated GraphQL types, refresh on HTTP 401 inside the errorLink, the backend's 30 s reuse window and a `SystemProvider` hook following other tabs. Names and files are Foundry's own, never copied from a reference. The user approved every remaining step in one run on 2026-12-04 (fix-all correction); all fifteen steps are done (2026-12-05). See [[../sources/foundry-portal-runtime-reference-correction|Foundry Portal Runtime Reference Correction]].
+- **Refresh (rework step 4, 2026-12-04).** The Web Lock, the in-lock storage re-read and per-request user pinning are gone; the backend's 30 s reuse window covers two tabs refreshing at once.
+  - One refresh runs at a time in a tab, and its callers share it.
+  - A RefreshSession answer, a refusal included, counts only while the store still holds the refresh token that was sent; otherwise the store's session (another tab's adopted tokens, or logged out) counts.
+  - `errorLink` retries once, through `authLink`, so the retry carries the store's token then.
+  - A refusal (HTTP 401/403, or `UNAUTHORIZED`, `FORBIDDEN`, `BAD_REQUEST`, `BAD_USER_INPUT`) clears the cache, then resets the session; no answer, a 5xx or rate limiting keep it. There is no timeout, server-clock renewal or operation list (rework step 5, 2026-12-05).
+- **Other tabs (rework step 4, 2026-12-04).** Each tab saves its whole state to `persist:root` (last writer wins). `useSessionFromOtherTabs`, mounted by `SystemProvider`, compares this tab's session with the stored one through `getStoredSessionAction`; newer means a later `tokenExpiresAt`.
+  - R1: nothing whole stored while this tab is logged in resets it locally, without sending Logout.
+  - R2: a session stored while this tab has no whole session reloads the page.
+  - R3, same user: a newer stored session's tokens are adopted; an older one is written over.
+  - R4, another user: a newer session reloads the page; an older one is written over.
+  - It checks on mount, on `storage` events for `persist:root` and on a back/forward-cache `pageshow`.
+  - The tenants portal has the same helpers and hook, line for line, apart from imports.
 - **Session data.**
   - The signed-in user is refetched network-only on load.
   - Auth mutations use `no-cache`, and Apollo devtools are off, so no password, code or token is kept in Apollo's cache or mutation store.
   - The password lives only in form state.
-- **Logout** renews an expiring token first, so the server can revoke the session, and is never retried.
+- **Logout** (`useLogoutMutation` in `src/hooks`): Logout is sent (refreshed and sent once more on a 401, like any request); a failure shows a red toast; then, whatever the answer, the cache is cleared and the session reset. `useAppAuthentication` is Redux only.
 
 - **Code structure (user correction, 2026-12-02).** The first build's structure was rejected as messy. The portal now follows the user's own standard, derived from Keks, Call Center and the LivelyCura portals:
   - domain folders split into flow folders (`organizations/{organizations,createOrganization,organizationDetails}`), each with `components/`, `hooks/`, `helpers/`, `constants/`, `interfaces/` and `__tests__/`;
@@ -85,6 +90,7 @@ Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then
   - Page titles are 24px, as in the approved mock.
 - **Approved (user, 2026-12-02).** After the slide-over, toast and title changes the user approved the admin screens ("Approved, mock tenants") and moved on to the tenants portal.
 - **Page width (user correction, 2026-12-02: "the pages is too limited to the middle open up a bit").** Content fills the width beside the sidebar, with only the gutter (40px on desktop). There is no centred max-width. Create forms alone stop at 80rem (`--form-max`), aligned left, so field rows stay readable.
+- **Page width cap (user correction, 2026-12-05: "the size on macbook is okay and that size should restrict for wider screens").** Content is fluid up to `--content-max` (74rem, 1184px: the width beside the full sidebar on the user's 14" MacBook Pro, 1512px less the sidebar and two 40px gutters), then centred. At 1512px nothing changes; at 1920px and on the 3440px ultrawide the page keeps the MacBook width. Same rule in the tenants portal. See [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]].
 
 ## Constraints
 
@@ -94,7 +100,7 @@ Not deployed. `VITE_API_BASE_URL` comes from `.env.default` (lowest layer), then
 ## Decisions And Rationale
 
 - Built and reviewed by multi-agent workflows on 2026-12-01 and 2026-12-02: build, a two-lens review, fixes, a parity pass against the tenants portal, then two targeted fix rounds. Each round was verified independently, with mutation checks.
-- A router revalidation keyed on the user id replaced recreating the router, which leaks history listeners.
+- One router for the app's life; its loaders run again (`revalidate`) when `isLoggedIn` or the platform permissions change. No user id in the key: another user's session reaches a tab only through a reload. The tenants portal rebuilds its router per organization instead. The root route's `errorElement` is `RouteError` with Retry (rework steps 11 and 14, 2026-12-05).
 
 ## Verification Expectations
 
@@ -119,6 +125,10 @@ Checks (2026-12-02): type check, lint, format and build pass. 131 tests pass, re
 - the post-request lock check;
 - the reset-password race.
 
+Verified 2026-12-04 (rework step 4, cross-tab follow): type check, lint, format and build pass; 616 tests pass. 18 of 18 targeted mutants of the hook, refresh and retry were caught, and every mutated file was confirmed restored byte for byte. Not checked in a browser.
+
+Verified 2026-12-05 (rework steps 5 to 15, done in one workflow run): type check, lint, format, build and the design sweep pass; 653 tests pass on repeated runs. 50 of 50 mutants of the session runtime, loaders and `returnTo` were caught. In a browser against an isolated backend: login with the code step, the landing, an expired token refreshed once with every refused request sent again, two tabs adopting one refresh and following one logout, logout revoking the session on the server, a user without a permission sent away from a gated route, and the route error page. An independent pre-push review found no behaviour bugs; its one admin finding (a reset-password gate test that could not fail) was fixed and shown to fail against broken code.
+
 ## Evidence
 
 - Repository: `/Users/acazumah/Documents/Foundry/Foundry-admin-portal`.
@@ -132,10 +142,7 @@ Checks (2026-12-02): type check, lint, format and build pass. 131 tests pass, re
 
 High for the session foundation (tested and verified in a browser); medium overall, since no business screens exist yet.
 
-Known low-severity edges:
-
-- If the same user signs in again in another tab while their earlier Logout is in flight, the new session is ended locally.
-- If a different user takes over during Logout's token renewal, the server never receives Logout. The old session is not revoked and expires on its own.
+Known low-severity edge (since rework step 4): if another tab saves its still-signed-in state after this tab logged out but before it heard of the logout, this tab reloads into the ended session. Its first request then gets a 401, the refresh is refused, and it lands on login. Every tab settles logged out.
 
 ## Open Questions
 

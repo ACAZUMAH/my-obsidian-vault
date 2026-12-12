@@ -2,12 +2,13 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-08
 tags: [project, imperium-vault-guard, foundry, gold-trading, custody, hub]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/foundry-livelycura-structure-correction.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
+  - ../sources/imperium-website-redesign-directive.md
 confidence: medium
 ---
 
@@ -30,7 +31,7 @@ Family baseline: Foundry Backend (Express 5, Apollo 5, MongoDB/Mongoose 8, Graph
 Independent applications in `/Users/acazumah/Documents/Foundry`:
 
 - [[foundry-backend|Foundry Backend]] (`Foundry-Backend`): the general multi-tenant platform API; Imperium is one organization on it, and platform code never names it.
-- Public website and marketplace (`Imperium-website`, proposed name, not yet created).
+- Public website and marketplace (`imperium-vault-gaurd`, Foundry-Ltd on GitHub; started 2026-12-05, a full redesign with a new logo: [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]]). Every public page was built on 2026-12-08 in the approved homepage system, from shared inner-page components in `src/components`, after the user said "Yes, build all". Wording waiting for company confirmation stays hidden (`confirm: true`). The enquiry, appointment and storage forms say that sending is not available yet, because the backend has no engagement module. The courier service (collecting customers' gold for the vault and delivering gold to buyers, with order tracking) moves in from its own website, https://www.imperiumsecurelogistics.com/ (user, 2026-12-08). It is planned after the new photographs and the storage and delivery pages.
 - [[imperium-customer-portal|Imperium Customer Portal]] (`Imperium-customer-portal`): rebuilt in place for signed-in customers; purchases happen here.
 - Tenants portal (`Foundry-tenants-portal`, built-in `TENANTS_PORTAL`): the platform's shared management system. Imperium staff use it to manage their customers, customer portal and website. Other organizations use the same app, and each sees only its own organization.
 - Foundry admin (`Foundry-admin-portal`, built-in `ADMIN_PORTAL`): the platform owner's console, where the Imperium organization and its owner are created. It is not an Imperium staff tool.
@@ -67,7 +68,11 @@ Not decided. Domains, hosting region and providers are open questions.
 ## Decisions And Rationale
 
 - Build order: backend foundation and marketing website first, then catalogue and commerce, then KYC and custody, then billing and withdrawals, then administration depth, then quality and deployment.
-- The existing customer portal is rebuilt in place rather than refactored, because its data access is browser-side and not safe to keep; brand assets and visual direction carry over.
+- The existing customer portal is rebuilt in place rather than refactored, because its data access is browser-side and not safe to keep.
+- The brand is replaced (user, 2026-12-05: "we changing everything even the logo as well"): a new identity and logo, first on the website; the old crest and look are evidence only. Every service and product category Imperium sells appears on the website.
+- The website's look is chosen from real references, not agent-drawn concepts (user, 2026-12-05: "looking too ai ... search for inspo from the internet and other ui inspo websites"), and the site carries motion design within the brief's subtle-animation rule. Source: [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]].
+- Website direction (user pick, 2026-12-05: "A, with C and 13, 15"): dark maison with gold as light, the object-led custodian's catalogue grammar for collection pages, and motion from Cartier's object isolation and Bulgari's pinned horizontal track. The reference gallery is `/Users/acazumah/Documents/Foundry/design-inspo/imperium-website.html`.
+- Website photographs are licensed stock with no visible credit or caption (user, 2026-12-05: "remove the credits you added to the images, that's not necessary"); provenance is kept in the repository (`docs/research/stock-media.md`, `src/constants/media.ts`).
 
 ## Verification Expectations
 

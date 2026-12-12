@@ -9,6 +9,13 @@ compare-and-swap, and pushes. Other agents' uncommitted work stays untouched,
 except that a named shared file (index.md, log.md, a manual) is committed whole,
 including any concurrent lines it already holds.
 
+`--pending` is the sweep used by the Claude Code Stop hook. It publishes every
+pending vault change, from any agent, behind the same gates. Instead of blocking
+the whole batch when something fails a gate, it holds back only the offending new
+lines (for example an index entry linking to a page that does not exist yet) or
+the offending files, and publishes the rest. Held-back content stays in the
+working tree and goes out on a later sweep once it is consistent.
+
 Exit codes: 0 pushed or nothing to publish; 1 usage or git error; 2 blocked by a
 gate (nothing committed); 3 committed locally but the push failed.
 """
@@ -16,6 +23,8 @@ gate (nothing committed); 3 committed locally but the push failed.
 from __future__ import annotations
 
 import argparse
+import difflib
+import json
 import fcntl
 import os
 import re
@@ -149,10 +158,10 @@ def validate_tree(index_env: dict) -> tuple[bool, str]:
         shutil.rmtree(workdir, ignore_errors=True)
 
 
-def acquire_lock():
+def acquire_lock(wait_seconds: float = LOCK_WAIT_SECONDS):
     lock_path = ROOT / git("rev-parse", "--git-path", "vault-publish.lock").strip()
     handle = open(lock_path, "w")
-    deadline = time.monotonic() + LOCK_WAIT_SECONDS
+    deadline = time.monotonic() + wait_seconds
     while True:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -201,56 +210,267 @@ def publish(paths: list[str], message: str, push: bool, dry_run: bool) -> int:
             print("PUBLISH=DRY-RUN gates=pass")
             return 0
 
-        tree = git("write-tree", env=index_env).strip()
-        commit = git("commit-tree", tree, "-p", parent, "-F", "-", input_text=message).strip()
-        git("update-ref", "-m", f"publish: {message.splitlines()[0]}", f"refs/heads/{branch}", commit, parent)
-        short = commit[:7]
-        synced = subprocess.run(
-            ["git", "reset", "-q", commit, "--", *relative],
-            cwd=ROOT,
-            env=dict(os.environ, GIT_LITERAL_PATHSPECS="1"),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if synced.returncode != 0:
-            print(f"warning: committed {short}, but the shared index was busy; run `git reset -q -- <paths>` later")
-        if not push:
-            print(f"PUBLISH=COMMITTED commit={short} push=skipped")
-            return 0
-
-        remote = upstream.split("/", 1)[0]
-        pushed = subprocess.run(
-            ["git", "push", "--quiet", remote, f"{branch}:{upstream.split('/', 1)[1]}"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if pushed.returncode != 0:
-            print(pushed.stderr.strip())
-            if "non-fast-forward" in pushed.stderr or "fetch first" in pushed.stderr:
-                print(
-                    f"PUBLISH=COMMITTED commit={short} push=diverged (the remote has commits this checkout lacks; "
-                    "the user must decide how to integrate them, never force-push)"
-                )
-            else:
-                print(f"PUBLISH=COMMITTED commit={short} push=failed (commit is local; the next publish pushes it)")
-            return 3
-        print(f"PUBLISH=PUSHED commit={short} branch={branch}")
-        return 0
+        code, _ = finish(index_env, parent, branch, upstream, message, relative, push)
+        return code
     finally:
         os.unlink(index_path)
         lock.close()
 
 
+def finish(index_env, parent, branch, upstream, message, synced_paths, push) -> tuple[int, str]:
+    """Commit the private index with compare-and-swap, resync the shared index, and push."""
+    tree = git("write-tree", env=index_env).strip()
+    commit = git("commit-tree", tree, "-p", parent, "-F", "-", input_text=message).strip()
+    git("update-ref", "-m", f"publish: {message.splitlines()[0]}", f"refs/heads/{branch}", commit, parent)
+    short = commit[:7]
+    synced = subprocess.run(
+        ["git", "reset", "-q", commit, "--", *synced_paths],
+        cwd=ROOT,
+        env=dict(os.environ, GIT_LITERAL_PATHSPECS="1"),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if synced.returncode != 0:
+        print(f"warning: committed {short}, but the shared index was busy; run `git reset -q -- <paths>` later")
+    if not push:
+        print(f"PUBLISH=COMMITTED commit={short} push=skipped")
+        return 0, short
+    remote, remote_branch = upstream.split("/", 1)
+    pushed = subprocess.run(
+        ["git", "push", "--quiet", remote, f"{branch}:{remote_branch}"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if pushed.returncode != 0:
+        print(pushed.stderr.strip())
+        if "non-fast-forward" in pushed.stderr or "fetch first" in pushed.stderr:
+            print(
+                f"PUBLISH=COMMITTED commit={short} push=diverged (the remote has commits this checkout lacks; "
+                "the user must decide how to integrate them, never force-push)"
+            )
+        else:
+            print(f"PUBLISH=COMMITTED commit={short} push=failed (commit is local; the next publish pushes it)")
+        return 3, short
+    print(f"PUBLISH=PUSHED commit={short} branch={branch}")
+    return 0, short
+
+
+WIKILINK_ERROR = re.compile(r"broken wikilink \[\[(?P<link>.+)\]\] in (?P<file>.+)$")
+TRAILING_PATH = re.compile(r": (?P<file>[^:]+)$")
+MAX_SWEEP_ROUNDS = 40
+
+
+def pending_paths() -> list[str]:
+    entries = git("status", "--porcelain", "-z", "-uall").split("\0")
+    paths: list[str] = []
+    index = 0
+    while index < len(entries):
+        entry = entries[index]
+        index += 1
+        if len(entry) < 4:
+            continue
+        status, path = entry[:2], entry[3:]
+        paths.append(path)
+        if ("R" in status or "C" in status) and index < len(entries) and entries[index]:
+            paths.append(entries[index])
+            index += 1
+    return sorted(set(paths))
+
+
+def head_text(parent: str, relative: str) -> str:
+    return git("show", f"{parent}:{relative}", check=False)
+
+
+def without_link(head: str, content: str, token: str) -> str:
+    """Revert only the new or changed lines that carry `token` back to their HEAD form."""
+    old, new = head.split("\n"), content.split("\n")
+    result: list[str] = []
+    matcher = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    for op, i1, i2, j1, j2 in matcher.get_opcodes():
+        if op == "equal" or op == "delete":
+            result.extend(new[j1:j2])
+        elif op == "insert":
+            result.extend(line for line in new[j1:j2] if token not in line)
+        elif not any(token in line for line in new[j1:j2]):
+            result.extend(new[j1:j2])
+        elif i2 - i1 == j2 - j1:
+            result.extend(old[i1 + k] if token in new[j1 + k] else new[j1 + k] for k in range(j2 - j1))
+        else:
+            result.extend(old[i1:i2])
+    return "\n".join(result)
+
+
+def stage(index_env: dict, parent: str, candidates: list[str], overrides: dict[str, str]) -> None:
+    git("read-tree", parent, env=index_env)
+    plain = [path for path in candidates if path not in overrides]
+    if plain:
+        git("add", "-A", "--", *plain, env=index_env)
+    for path, content in overrides.items():
+        if path not in candidates:
+            continue
+        sha = git("hash-object", "-w", "--stdin", input_text=content).strip()
+        mode = "100755" if os.access(ROOT / path, os.X_OK) else "100644"
+        git("update-index", "--add", "--cacheinfo", f"{mode},{sha},{path}", env=index_env)
+
+
+def sweep(push: bool, dry_run: bool, hook: bool) -> dict:
+    """Publish every consistent pending change; hold back only what fails a gate."""
+    report: dict = {"published": [], "held": [], "commit": None, "status": "noop"}
+    git_dir = ROOT / git("rev-parse", "--git-dir").strip()
+    if any((git_dir / marker).exists() for marker in ("MERGE_HEAD", "rebase-merge", "rebase-apply", "CHERRY_PICK_HEAD")):
+        report["status"] = "skipped-git-operation-in-progress"
+        return report
+    if not pending_paths():
+        return report
+    branch = git("symbolic-ref", "--quiet", "--short", "HEAD", check=False).strip()
+    upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}", check=False).strip()
+    if not branch or (push and not upstream):
+        report["status"] = "error: no branch or upstream"
+        return report
+    try:
+        lock = acquire_lock(20 if hook else LOCK_WAIT_SECONDS)
+    except GitError:
+        report["status"] = "skipped-lock-busy"
+        return report
+    index_fd, index_path = tempfile.mkstemp(prefix="vault-sweep-index-")
+    os.close(index_fd)
+    index_env = {"GIT_INDEX_FILE": index_path}
+    try:
+        parent = git("rev-parse", "HEAD").strip()
+        candidates: list[str] = []
+        for path in pending_paths():
+            try:
+                candidates.extend(normalize([path]))
+            except GitError as error:
+                report["held"].append(f"{path}: {error}")
+        overrides: dict[str, str] = {}
+        for _ in range(MAX_SWEEP_ROUNDS):
+            stage(index_env, parent, candidates, overrides)
+            changed = git("diff", "--cached", "--name-only", parent, env=index_env).splitlines()
+            if not changed:
+                report["status"] = "noop" if not report["held"] else "held-only"
+                return report
+            findings = scan(git("diff", "--cached", "-U0", "--no-color", "--no-ext-diff", parent, env=index_env))
+            if findings:
+                for finding in findings:
+                    path = finding.split(": ", 1)[0]
+                    if path in candidates:
+                        candidates.remove(path)
+                        overrides.pop(path, None)
+                        report["held"].append(f"{finding} (secret scan)")
+                continue
+            ok, output = validate_tree(index_env)
+            if ok:
+                break
+            progress = False
+            for raw_line in output.splitlines():
+                line = raw_line.strip().lstrip("-").strip()
+                link_error = WIKILINK_ERROR.search(line)
+                if link_error:
+                    path, token = link_error["file"].strip(), f"[[{link_error['link']}]]"
+                    if path in candidates:
+                        current = overrides.get(path, (ROOT / path).read_text(errors="replace"))
+                        reduced = without_link(head_text(parent, path), current, token)
+                        if reduced != current:
+                            overrides[path] = reduced
+                            report["held"].append(f"{path}: new line linking {token} (target not publishable yet)")
+                            progress = True
+                            continue
+                        candidates.remove(path)
+                        overrides.pop(path, None)
+                        report["held"].append(f"{path}: {line}")
+                        progress = True
+                    continue
+                trailing = TRAILING_PATH.search(line)
+                if trailing and trailing["file"].strip() in candidates:
+                    path = trailing["file"].strip()
+                    candidates.remove(path)
+                    overrides.pop(path, None)
+                    report["held"].append(f"{path}: {line}")
+                    progress = True
+            if not progress:
+                report["status"] = "blocked: " + "; ".join(output.splitlines()[-5:])
+                return report
+        else:
+            report["status"] = "blocked: too many hold-back rounds"
+            return report
+        report["published"] = changed
+        if dry_run:
+            report["status"] = "dry-run"
+            return report
+        shown = "\n".join(f"- {path}" for path in changed[:20])
+        more = f"\n- ... and {len(changed) - 20} more" if len(changed) > 20 else ""
+        message = (
+            f"vault: publish {len(changed)} pending change(s)\n\n"
+            "Automatic sweep (publish --pending) after the secret-scan and validation gates passed.\n\n"
+            f"{shown}{more}\n"
+        )
+        code, short = finish(index_env, parent, branch, upstream, message, changed, push)
+        report["commit"] = short
+        report["status"] = {0: "pushed", 3: "committed-not-pushed"}.get(code, "error")
+        return report
+    finally:
+        os.unlink(index_path)
+        lock.close()
+
+
+def hook_main() -> int:
+    """Claude Code Stop hook: sweep silently; speak only when something was published or held back."""
+    try:
+        sys.stdin.read()
+    except Exception:
+        pass
+    try:
+        import contextlib
+        import io
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = sweep(push=True, dry_run=False, hook=True)
+    except Exception as error:  # a hook must never break the session
+        print(json.dumps({"systemMessage": f"Vault auto-publish failed: {error}"}))
+        return 0
+    parts = []
+    if report["status"] == "pushed":
+        parts.append(f"Vault: pushed {len(report['published'])} file(s) to GitHub ({report['commit']}).")
+    elif report["status"] == "committed-not-pushed":
+        parts.append(f"Vault: committed {report['commit']} but the push failed; the next sweep retries.")
+    elif report["status"].startswith(("blocked", "error")):
+        parts.append(f"Vault auto-publish {report['status']}")
+    if report["held"]:
+        held = "; ".join(report["held"][:4]) + (f"; +{len(report['held']) - 4} more" if len(report["held"]) > 4 else "")
+        parts.append(f"Held back until consistent: {held}")
+    if parts:
+        print(json.dumps({"systemMessage": " ".join(parts)}))
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("-m", "--message", action="append", required=True, help="commit message; repeat for paragraphs")
+    if len(sys.argv) > 1 and sys.argv[1] == "--hook":
+        return hook_main()
+    parser.add_argument("-m", "--message", action="append", help="commit message; repeat for paragraphs")
     parser.add_argument("--no-push", action="store_true", help="commit locally without pushing")
     parser.add_argument("--dry-run", action="store_true", help="run the gates without committing")
-    parser.add_argument("paths", nargs="+", help="vault-root-relative or absolute file paths you created, edited, or deleted")
+    parser.add_argument("--pending", action="store_true", help="sweep: publish every pending change, holding back only what fails a gate")
+    parser.add_argument("paths", nargs="*", help="vault-root-relative or absolute file paths you created, edited, or deleted")
     args = parser.parse_args()
+    if args.pending:
+        try:
+            report = sweep(push=not args.no_push, dry_run=args.dry_run, hook=False)
+        except GitError as error:
+            print(f"PUBLISH=ERROR {error}")
+            return 1
+        for path in report["published"]:
+            print(f"published: {path}")
+        for item in report["held"]:
+            print(f"held: {item}")
+        print(f"SWEEP={report['status']} commit={report['commit']}")
+        return 0 if report["status"] in ("pushed", "noop", "dry-run", "held-only") else 2
+    if not args.message or not args.paths:
+        parser.error("-m and at least one path are required (or use --pending)")
     message = "\n\n".join(part.strip() for part in args.message) + "\n"
     try:
         return publish(args.paths, message, push=not args.no_push, dry_run=args.dry_run)

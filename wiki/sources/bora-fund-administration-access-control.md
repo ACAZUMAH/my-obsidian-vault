@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-09-28
-updated: 2026-11-09
+updated: 2026-12-08
 tags: [bora-capital, backend, funds, rbac, admin-portal]
 sources:
   - ../../raw/sources/2026-09-28-bora-fund-administration-access-control-plan.md
@@ -23,6 +23,7 @@ sources:
   - ../../raw/sources/2026-11-03-bora-cdh-balanced-paystack.md
   - ../../raw/sources/2026-11-03-bora-no-same-database-guard.md
   - ../../raw/sources/2026-11-09-bora-fund-nav-history-from-bcl.md
+  - ../../raw/sources/2026-12-08-bora-cdh-balanced-fund-live.md
 confidence: high
 ---
 
@@ -49,6 +50,7 @@ confidence: high
   - [2026-11-03-bora-cdh-balanced-paystack.md](../../raw/sources/2026-11-03-bora-cdh-balanced-paystack.md)
   - [2026-11-03-bora-no-same-database-guard.md](../../raw/sources/2026-11-03-bora-no-same-database-guard.md)
   - [2026-11-09-bora-fund-nav-history-from-bcl.md](../../raw/sources/2026-11-09-bora-fund-nav-history-from-bcl.md)
+  - [2026-12-08-bora-cdh-balanced-fund-live.md](../../raw/sources/2026-12-08-bora-cdh-balanced-fund-live.md)
 - Date: 2026-09-28
 - Author: user-approved Codex plan
 - Ingested: 2026-09-28
@@ -67,6 +69,7 @@ confidence: high
 - The local-only fund seed is the user's original fixture file updated in place to the 30 Sep 2026 sheets: printed figures in its original wording. Its `sinceInceptionJourney` holds the GH¢ amounts printed on the Journey of GH¢10,000, admin only, written inline (user corrections, 2026-10-27 and 2026-10-28). Until 2026-11-09 its `navHistory` also held the NAV prices printed on each fund's 1 Year Price Trend, shown to customers; that series is now removed (superseded, see below). `updateFund` refuses an explicit `null` or `[]` journey once the fund has one, so the printed amounts cannot be cleared by accident (user decision, 2026-10-28).
 - On 2026-10-30, production BCL returned four portfolios: `BBF1100`, `BFI1100`, `BGF1100` and the new `CBF1100` (CDH Balanced Fund). Fixed Income and Global Balanced received production Paystack setup and hidden fund seeds, following the `paystack_production` pattern. Both Fidelity settlement accounts use Paystack's bank code `240100`, because Paystack settles to a bank, not a branch. `CBF1100` gets nothing until its fact sheet and settlement account arrive.
 - On 2026-11-03, `CBF1100` (CDH Balanced Fund) received production Paystack setup: a Republic Bank current account, which uses Paystack bank code `110100`. Its bank account name differs from the portfolio name. It still has no fund seed, because there is no fact sheet.
+- On 2026-12-08, `CBF1100` got its fund seed from the 31 Oct 2026 sheet, created visible to customers at the user's request. The sheet prints no benchmark, so the benchmark became optional (user decision); quarter periods and Cocoa bonds were added to the fact formats, and the journey holds only its two dated points ([raw evidence](../../raw/sources/2026-12-08-bora-cdh-balanced-fund-live.md)).
 - Production scripts carry no guard against `PROD_MONGODB_URI` equalling `MONGODB_URI`. The user sets both values and removed the guard; agents must not add one, test for one, or flag its absence (user corrections, 2026-10-31 and 2026-11-03).
 - Customer fund NAV history loads from BCL, and the stored copy is deleted (user decision, 2026-11-09, after Bora told the client presentation that BCL keeps each fund's NAV history and updates it daily). `CISFundDetails.navHistory(range)` keeps its customer contract and now reads BCL's `CIPortfolioPrices` through `getCISFundNavHistory`, only when selected. `navHistory` left `FundFacts`, `FundFactsInput`, the fund model, the seeds and the production fund scripts, along with the `FundNavPoint`/`FundNavPointInput` types and the NAV-series checks in `validateFundFacts`. Startup migration `REMOVE_FUND_NAV_HISTORY_V1` unsets the stored series in staging and production; the printed points survive only in Bora's PDFs. `sinceInceptionJourney` and `factSheetNav` are unchanged ([raw evidence](../../raw/sources/2026-11-09-bora-fund-nav-history-from-bcl.md)).
 

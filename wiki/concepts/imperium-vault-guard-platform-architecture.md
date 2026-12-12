@@ -2,11 +2,12 @@
 type: concept
 status: needs-review
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-05
 tags: [imperium-vault-guard, foundry, architecture, custody, gold-trading, billing, multi-tenant]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/foundry-livelycura-structure-correction.md
+  - ../sources/imperium-website-redesign-directive.md
 confidence: medium
 ---
 
@@ -21,7 +22,7 @@ Target architecture, domain model, module breakdown, phased build plan and open 
 ### Existing Codebase Assessment (2026-12-01)
 
 - `Foundry-Backend`: verified foundation only (Express 5, Apollo 5, Mongoose 8, Shield deny-by-default, health, logging, tests). No domains yet.
-- `Imperium-customer-portal` (repository `vault`, first commit 2025-09-06): the current live `imperiumvaultguard.com`. Vite + React 18 + Mantine 7 + Redux; talks to Supabase directly from the browser; Apollo and Sanity are installed but unused; products and prices are hardcoded test data; route protection is client-side only. Its data access and payment handling are not safe to retain. Specific findings were given to the user directly and are withheld from this public vault until remediated. Reusable: crest logo, product and vault photography, the dark-vault-and-gold visual direction, page inventory.
+- `Imperium-customer-portal` (repository `vault`, first commit 2025-09-06): the current live `imperiumvaultguard.com`. Vite + React 18 + Mantine 7 + Redux; talks to Supabase directly from the browser; Apollo and Sanity are installed but unused; products and prices are hardcoded test data; route protection is client-side only. Its data access and payment handling are not safe to retain. Specific findings were given to the user directly and are withheld from this public vault until remediated. Reusable: the page inventory. The crest logo and the dark-vault-and-gold look were to carry over, until the user replaced the brand on 2026-12-05 (new identity and logo; [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]]).
 - `Imperium-admin-portal`: empty folder. Superseded the same day by `Foundry-tenants-portal` (shared tenant management) and `Foundry-admin-portal` (platform owner).
 - The live site's statistics, founding year, insurance figure and testimonials are unverified (some testimonials name another brand). None carries over without company confirmation.
 
@@ -32,7 +33,7 @@ Independent folders with their own Yarn lifecycles; no monorepo.
 | Application | Folder | Role |
 |---|---|---|
 | Foundry Backend | `Foundry-Backend` | Multi-tenant GraphQL API, database, auth, business logic, jobs, webhooks |
-| Public website | `Imperium-website` (proposed name, not yet created) | Marketing pages, marketplace browsing, contact and appointment requests, links to sign-up |
+| Public website | `imperium-vault-gaurd` (started 2026-12-05) | Marketing pages, marketplace browsing, contact and appointment requests, links to sign-up |
 | Customer portal | `Imperium-customer-portal` (rebuilt in place) | Sign-up/sign-in, KYC, cart and checkout, assets, deposits, agreements, billing, withdrawals, notifications, support |
 | Tenants portal | `Foundry-tenants-portal` (built-in `TENANTS_PORTAL`) | The platform's shared management system: each organization's staff operations, permissions, reports and settings |
 | Foundry admin | `Foundry-admin-portal` (built-in `ADMIN_PORTAL`) | Platform owner's console: users, organizations, platform roles and permissions; not a tenant tool |
@@ -152,7 +153,7 @@ Every entity below carries `organizationId`, timestamps and soft-archive metadat
 The user chose to start with the backend and the marketing website. Each phase ends with its features verified end to end before the next starts.
 
 1. **Phase 1 — Platform foundation (backend).** Replica-set local MongoDB; migrations runner; organizations and client-app registry with the `client` header; per-organization reference counters; users, registration, email verification, sign-in, refresh sessions, sign-out, password reset, rate limits; Resend email for auth messages; employees, permission catalog, seeded roles, Shield rules, staff TOTP; audit log; private uploads.
-2. **Phase 1W — Website (in parallel once the client registry exists).** Scaffold `Imperium-website`, design system (near-black and navy, metallic gold, ivory), layout, homepage and company pages with company-approved content, contact enquiries and appointment requests (backend engagement module with rate limiting).
+2. **Phase 1W — Website (in parallel once the client registry exists; started 2026-12-05 in `imperium-vault-gaurd` as a full redesign with a new logo).** Scaffold the website, design system (near-black and navy, metallic gold, ivory), layout, homepage and company pages with company-approved content, contact enquiries and appointment requests (backend engagement module with rate limiting).
 3. **Phase 2 — Catalogue and commerce.** Catalogue, pricing (manual first, provider once chosen), inventory; tenants portal product management (the catalogue is filled by staff, never seeded with invented products); website marketplace pages; customer portal rebuild with auth screens, cart, checkout, payments, orders.
 4. **Phase 3 — KYC, vaults, deposits, custody.**
 5. **Phase 4 — Agreements, recurring billing, withdrawals, deliveries.**

@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-05
 tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -32,14 +32,14 @@ Same as [[foundry-admin-portal|Foundry Admin Portal]]: React 19, Vite 6, Mantine
 ## Architecture
 
 - **Folders.** Feature folders are `src/<area>/<feature>/`, each with its screen, `components/`, `hooks/`, `interfaces/` and `__tests__/`.
-- **Startup.** `SystemProvider` refetches `me` and the active organization.
-- **Organization switcher.** It lists `me.employeeAt`. The active organization persists; if it is gone, the first listed one is used; if there is none, the user goes to `/no-workspace`.
+- **Startup.** `SystemProvider` refetches `me` (`CurrentUser`) and the active organization, and mounts `useAccessRecheck` (rework step 3, 2026-12-04): `CurrentUser` is asked again on window focus, on the tab being shown, and on a `FORBIDDEN` answer (heard by `accessRefusalLink`, in front of `errorLink`), at most once per 30 s; every answer reaches the session, so a revoked organization role stops counting without a reload. It also mounts `useSessionFromOtherTabs` (Session handling, below).
+- **Organization switcher and lost access (rework steps 5 to 15, 2026-12-05).** The switcher and the access-lost page live in `src/switcher/` (`organizationSwitcher/`, `accessLost/`). Login opens the first organization listed. When `CurrentUser` no longer lists the open organization, the session records it as `lostOrganization` and the user sees `/access-lost` (names the organization, lists the remaining ones, offers Sign out); picking one makes it active. There is never a silent switch. With no organization at all the user goes to `/no-workspace`.
 - **Permissions.** They come from the active organization's `organizationRoles[].permissions` for that employee. Platform roles never count.
 - **Organization scope** travels only in operation arguments (`useAppMode()`); there is no organization header.
 
 ## Folder Ownership
 
-Its own Yarn project and git repository (no commits yet). Rules for agents live in its `AGENTS.md`; `CLAUDE.md` imports it.
+Its own Yarn project and git repository: first commit `dd29d89 feat: foundry tenants portal` (2026-12-05), pushed to `Foundry-Ltd/foundry-tenants-portal` on GitHub (`main`), at the user's request. Rules for agents live in its `AGENTS.md`; `CLAUDE.md` imports it.
 
 ## Commands
 
@@ -47,22 +47,27 @@ Its own Yarn project and git repository (no commits yet). Rules for agents live 
 
 ## Runtime/Deployment
 
-Not deployed. `VITE_API_BASE_URL` handling is the same as Foundry admin's. Production CORS refuses the app until the backend's built-in `TENANTS_PORTAL` domain is set.
+Not deployed. Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS refuses the app until the backend's built-in `TENANTS_PORTAL` domain is set.
 
 ## Durable Conventions
 
 - Foundry has its own visual identity: UI, colors, typography and layout are not copied from LivelyCura or any other reference project. Those stay references for structure, naming and flows (user directive, 2026-12-02, [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]]). The Cast identity (concrete grey, Oswald capitals, orange) was rejected on 2026-12-02. The new direction (user pick, 2026-12-02) follows Dribbble's "Mate" by Shakuro: charcoal sidebar, light content, dense crisp tables, slide-over detail, and colour only for status. Other gallery shots and Pinterest are inspiration.
 - **Approved design (user, 2026-12-02: "Approved, build it").** The mock is `design-inspo/tenants-mock.html`. It uses the Foundry admin look:
-  - an organization switcher at the top of the sidebar (tile, name, your role);
+  - an organization switcher at the top of the sidebar (tile, name, your role; the role was dropped by user correction on 2026-12-05);
   - sidebar groups per app (Organization > Overview); the Home launcher is dropped and the index opens the first app;
   - the Overview page: a breadcrumb, then the tile, the name and a status pill; then Details, Locale and Your access cards (your roles and permissions there);
   - a centred-card No workspace page with Sign out and Check again, and the admin sign-in card labelled "Workspace";
   - only what the API supports: staff can read their own organization and rename themselves. There is no edit on the organization.
   The code follows the user's standard, as Foundry admin's does.
-- **Session handling** is the same as [[foundry-admin-portal|Foundry Admin Portal]]: Web Lock `foundry-tenants-portal:refresh`, re-read inside the lock, a 15 s timeout, the server-clock offset, cross-tab following, retries only for the user who sent the request, no-cache auth mutations and devtools off.
-- **Refresh keeps the workspace.** Every login, refresh and `me` selects the same user fragment, including `employeeAt`, and the reducer merges. A refresh therefore never wipes the organizations or the active organization.
-- **Cache on session change.** The Apollo cache is cleared when the session ends, and reset (refetched) when another user's session replaces it.
-- **Return paths.** `returnTo` is never `/login`, `/reset-password` or `/no-workspace`, and it is checked again after dot segments collapse.
+- **Runtime follows the reference (user correction, 2026-12-03).** The user rejected the Redux, Apollo configuration and provider code described below ("doesn't follow how I do things"). `src/redux`, `src/services/apolloClient.ts`, `src/apollo` and `src/providers/system` must follow the user's method (which the pharmacy portal shows), written for Foundry and never copied (third-repeat correction, same day); Foundry's rotating refresh token justifies the behavior it needs, not a foreign structure. The earlier "frozen" status of these files was an agent constraint, not a user rule. See [[../sources/foundry-portal-runtime-reference-correction|Foundry Portal Runtime Reference Correction]].
+- **Runtime decisions (user, 2026-12-03, "Adopt all").** The tenants portal follows the same method as admin, in Foundry's own names: the access token is refreshed on HTTP 401 inside the errorLink, the backend has a 30 s reuse window for a just-retired refresh token, and a `SystemProvider` hook follows other tabs' storage writes. A lost organization is shown to the user, never a silent switch. The user approved every remaining rework step in one run on 2026-12-04 (fix-all correction); all fifteen steps are done.
+- **Session handling (rework steps 4 to 15, 2026-12-05)** is line for line [[foundry-admin-portal|Foundry Admin Portal]]'s, apart from names: refresh only on HTTP 401 inside `errorLink` in `src/services/apolloClient.ts`, one shared refresh per tab, RefreshSession selecting and updating only the three token fields, its answer counting only while the store still holds the sent refresh token, a refusal (HTTP 401/403 or `UNAUTHORIZED`, `FORBIDDEN`, `BAD_REQUEST`, `BAD_USER_INPUT`) clearing the cache then resetting. No Web Lock, timeout, server-clock offset, operation list or renewal before expiry. `useSessionFromOtherTabs` follows other tabs with rules R1 to R4. No-cache auth mutations and Apollo devtools off stay (deliberate privacy choices).
+- **Logout drops everything, the active organization included (user decision, 2026-12-04: "one they logout the logout why do you want to keep their active org for. most users are always going to be in one org").** `useLogoutMutation` (`src/hooks`) sends Logout, shows a red toast if it fails, then clears the Apollo cache and resets the slice to its initial state whatever the server answered.
+- **Refresh keeps the workspace.** The slice's `update` is a plain spread, and a refresh updates only `token`, `refreshToken` and `tokenExpiresAt`, so the user, `employeeAt` and the active organization stay. Login and `me` select the one session fragment, which now includes roles' `isSystem`.
+- **Cache on session change.** The Apollo cache is cleared only where a session ends (logout, a refused refresh, another tab's logout), always before the reset. Another user's session reaches a tab only through a reload.
+- **Return paths.** `returnTo` accepts only same-origin paths, checked again after dot segments collapse, and never `/login` or `/reset-password`. `/no-workspace` and `/access-lost` sit behind `requireLoginIn` only and send a user who does have a workspace on to "/" themselves.
+- **Page width cap (user correction, 2026-12-05).** As in [[foundry-admin-portal|Foundry Admin Portal]]: content is fluid up to `--content-max` (74rem, the MacBook width), then centred on wider screens.
+- **Switcher reworked (user, 2026-12-05: "the org switcher at the side bar of the tenants portal is not nice rework it").** The switcher sits on the charcoal without a frame (it fills on hover and while open), shows the organization's monogram in the sidebar's deep hues (`--color-sidebar-monogram-*`, a deep tile with a light ink) and the name, with no role on the button or the menu rows (user correction, 2026-12-05: "I don't fucking want no role at the org switcher"; the agent had restored the mock's role line). Its menu is as wide as the sidebar's content, so it stays inside the sidebar and keeps that width in the phone drawer, with a shorter hint. Behaviour and keyboard handling are unchanged. Not yet shown to the user for approval.
 
 ## Constraints
 
@@ -72,9 +77,9 @@ Not deployed. `VITE_API_BASE_URL` handling is the same as Foundry admin's. Produ
   - sign in, password reset and No workspace;
   - React Hook Form;
   - `src/structure.test.ts`, naming tests and ESLint import bans (checked by `importBans.test.ts`).
-  The frozen session and workspace files are byte-identical. 417 tests pass. Sign-in, the overview, switching organizations, dark mode and the phone layout were checked in a browser against the seeded backend.
+  The session and workspace files were left byte-identical (an agent freeze, later rejected by the user). 417 tests pass. Sign-in, the overview, switching organizations, dark mode and the phone layout were checked in a browser against the seeded backend.
 - An owner's access card reads "Every permission in this organization": the backend's Owner role holds `*`. Permission names come from a local map, because tenants cannot read the permission catalog (a backend gap).
-- The "System" tag on system roles needs `isSystem` in the frozen session fragment; this awaits the user's decision.
+- The "System" tag on system roles shows: the session fragment selects `isSystem` since rework step 8 (2026-12-05).
 - No staff management, business modules or i18n yet. The main JS chunk is over 500 kB.
 
 ## Decisions And Rationale
@@ -97,6 +102,10 @@ Verified 2026-12-01 against an isolated backend, in a real browser:
 Verified again 2026-12-02 after the final fixes.
 
 Checks (2026-12-02): type check, lint, format and build pass. 154 tests pass, ten consecutive runs are green, and mutants of each layer of the cross-user retry guard and the logout user check are all caught.
+
+Verified 2026-12-04 (rework step 4, cross-tab follow): type check, lint, format and build pass; 446 tests pass. 4 UI tests fail (Avatar, MainLayout and two OrganizationSwitcher tests), caused by concurrent component edits outside step 4. 21 of 21 targeted mutants were caught, plus a check that the refresh-race test fails on the old code. Not checked in a browser. The 2026-12-01 two-tab check above describes the old Web Lock design.
+
+Verified 2026-12-05 (rework steps 5 to 15, done in one workflow run): type check, lint, format, build and the design sweep pass; 356 tests pass on repeated runs (the four UI failures above are gone). 55 of 55 mutants of the session runtime, workspace check, loaders and `returnTo` were caught. In a browser against an isolated backend: login with the code step, landing on the first organization's overview, an expired token refreshed once with every refused request sent again, two tabs adopting one refresh and following one logout, switching organization, access removed leading to `/access-lost` and picking a remaining organization there, logout revoking the session on the server, and the route error page. An independent pre-push review found no behaviour bugs; its three findings (tests that could not fail) were fixed and each shown to fail against broken code.
 
 ## Evidence
 

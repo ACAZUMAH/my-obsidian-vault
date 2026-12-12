@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-11-25
+updated: 2026-12-04
 tags: [personal-workflows, preferences, operating-manual, second-brain]
 sources:
   - ../sources/hermes-obsidian-second-brain-kickoff.md
@@ -41,7 +41,8 @@ This page is the central map of durable knowledge about how the user prefers to 
 - Avoid generic tutorial padding; connect explanation directly to the current decision or implementation.
 - Do not agree automatically. When a proposed approach is technically wrong or unsafe, say so plainly, explain why, and recommend the stronger design.
 - Keep explanations in plain words. An overcomplicated explanation of a simple change gets rejected. See [[../sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog|the 2026-11-20 Bora corrections]].
-- When putting an item to the owner for a decision, explain the issue (how it works today, with an example person), list numbered options with what each covers or leaves out (including ones that won't work, and why), then give "My recommendation" with the reasons. A lone recommendation is not enough. See [[../sources/livelycura-hrm-feature-by-feature-review|the 2026-11-25 HRM follow-ups correction]].
+- What the owner reports seeing (CI didn't start, a screen broke) is the fact to start from. Find the cause with reachable evidence (for CI, GitHub's public status page first, then repository causes) and lead with it; never answer "I can't see it" or list ruled-out causes as if doubting the report. See [[../sources/owner-reports-are-facts-correction|the 2026-12-02 correction]].
+- When putting an item to the owner for a decision, explain the issue (how it works today, with an example person), list numbered options with what each covers or leaves out (including ones that won't work, and why), then give "My recommendation" with the reasons. A lone recommendation is not enough. The chat message itself carries this write-up for every item, however many there are; never send a raw, compressed summary or point only to a document (2026-12-03). See [[../sources/livelycura-hrm-feature-by-feature-review|the 2026-11-25 HRM follow-ups correction]].
 - Once the owner decides or rejects a finding, never raise it again in later reviews or audits. Record decided items and brief reviewers with them as known non-issues. See [[../sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog|the 2026-11-21 Bora decisions]].
 - A document for an outside party, such as a partner's API team, covers only what that party asked for. It must not carry decisions for either side, the owner's own to-do lists, or unrelated topics. See [[../sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog|the 2026-11-20 BCL flow document correction]].
 
@@ -51,6 +52,7 @@ This page is the central map of durable knowledge about how the user prefers to 
 - Explain each fix and verify it before starting the next issue.
 - Prefer a paced sequence that avoids confusion and overload over a large batch of simultaneous changes.
 - A question about whether work can continue is not authorization to edit. During a paced sequence, wait for an explicit next instruction.
+- Once the user approves a whole plan ("adopt all", "fix all", "fix everything"), carry out every step of it in one run, verifying each, without stopping to ask for a go-ahead between steps. Pacing governs how each change is explained and verified, not permission for steps already approved (user correction, 2026-12-04: "I thought I fucking told you fix all of them why are still doing them step by step"). See [[../sources/foundry-portal-runtime-reference-correction|the Foundry fix-all correction]].
 - Change only what was asked for. Treat an unanswered proposal as declined; a broader instruction does not approve it. See [[../sources/altin-module-builds-and-scope-corrections|the Altin scope corrections]].
 - When the user says to update or do something, complete its whole reasonable scope. Do not do part of it and then ask whether to do the rest. See [[../sources/altin-module-builds-and-scope-corrections|the Altin scope corrections]].
 - When the owner approves a fix, deliver it whole: every app, screen, message and follow-on effect it touches, including what a review of that fix finds. Never come back with "leftovers" to ask about; only separate features or decisions that are truly the owner's (such as exact wording) go back as a question. See [[../sources/whole-fix-and-no-dev-test-people-direction|the 2026-11-19 whole-fix direction]].
