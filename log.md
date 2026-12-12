@@ -2,6 +2,29 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-12] ingest | Bora Staff Records And Invites
+
+What changed:
+
+- Preserved the owner's instruction to rework staff invitations: a `staff` model for staff data, the password kept on the user, and no password setup for someone who already has a Bora account.
+- Added a Source Record for the staff record design, the invite branching, the startup migration and the checks run.
+
+Files touched:
+
+- `raw/sources/2026-12-12-bora-staff-records-and-invites.md`
+- `wiki/sources/bora-staff-records-and-invites.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents know admin access lives on `staff` records keyed by `userId`, that the user password is shared by the Bora app and the portal, and that an existing account is never sent a password setup.
+
+Follow-ups:
+
+- Owner decisions: customer access for invite-made accounts; when to remove the unread old staff fields from users.
+
 ## [2026-12-12] maintenance | Launchd Vault Publish Sweeper
 
 What changed:
