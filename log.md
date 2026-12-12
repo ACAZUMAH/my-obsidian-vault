@@ -12,9 +12,9 @@ What changed:
 
 Files touched: `scripts/{install_sweeper.py,publish_vault.py,README.md}`, `schema/vault-structure.json`, `AGENTS.md`, `raw/sources/2026-12-12-vault-publish-sweeper-decision.md`, `wiki/sources/vault-auto-publish-enforcement-correction.md`, `wiki/syntheses/personal-operating-manual.md`, `index.md`, `log.md`.
 
-Key result: the agent is installed, and the applet is waiting for the user's Documents permission.
+Key result: verified end to end. After the Documents grant, the launchd applet swept and pushed this change as `6a63655` (`SWEEP=pushed`, exit code 0), which proves privacy access, keychain push credentials, and the gates from the background context.
 
-Follow-ups: confirm that the sweeper pushes after the grant.
+Follow-ups: none.
 
 ## [2026-12-12] maintenance | Enforce Vault Auto-Publish With A Stop-Hook Sweep
 
