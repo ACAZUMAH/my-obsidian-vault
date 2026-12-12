@@ -10131,3 +10131,21 @@ Files touched:
 Key result:
 
 - The project pages no longer say the Foundry repositories have no CI or deployment target.
+
+## [2026-12-12] update | Foundry Fixed Email Sender
+
+What changed:
+
+- Recorded the user's decision that every Foundry email sends from `no-reply@imperiumvaultguard.com` whatever the brand, hardcoded in `getEmailFrom` with no environment variable.
+
+Files touched:
+
+- `raw/sources/2026-12-12-foundry-email-sender-fixed.md`
+- `wiki/sources/foundry-livelycura-structure-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents no longer propose moving the sender address into the environment.

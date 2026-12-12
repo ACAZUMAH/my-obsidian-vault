@@ -8,6 +8,7 @@ sources:
   - ../../raw/sources/2026-12-01-foundry-livelycura-structure-correction.md
   - ../../raw/sources/2026-12-01-foundry-cors-not-in-env.md
   - ../../raw/sources/2026-12-12-foundry-backend-root-hello-world.md
+  - ../../raw/sources/2026-12-12-foundry-email-sender-fixed.md
 confidence: high
 ---
 
@@ -18,6 +19,7 @@ confidence: high
 - Raw file: [2026-12-01-foundry-livelycura-structure-correction.md](../../raw/sources/2026-12-01-foundry-livelycura-structure-correction.md)
 - Raw file: [2026-12-01-foundry-cors-not-in-env.md](../../raw/sources/2026-12-01-foundry-cors-not-in-env.md)
 - Raw file: [2026-12-12-foundry-backend-root-hello-world.md](../../raw/sources/2026-12-12-foundry-backend-root-hello-world.md)
+- Raw file: [2026-12-12-foundry-email-sender-fixed.md](../../raw/sources/2026-12-12-foundry-email-sender-fixed.md)
 - Date: 2026-12-01
 - Author: User (correction and answers)
 - Ingested: 2026-12-01
@@ -30,6 +32,7 @@ confidence: high
 - App topology: the marketing site and customer portal belong to the Imperium tenant; the admin portal is shared by every tenant, which uses it to manage its customers, portal and website.
 - Allowed CORS origins are not environment configuration ("allowed cors shouldn't be in env"): production accepts built-in app domains and registered apps' `webBaseUrl`, as LivelyCura does; development and staging accept every origin.
 - The Express app follows the existing backends' flow (user, 2026-12-12: "it should return hello world. why can't fucking follow existing projects flow"): `createExpressApp` ends with `GET /` answering `Hello world!`, as `livelycura-backend` does; `/health` stays the health check.
+- Every email goes out from `no-reply@imperiumvaultguard.com` under the sending brand's name, whatever the brand (user decision 2026-12-12: "the email is always going to be no-reply@imperiumvaultguard.com no matter the brand"; "I don't see why I have to put that on an env"). `getEmailFrom` hardcodes it; there is no sender environment variable. This is the user's exception to the repository rule that platform code never names a tenant.
 - Sign-in keeps the user's password choice inside LivelyCura's two-step flow (password, then emailed code); sessions stay revocable; CRM customers are created lazily on the first business action.
 
 ## Useful Details
