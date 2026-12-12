@@ -73,6 +73,8 @@ Options: `--dry-run` runs the gates without committing; `--no-push` commits with
 
 Held-back content stays in the working tree, untouched, and goes out on a later sweep once it is consistent. `publish_vault.py --hook` is the Claude Code Stop hook entry, registered globally in `~/.claude/settings.json`. It runs the sweep when every turn ends. It stays silent when nothing is pending (about 50 ms) and otherwise prints a `systemMessage` naming the pushed commit and any held-back items. It never fails the session, skips while a merge or rebase is in progress, and gives up after 20 seconds if another publish holds the lock.
 
+`install_sweeper.py install|uninstall|status` manages a launchd user agent that runs `publish_vault.py --pending --quiet` every 60 seconds and at login. This covers Codex, Hermes, and Obsidian edits even when no Claude Code session is active. macOS privacy protection blocks background `python3` from reading `~/Documents`, so the sweep runs inside a dedicated ad-hoc-signed applet (`~/Applications/VaultSweeper.app`). The user grants that applet Documents access once. Granting Full Disk Access to `python3` would be broader, and is avoided. Rebuilding the applet (`install --rebuild`) invalidates the grant. `--quiet` logs one timestamped line to `~/Library/Logs/vault-publish-sweeper.log` only when something is pushed or the held-back set changes.
+
 ## Optional Git Hook
 
 The tracked hook runs the non-strict combined check before a commit. It is inactive until explicitly enabled:

@@ -6,6 +6,7 @@ updated: 2026-12-12
 tags: [shared-brain, vault-operations, publishing, enforcement, failure-lesson]
 sources:
   - ../../raw/sources/2026-12-12-vault-auto-publish-enforcement-correction.md
+  - ../../raw/sources/2026-12-12-vault-publish-sweeper-decision.md
 source_date: 2026-12-12
 ingested: 2026-12-12
 confidence: high
@@ -16,6 +17,7 @@ confidence: high
 ## Source
 
 - Raw file: [Correction: vault auto-publish was not enforced](../../raw/sources/2026-12-12-vault-auto-publish-enforcement-correction.md)
+- Raw file: [Decision: add a background sweeper](../../raw/sources/2026-12-12-vault-publish-sweeper-decision.md)
 - Date: 2026-12-12
 - Author: The user (verbatim message) plus the same-session diagnosis and fix
 - Ingested: 2026-12-12
@@ -30,7 +32,8 @@ confidence: high
 
 - Failure lesson: in a shared working tree, a strict whole-file gate combined with instruction-only compliance cascades. One non-publishing session poisons the shared files, every later publish that touches them is blocked, and agents work around the block by leaving files behind.
 - Line-level hold-back reverts only the new or changed lines whose wikilink target is not yet publishable. Files named by validator errors or secret-scan findings are excluded. Everything held back stays in the working tree and goes out on a later sweep.
-- Codex and Hermes have no hook. They must publish explicitly, and any later Claude Code turn sweeps what they leave.
+- Codex and Hermes have no hook. They must still publish explicitly. On the user's 2026-12-12 decision ("Add the sweeper"), a launchd sweeper runs the same sweep every 60 seconds, which covers Codex, Hermes, and Obsidian edits even when no Claude Code session is active.
+- The sweeper runs inside a dedicated applet, `~/Applications/VaultSweeper.app`, because macOS privacy protection blocks background `python3` from `~/Documents`. Granting Documents access to that one applet is narrower than giving `python3` Full Disk Access. Rebuilding the applet invalidates the grant. `scripts/install_sweeper.py` installs, removes, and reports on the sweeper.
 
 ## Connections
 
@@ -44,4 +47,4 @@ confidence: high
 
 ## Open Questions
 
-- Should a launchd sweeper also cover changes made while no Claude Code session is active (Codex, Hermes, Obsidian edits)?
+- Should sweeper failures notify the user directly instead of only writing to `~/Library/Logs/vault-publish-sweeper.log`?

@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "canonical_paths": {
     "raw_sources": "raw/sources",
     "raw_assets": "raw/assets",
@@ -38,7 +38,8 @@
     "advisory_audit": "scripts/audit_vault.py",
     "command_documentation": "scripts/README.md",
     "optional_pre_commit_hook": ".githooks/pre-commit",
-    "gated_publisher": "scripts/publish_vault.py"
+    "gated_publisher": "scripts/publish_vault.py",
+    "sweeper_installer": "scripts/install_sweeper.py"
   },
   "templates": {
     "source": "_template/source-summary-template.md",

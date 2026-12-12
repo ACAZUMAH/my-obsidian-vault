@@ -2,6 +2,20 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-12] maintenance | Launchd Vault Publish Sweeper
+
+What changed:
+
+- On the user's "Add the sweeper", added `scripts/install_sweeper.py`. It installs a launchd user agent that runs `publish_vault.py --pending --quiet` every 60 seconds and at login, covering Codex, Hermes, and Obsidian edits.
+- macOS privacy protection blocked a background `python3` from `~/Documents`. Instead of granting Full Disk Access to `python3`, the sweep runs inside a dedicated ad-hoc-signed applet, `~/Applications/VaultSweeper.app`, which needs a one-time Documents grant.
+- Added `--quiet` sweep logging. Registered the installer in schema contract v7. Updated `AGENTS.md`, the scripts README, the personal operating manual, `~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md`. Recorded the decision as a raw source covered by the enforcement Source Record.
+
+Files touched: `scripts/{install_sweeper.py,publish_vault.py,README.md}`, `schema/vault-structure.json`, `AGENTS.md`, `raw/sources/2026-12-12-vault-publish-sweeper-decision.md`, `wiki/sources/vault-auto-publish-enforcement-correction.md`, `wiki/syntheses/personal-operating-manual.md`, `index.md`, `log.md`.
+
+Key result: the agent is installed, and the applet is waiting for the user's Documents permission.
+
+Follow-ups: confirm that the sweeper pushes after the grant.
+
 ## [2026-12-12] maintenance | Enforce Vault Auto-Publish With A Stop-Hook Sweep
 
 What changed:

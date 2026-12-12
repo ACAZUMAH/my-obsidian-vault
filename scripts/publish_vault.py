@@ -443,6 +443,31 @@ def hook_main() -> int:
     return 0
 
 
+def quiet_sweep(push: bool) -> int:
+    """launchd sweeper: stay silent when idle; log one timestamped line when the outcome changes."""
+    import contextlib
+    import io
+
+    stamp = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = sweep(push=push, dry_run=False, hook=True)
+    except Exception as error:
+        print(f"{stamp} SWEEP=error {error}", flush=True)
+        return 1
+    status = report["status"]
+    if status in ("noop", "skipped-lock-busy", "skipped-git-operation-in-progress"):
+        return 0
+    held = "; ".join(report["held"])
+    summary = f"SWEEP={status} commit={report['commit']} files={len(report['published'])}" + (f" held: {held}" if held else "")
+    state = ROOT / git("rev-parse", "--git-path", "vault-sweeper.last").strip()
+    if status == "held-only" and state.exists() and state.read_text() == summary:
+        return 0
+    state.write_text(summary)
+    print(f"{stamp} {summary}", flush=True)
+    return 0 if status in ("pushed", "held-only") else 2
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     if len(sys.argv) > 1 and sys.argv[1] == "--hook":
@@ -451,8 +476,11 @@ def main() -> int:
     parser.add_argument("--no-push", action="store_true", help="commit locally without pushing")
     parser.add_argument("--dry-run", action="store_true", help="run the gates without committing")
     parser.add_argument("--pending", action="store_true", help="sweep: publish every pending change, holding back only what fails a gate")
+    parser.add_argument("--quiet", action="store_true", help="with --pending: background mode for the launchd sweeper; log one timestamped line only when something changes")
     parser.add_argument("paths", nargs="*", help="vault-root-relative or absolute file paths you created, edited, or deleted")
     args = parser.parse_args()
+    if args.pending and args.quiet:
+        return quiet_sweep(push=not args.no_push)
     if args.pending:
         try:
             report = sweep(push=not args.no_push, dry_run=args.dry_run, hook=False)
