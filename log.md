@@ -10113,3 +10113,21 @@ Files touched:
 Key result:
 
 - Foundry's Express app matches the reference backends at the root instead of answering 404.
+
+## [2026-12-12] update | Foundry CI/CD
+
+What changed:
+
+- Recorded the GitHub Actions CI/CD now in the three Foundry repositories: the backend's (merged into `develop` and `main`, deploying to DigitalOcean App Platform) and the two portals' (on branch `ci/github-actions`, deploying to Netlify, the agent's default host).
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The project pages no longer say the Foundry repositories have no CI or deployment target.

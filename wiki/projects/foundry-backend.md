@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-12
 tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
@@ -58,7 +58,9 @@ Follows the method of [[livelycura-backend|LivelyCura Backend]]:
 
 ## Runtime/Deployment
 
-Local development against the user's hosted cluster (`foundry` database). No Dockerfile, CI or deployment target yet.
+Local development against the user's hosted cluster (`foundry` database). No Dockerfile.
+
+CI/CD (GitHub Actions, `.github/`, merged by the user into `develop` and `main` on 2026-12-12 through PRs #1 and #2): a reusable workflow runs `Install`, `Lint and Format`, `Build` (typecheck and build), `Unit Tests` and `Integration Tests` (in-memory MongoDB 8.2.6, cached) as separate jobs, gated by one `CI` job; `staging.yml` (push to `develop`) and `production.yml` (push to `main`) run CI, check that the commit is still the branch head, then `doctl apps create-deployment <app> --wait` on DigitalOcean App Platform (repository secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_STAGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`). App Platform builds with its Node.js buildpack (Build command left empty) and runs `yarn start` (migrations, then the server); `GET /` answers `Hello world!` and `/health` is the health route. The first deploy (2026-12-12) built and then failed with `DeployContainerExitNonZero`; the user found the cause, which is not recorded here. Setup steps live in the repository's `.github/CI.md`.
 
 ## Durable Conventions
 

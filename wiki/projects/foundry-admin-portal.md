@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-05
+updated: 2026-12-12
 tags: [project, foundry, admin-portal, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -45,6 +45,8 @@ Its own Yarn project and git repository: first commit `6c88426 feat: foundry adm
 ## Runtime/Deployment
 
 Not deployed. Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set.
+
+CI/CD (GitHub Actions, `.github/`, committed on branch `ci/github-actions` from `develop` on 2026-12-12, not yet merged): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify is the agent's default, copied from the Imperium website's workflows, not a hosting decision by the user. Setup steps live in the repository's `.github/CI.md`.
 
 ## Durable Conventions
 
