@@ -2,6 +2,30 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-12] ingest | Bora Staff Names
+
+What changed:
+
+- Preserved the owner's decision that staff names are kept on the staff record, apart from the account names that must match KYC, with only email and phone shared.
+- Added a Source Record and marked the staff-records claim that names stay on the user as superseded.
+
+Files touched:
+
+- `raw/sources/2026-12-12-bora-staff-names.md`
+- `wiki/sources/bora-staff-names.md`
+- `wiki/sources/bora-staff-records-and-invites.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents know to read `User.staffName` for staff and never to change an account's KYC names from staff tools.
+
+Follow-ups:
+
+- Owner decision: should `updateUser` stop letting users change their own names.
+
 ## [2026-12-12] ingest | Bora Staff Records And Invites
 
 What changed:

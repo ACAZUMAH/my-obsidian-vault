@@ -25,7 +25,7 @@ confidence: high
 - **Admin access lives on a `staff` record per user** (owner, 2026-12-12): roles, direct permissions, invitation status, `passwordSetupRequired`, `invitedBy`.
 - **The password stays on the user.** It is one password for the Bora app and the admin portal.
 - **Inviting someone who already has a Bora account never asks for a password.** They get access at once and an email with the portal sign-in link. Only someone without an account, or whose account password was never chosen, gets the setup link and code.
-- **Names, email and phone stay on the user,** read through `userId`. This differs from livelycura's Employee, which copies them: Bora app users can change their phone and names.
+- **Email and phone stay on the user,** read through `userId`. This differs from livelycura's Employee, which copies them: Bora app users can change their phone. Names moved to the staff record the same day; see [[wiki/sources/bora-staff-names|Bora Staff Names]].
 - **`StaffUser.id` remains the user id.**
 
 ## Useful Details
@@ -44,6 +44,7 @@ confidence: high
 ## Contradictions Or Tensions
 
 - Earlier staff design kept admin access on `users.accessChannels` and `platformRoles`; that is superseded.
+- This record first said names stay on the user; superseded on 2026-12-12 by [[wiki/sources/bora-staff-names|Bora Staff Names]], because account names must match KYC.
 
 ## Open Questions
 
