@@ -10,6 +10,7 @@ sources:
   - ../sources/foundry-livelycura-structure-correction.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
   - ../sources/foundry-portal-runtime-reference-correction.md
+  - ../sources/foundry-hosting-storage-company-info.md
 confidence: medium
 ---
 
@@ -62,6 +63,12 @@ Local development against the user's hosted cluster (`foundry` database). No Doc
 
 CI/CD (GitHub Actions, `.github/`, merged by the user into `develop` and `main` on 2026-12-12 through PRs #1 and #2): a reusable workflow runs `Install`, `Lint and Format`, `Build` (typecheck and build), `Unit Tests` and `Integration Tests` (in-memory MongoDB 8.2.6, cached) as separate jobs, gated by one `CI` job; `staging.yml` (push to `develop`) and `production.yml` (push to `main`) run CI, check that the commit is still the branch head, then `doctl apps create-deployment <app> --wait` on DigitalOcean App Platform (repository secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_STAGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`). App Platform builds with its Node.js buildpack (Build command left empty) and runs `yarn start` (migrations, then the server); `GET /` answers `Hello world!` and `/health` is the health route. The first deploy (2026-12-12) built and then failed with `DeployContainerExitNonZero`; the user found the cause, which is not recorded here. Setup steps live in the repository's `.github/CI.md`.
 
+Hosting (live, user 2026-12-12): staging `https://api-staging-foundary-pr4w9.ondigitalocean.app`, production `https://api-production-foundry-g6uh8.ondigitalocean.app` (the `foundary` spelling is the real hostname). Checked 2026-12-12: both answer `GET /` with 200 `Hello world!`, and the staging and production portals on Netlify call the matching API's `/graphql`. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
+
+Production bootstrap of the first platform admin: run `node dist/scripts/grantPlatformSuperAdmin.js --email <email> --first-name <name> --last-name <name>` (package script `grant:platform-admin`) inside the production backend container from the DigitalOcean App Platform console. The person then sets a password with "Set or reset password" in Foundry admin, which needs working email delivery (see Open Questions).
+
+File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperium-storage`, serves staging and production to save resources; the backend will own uploads. Marketing-site images are identical in both environments and stored once. Variable names the user listed, none yet in `env.ts` or `.env.default`: `SPACES_BUCKET_NAME`, `SPACES_REGION`, `SPACES_ENDPOINT`, `SPACES_ACCESS_KEY_ID`, `SPACES_SECRET_ACCESS_KEY`, `UPLOAD_BASE_URL`.
+
 ## Durable Conventions
 
 - Follow LivelyCura's domain layout and flows as method only (user correction 2026-12-04: its file names and wrappers are not copied); never invent a parallel domain (`customers`, `email`) where LivelyCura has one (`users` + `crm/customers`, `notifications/emails`). Platform code, constants, migrations, docs and tests never name a tenant; tests create their own organizations. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
@@ -93,6 +100,7 @@ CI/CD (GitHub Actions, `.github/`, merged by the user into `develop` and `main` 
   - `requirePlatformPermission` reads only active platform roles; its rule objects are memoized by key because Shield rejects duplicate rule names.
   - `requirePermission` resolves the organization from the targeted record or from `organizationId` in the arguments. No organization means no access.
 - Organizations and users admin:
+  - Organizations are created only in Foundry admin: `createOrganization` (Shield `requirePlatformPermission("organizations.create")`) is a platform operation, and the tenants portal never creates them.
   - `createOrganization` creates, in one transaction, the organization, its `Owner` role, the owner's user, the owner's employee record and a locked assignment. Slug, country and currency are fixed at creation.
   - A non-`ACTIVE` organization grants its staff nothing.
   - `createUser` and `updateUser` manage platform roles. Every platform-role change runs `assertStaffAccessManagerRemains` in the same transaction, so the last active holder of `staffAccess.manage` cannot be removed.
@@ -108,7 +116,7 @@ CI/CD (GitHub Actions, `.github/`, merged by the user into `develop` and `main` 
 
 ## Constraints
 
-- No client-app creation API, staff invitation emails, employee management beyond each organization's owner, or business domains yet. Production domains for the two built-in apps are unset, so production CORS refuses them. Access tokens are not checked against the session store per request, so a revoked session's token works until it expires (at most 15 minutes).
+- No client-app creation API, staff invitation emails, employee management beyond each organization's owner, or business domains yet. Production domains for the two built-in apps are unset, so production CORS refuses them. Live evidence (2026-12-12): a CORS preflight to the production API from either production portal origin returns 400 with no `Access-Control-Allow-Origin`, while staging (every origin accepted) returns 204 with it. A fix was prepared but not committed at capture. Access tokens are not checked against the session store per request, so a revoked session's token works until it expires (at most 15 minutes).
 - `MONGO_URL` must be a replica set for transactions; `docker-compose.db.yml` is standalone.
 - The development database still holds the retired seed's records (the Imperium organization, its website and portal apps, a retired admin-portal app record that no longer resolves, and the old migration marker); they are data, not code.
 
@@ -160,7 +168,7 @@ Verified 2026-12-01 (foundation): codegen, type check, lint, build, startup, hea
 
 ## Evidence
 
-- [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]], [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]], [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]] and the repository at `/Users/acazumah/Documents/Foundry/Foundry-Backend` (no commits yet).
+- [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]], [[../sources/foundry-backend-bootstrap-directive|Foundry Backend Bootstrap Directive]], [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]], [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]] and the repository at `/Users/acazumah/Documents/Foundry/Foundry-Backend` (`Foundry-Ltd` on GitHub).
 
 ## Contradictions
 
@@ -176,3 +184,5 @@ High for the verified foundation, auth and platform/tenant access model; medium 
 - Whether to add a per-request session check for sensitive operations, or keep the 15-minute access-token window.
 - Accepted risk, user decision 2026-12-04 ("can we focus on important things"): reuse detection matches only a token one refresh old. A thief who replays a token retired under 30 s earlier gets the live token and, after rotating twice, keeps the session silently until it expires (stealing a live token and rotating twice was already silent before the window). Declined fixes, if this is ever revisited: a session-bound signed refresh token (`<sessionId>.<nonce>.<mac>`, no storage) or a store of retired-token hashes. Neither catches a thief who stays within 30 s of every user refresh; only sender-constrained tokens do.
 - Follow-up: `clientApps.webBaseUrl` has the same unusable partial index; the production CORS check scans every registered app for an unknown Origin.
+- Production email delivery is unverified (2026-12-12): the Resend account connected to the agent has no verified `imperiumvaultguard.com` domain, and which Resend account the production `RESEND_API_KEY` belongs to is unknown, so mail from `no-reply@imperiumvaultguard.com` (and so the production admin's first "Set or reset password") may not arrive.
+- How product files are kept apart per environment in the shared `imperium-storage` bucket is decided when the products work starts (user, 2026-12-12). Inference: without separate prefixes or keys, staging credentials can reach production objects.

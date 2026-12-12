@@ -2,11 +2,12 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-05
+updated: 2026-12-12
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/imperium-website-redesign-directive.md
+  - ../sources/foundry-hosting-storage-company-info.md
 confidence: medium
 ---
 
@@ -53,6 +54,8 @@ Current site serves imperiumvaultguard.com; hosting details not inspected.
 ## Decisions And Rationale
 
 See [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]].
+
+Sequencing (user, 2026-12-12): the rebuild starts after everything on the [[foundry-tenants-portal|Foundry Tenants Portal]] is finished; then the portal is built and linked (the user did not say what it links to). Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
 ## Verification Expectations
 

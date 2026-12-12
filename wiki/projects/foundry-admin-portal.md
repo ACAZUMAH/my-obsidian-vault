@@ -45,7 +45,7 @@ Its own Yarn project and git repository: first commit `6c88426 feat: foundry adm
 
 ## Runtime/Deployment
 
-Not deployed. Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set.
+Live on Netlify (user, 2026-12-12): production `https://foundary-admin-portal.netlify.app`, staging `https://staging-foundry-admin-portal.netlify.app` (the `foundary` spelling is the real hostname). Checked 2026-12-12: both return 200, and each bundle calls its matching API's `/graphql` (production to production, staging to staging). Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS still refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set: on 2026-12-12 a preflight from the production origin got 400 with no `Access-Control-Allow-Origin`, while the staging origin got 204 from the staging API. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
 Organizations are created here, never in the tenants portal (`createOrganization`, platform permission `organizations.create`). The first production platform admin is granted by script in the backend container, then sets a password here with "Set or reset password" (see [[foundry-backend|Foundry Backend]] Runtime/Deployment).
 

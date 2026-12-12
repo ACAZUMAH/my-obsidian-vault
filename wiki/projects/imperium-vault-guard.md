@@ -2,13 +2,14 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-08
+updated: 2026-12-12
 tags: [project, imperium-vault-guard, foundry, gold-trading, custody, hub]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/foundry-livelycura-structure-correction.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
   - ../sources/imperium-website-redesign-directive.md
+  - ../sources/foundry-hosting-storage-company-info.md
 confidence: medium
 ---
 
@@ -24,7 +25,7 @@ Run the whole customer lifecycle in one system: registration and KYC, gold purch
 
 ## Stack
 
-Family baseline: Foundry Backend (Express 5, Apollo 5, MongoDB/Mongoose 8, GraphQL Shield, zod, Winston, Vitest) and Vite React web apps with Mantine, Apollo Client, Redux Toolkit and GraphQL Codegen. Payment, pricing, file storage and messaging providers are proposed in the architecture page and not yet chosen.
+Family baseline: Foundry Backend (Express 5, Apollo 5, MongoDB/Mongoose 8, GraphQL Shield, zod, Winston, Vitest) and Vite React web apps with Mantine, Apollo Client, Redux Toolkit and GraphQL Codegen. File storage is chosen (user, 2026-12-12): DigitalOcean Spaces, one bucket `imperium-storage` for staging and production, with uploads owned by the backend. Payment, pricing and messaging providers are proposed in the architecture page and not yet chosen.
 
 ## Architecture
 
@@ -50,7 +51,7 @@ See each application's page.
 
 ## Runtime/Deployment
 
-Not decided. Domains, hosting region and providers are open questions.
+Platform hosting is live (user, 2026-12-12): the [[foundry-backend|Foundry Backend]] API on DigitalOcean App Platform and the [[foundry-tenants-portal|tenants portal]] and [[foundry-admin-portal|Foundry admin]] on Netlify, each with staging and production; hostnames are on those pages. Files go to the shared DigitalOcean Spaces bucket `imperium-storage`; marketing-site images are identical in both environments and stored once. Hosting of the website and the rebuilt customer portal, the hosting region and the other providers are not recorded here. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
 ## Durable Conventions
 
@@ -59,6 +60,11 @@ Not decided. Domains, hosting region and providers are open questions.
 - First market: United Kingdom, GBP (user decision, 2026-12-01).
 - Never present unverified company statistics, testimonials or invented gold prices; the catalogue is filled by staff, never seeded with invented products.
 - No automatic confiscation, release or disposal of assets for unpaid charges.
+- Public company contact details, shown on the marketing site (user, 2026-12-12):
+  - Address: 7th floor, 3 Shortlands, London W6 8DA, United Kingdom
+  - Phone: +447888673156
+  - Email: the company's public contact mailbox (address withheld here: the vault's publish gate refuses email addresses other than no-reply)
+  - Working hours: 10am to 5pm
 
 ## Constraints
 
@@ -68,6 +74,7 @@ Not decided. Domains, hosting region and providers are open questions.
 ## Decisions And Rationale
 
 - Build order: backend foundation and marketing website first, then catalogue and commerce, then KYC and custody, then billing and withdrawals, then administration depth, then quality and deployment.
+- Direction (user, 2026-12-12): finish everything on the [[foundry-tenants-portal|tenants portal]]; then build the [[imperium-customer-portal|customer portal]] and link it; the marketing site, mostly hardcoded today, is to be connected to the backend.
 - The existing customer portal is rebuilt in place rather than refactored, because its data access is browser-side and not safe to keep.
 - The brand is replaced (user, 2026-12-05: "we changing everything even the logo as well"): a new identity and logo, first on the website; the old crest and look are evidence only. Every service and product category Imperium sells appears on the website.
 - The website's look is chosen from real references, not agent-drawn concepts (user, 2026-12-05: "looking too ai ... search for inspo from the internet and other ui inspo websites"), and the site carries motion design within the brief's subtle-animation rule. Source: [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]].
@@ -81,6 +88,7 @@ Each phase ends with its features verified end to end (backend tests and live ch
 ## Evidence
 
 - [[../sources/imperium-vault-guard-platform-brief|Imperium Vault Guard Platform Brief]]
+- [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]]
 
 ## Contradictions
 
@@ -93,3 +101,5 @@ Medium: scope comes from a draft brief and many business rules are unconfirmed.
 ## Open Questions
 
 - See [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]].
+- How product files are kept apart per environment in the shared `imperium-storage` bucket; decided when the products work starts (user, 2026-12-12).
+- Which hardcoded marketing-site content moves to the backend, and through which modules, when the site is connected.

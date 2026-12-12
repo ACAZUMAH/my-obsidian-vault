@@ -2,6 +2,34 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-12] ingest | Foundry Hosting, Storage And Imperium Company Details
+
+What changed:
+
+- Recorded that Foundry is live: the backend API on DigitalOcean App Platform and both portals on Netlify, staging and production, with the portals' CI merged into `develop` and `main`. Netlify is now the user's live hosting, not the agent's default.
+- Recorded the agent's live checks: both APIs answer `Hello world!`, all four portals return 200 and call the matching API, staging CORS passes, and production CORS refuses both production portals because the built-in domains are unset (fix prepared, not committed).
+- Recorded the shared DigitalOcean Spaces bucket `imperium-storage` (variable names only), Imperium's public contact details for the marketing site, the roadmap (tenants portal, then customer portal, then the marketing site on the backend), the production platform-admin bootstrap, and the unverified production email delivery.
+
+Files touched:
+
+- `raw/sources/2026-12-12-foundry-hosting-storage-company-info.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The portal pages no longer say "Not deployed" or "not yet merged"; agents know the live hostnames, why production CORS fails, and how the first production admin is created.
+
+Follow-ups:
+
+- Ship the production CORS domain fix; confirm which Resend account sends production email; decide per-environment separation of product files in the shared bucket.
+
 ## [2026-12-12] ingest | Bora Staff Names
 
 What changed:
