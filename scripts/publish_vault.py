@@ -420,10 +420,6 @@ def sweep(push: bool, dry_run: bool, hook: bool) -> dict:
 def hook_main() -> int:
     """Claude Code Stop hook: sweep silently; speak only when something was published or held back."""
     try:
-        sys.stdin.read()
-    except Exception:
-        pass
-    try:
         import contextlib
         import io
 

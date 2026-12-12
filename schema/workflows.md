@@ -45,7 +45,7 @@ Capture first and publish every change in the same turn; see Capture And Publish
 2. Run `python3 scripts/wiki_tool.py check` and complete the [Vault Lint Checklist](lint-checklist.md).
 3. Review `git diff --check` and the exact diff of the files you changed.
 4. Publish exactly those files with a scoped message that describes the durable outcome: `python3 scripts/wiki_tool.py publish -m "<message>" -- <paths>`. It commits only the named paths, gates on a secret scan and on the canonical validator run against the exact committed tree, and pushes.
-5. Tell the user what was added and the short commit hash. On `PUBLISH=BLOCKED`, fix the content and publish again; never bypass a gate. On `push=diverged`, stop and ask the user.
+5. Tell the user what was added and the short commit hash. On `PUBLISH=BLOCKED`, fix your own content, or run `publish --pending` when another agent's lines block a shared file; never bypass a gate. A Claude Code Stop hook also sweeps pending changes when every turn ends. On `push=diverged`, stop and ask the user.
 
 ## Concurrent Writers
 

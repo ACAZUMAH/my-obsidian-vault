@@ -63,6 +63,16 @@ The audit always prints `AUDIT_MODE=READ_ONLY`. Findings are advisory unless `--
 
 Options: `--dry-run` runs the gates without committing; `--no-push` commits without pushing; `-m` may repeat for extra paragraphs such as trailers. Pattern scanning reduces leaks but cannot prove that secrets are absent.
 
+### Sweep And Stop Hook
+
+`publish --pending` publishes every pending vault change from any agent. Instead of blocking the whole batch, it holds back only what fails a gate, then retries until the rest passes:
+
+- a new or changed line whose wikilink has no publishable target is reverted to its `HEAD` form in the commit;
+- a file named by a validator error (for example a raw source without a Source Record) is excluded;
+- a file with a secret-scan finding is excluded.
+
+Held-back content stays in the working tree, untouched, and goes out on a later sweep once it is consistent. `publish_vault.py --hook` is the Claude Code Stop hook entry, registered globally in `~/.claude/settings.json`. It runs the sweep when every turn ends. It stays silent when nothing is pending (about 50 ms) and otherwise prints a `systemMessage` naming the pushed commit and any held-back items. It never fails the session, skips while a merge or rebase is in progress, and gives up after 20 seconds if another publish holds the lock.
+
 ## Optional Git Hook
 
 The tracked hook runs the non-strict combined check before a commit. It is inactive until explicitly enabled:

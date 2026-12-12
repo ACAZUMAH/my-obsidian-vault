@@ -2,6 +2,20 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-12] maintenance | Enforce Vault Auto-Publish With A Stop-Hook Sweep
+
+What changed:
+
+- Diagnosed why vault updates were not reaching GitHub. Some Claude Code sessions never ran publish, and their lines in `index.md`, `log.md`, and the manuals linked to pages that were never published. That blocked every later whole-file publish, and agents left files behind.
+- Added `publish --pending`: it sweeps all pending changes behind the same gates and holds back only the offending lines or files. Added `publish_vault.py --hook`, registered as a global Claude Code Stop hook. The hook went live mid-session and pushed the 39 stuck changes as `c54f676`.
+- Updated `AGENTS.md` (Publish Every Change), the workflow guide, the scripts README, `~/.claude/CLAUDE.md`, and `~/.codex/AGENTS.md`. Recorded the correction as a raw source and Source Record, and updated the personal operating manual.
+
+Files touched: `scripts/publish_vault.py`, `scripts/README.md`, `AGENTS.md`, `schema/workflows.md`, `raw/sources/2026-12-12-vault-auto-publish-enforcement-correction.md`, `wiki/sources/vault-auto-publish-enforcement-correction.md`, `wiki/syntheses/personal-operating-manual.md`, `index.md`, `log.md`.
+
+Key result: tested in a throwaway clone. The sweep held back exactly an abandoned index line, a changed line with a broken link, an uncovered raw source, and a file with a secret, and published the rest. It published the held lines once their page existed. The idle hook is silent and takes about 50 ms.
+
+Follow-ups: consider a launchd sweeper for changes made while no Claude Code session is active.
+
 ## [2026-12-11] ingest | Bora KYC Queue And Customer 360
 
 What changed:
