@@ -7,6 +7,7 @@ tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
+  - ../sources/foundry-hosting-storage-company-info.md
 confidence: medium
 ---
 
@@ -23,7 +24,7 @@ The tenants portal (`/Users/acazumah/Documents/Foundry/Foundry-tenants-portal`, 
 
 ## Purpose
 
-The shared tenant management system, from the user directive of 2026-12-01 in [[../sources/foundry-admin-and-tenants-portal-directive|Foundry Admin And Tenants Portal Directive]]. Platform roles never open it.
+The shared tenant management system, from the user directive of 2026-12-01 in [[../sources/foundry-admin-and-tenants-portal-directive|Foundry Admin And Tenants Portal Directive]]. Platform roles never open it, and organizations are not created here: Foundry admin creates them (`createOrganization`, platform permission `organizations.create`).
 
 ## Stack
 
@@ -49,7 +50,7 @@ Its own Yarn project and git repository: first commit `dd29d89 feat: foundry ten
 
 Not deployed. Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS refuses the app until the backend's built-in `TENANTS_PORTAL` domain is set.
 
-CI/CD (GitHub Actions, `.github/`, committed on branch `ci/github-actions` from `develop` on 2026-12-12, not yet merged): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify is the agent's default, copied from the Imperium website's workflows, not a hosting decision by the user. Setup steps live in the repository's `.github/CI.md`.
+CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #2 and into `main` through PR #3, 2026-12-12): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify began as the agent's default, copied from the Imperium website's workflows; since 2026-12-12 it is the user's live hosting for the portal. Setup steps live in the repository's `.github/CI.md`.
 
 ## Durable Conventions
 
@@ -125,4 +126,5 @@ High for the session and workspace foundation; medium overall, since no business
 ## Open Questions
 
 - Staff invitations and organization roles beyond `Owner`.
-- Production domain and hosting.
+- Hosting resolved 2026-12-12: Netlify, on the hostnames in Runtime/Deployment. Production use waits on the backend's `TENANTS_PORTAL` CORS domain.
+- Direction (user, 2026-12-12): finish everything on the tenants portal first; the [[imperium-customer-portal|Imperium Customer Portal]] is built and linked after it.

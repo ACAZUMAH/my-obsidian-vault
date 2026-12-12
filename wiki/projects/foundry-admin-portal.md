@@ -7,6 +7,7 @@ tags: [project, foundry, admin-portal, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
+  - ../sources/foundry-hosting-storage-company-info.md
 confidence: medium
 ---
 
@@ -46,7 +47,9 @@ Its own Yarn project and git repository: first commit `6c88426 feat: foundry adm
 
 Not deployed. Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set.
 
-CI/CD (GitHub Actions, `.github/`, committed on branch `ci/github-actions` from `develop` on 2026-12-12, not yet merged): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify is the agent's default, copied from the Imperium website's workflows, not a hosting decision by the user. Setup steps live in the repository's `.github/CI.md`.
+Organizations are created here, never in the tenants portal (`createOrganization`, platform permission `organizations.create`). The first production platform admin is granted by script in the backend container, then sets a password here with "Set or reset password" (see [[foundry-backend|Foundry Backend]] Runtime/Deployment).
+
+CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into `main` through PR #2, 2026-12-12): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify began as the agent's default, copied from the Imperium website's workflows; since 2026-12-12 it is the user's live hosting for the portal. Setup steps live in the repository's `.github/CI.md`.
 
 ## Durable Conventions
 
@@ -148,5 +151,5 @@ Known low-severity edge (since rework step 4): if another tab saves its still-si
 
 ## Open Questions
 
-- Production domain and hosting.
+- Hosting resolved 2026-12-12: Netlify, on the hostnames in Runtime/Deployment. Production use waits on the backend's `ADMIN_PORTAL` CORS domain.
 - Whether to move refresh tokens out of `localStorage` (for example to an httpOnly cookie) before production.
