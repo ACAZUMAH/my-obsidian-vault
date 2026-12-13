@@ -2,6 +2,33 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] ingest | Foundry Production Admin Local-Script Correction
+
+What changed:
+
+- Corrected the same day's record (commits `d2b07f5`, `438c8fd`) of a committed `yarn grant:platform-admin:production` (`--production --set-password`, `PROD_MONGO_URL` in `env.ts` and `.env.default`, `connectToDb` taking a URL): the user rejected it and it was reverted before any commit.
+- Recorded the user's rule: nothing about granting production access is ever committed; production setup scripts first follow how the user wrote them in their own projects (Bora Capital backend's gitignored `scripts/<purpose>_production/`), stay local, read the production database variable straight from `process.env` and get no env-schema, `.env.default` or package.json entry. The production-targeted-path rule stays, with this mechanism.
+- Recorded Foundry-Backend's verified state: a local, gitignored `scripts/admin_production/` (`createAdministrator.ts`, `README.md`, `constants`, `helpers`, `interfaces`) that creates or promotes the Platform Super Admin, sets a password only when the account has none, refuses disabled accounts and changes nothing on a validation failure; the only tracked change is the `.gitignore` line; `scripts/grantPlatformSuperAdmin.ts` is unchanged.
+- Added a superseding raw source instead of editing the earlier raw file, whose "Fix" section stays as evidence of the uncommitted state at capture.
+
+Files touched:
+
+- `raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents asked for production setup reference the user's own production scripts first and keep production access scripts local and uncommitted. Sign-in still emails a code, so the first production admin still depends on production email.
+
+Follow-ups:
+
+- None for the vault. The earlier raw file is unchanged; annotate it only if the user asks.
+
 ## [2026-12-13] ingest | Foundry Production-Targeted Admin Grant Correction
 
 What changed:

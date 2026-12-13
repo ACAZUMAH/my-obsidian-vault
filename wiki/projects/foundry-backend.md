@@ -174,7 +174,7 @@ Verified 2026-12-01 (foundation): codegen, type check, lint, build, startup, hea
 
 ## Contradictions
 
-- None recorded.
+- Superseded 2026-12-13: an earlier capture the same day (vault commits `d2b07f5`, `438c8fd`) recorded a committed `yarn grant:platform-admin:production` command with `PROD_MONGO_URL` in `env.ts` and `.env.default`. The user rejected it and it was reverted before any commit; the local, gitignored `scripts/admin_production/` replaces it. Evidence: [raw correction](../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md).
 
 ## Confidence
 
@@ -186,5 +186,5 @@ High for the verified foundation, auth and platform/tenant access model; medium 
 - Whether to add a per-request session check for sensitive operations, or keep the 15-minute access-token window.
 - Accepted risk, user decision 2026-12-04 ("can we focus on important things"): reuse detection matches only a token one refresh old. A thief who replays a token retired under 30 s earlier gets the live token and, after rotating twice, keeps the session silently until it expires (stealing a live token and rotating twice was already silent before the window). Declined fixes, if this is ever revisited: a session-bound signed refresh token (`<sessionId>.<nonce>.<mac>`, no storage) or a store of retired-token hashes. Neither catches a thief who stays within 30 s of every user refresh; only sender-constrained tokens do.
 - Follow-up: `clientApps.webBaseUrl` has the same unusable partial index; the production CORS check scans every registered app for an unknown Origin.
-- Production email delivery is unverified (2026-12-12): the Resend account connected to the agent has no verified `imperiumvaultguard.com` domain, and which Resend account the production `RESEND_API_KEY` belongs to is unknown, so mail from `no-reply@imperiumvaultguard.com` (and so a "Set or reset password" email) may not arrive. Since 2026-12-13 the first production admin's password is set at the production grant's hidden prompt instead, so the bootstrap no longer depends on it.
+- Production email delivery is unverified (2026-12-12): the Resend account connected to the agent has no verified `imperiumvaultguard.com` domain, and which Resend account the production `RESEND_API_KEY` belongs to is unknown, so mail from `no-reply@imperiumvaultguard.com` (and so a "Set or reset password" email) may not arrive. Since 2026-12-13 the local `scripts/admin_production/` script gives a new production admin its password, so no reset email is needed for that, but every sign-in still emails a code, so signing in to production still depends on it.
 - How product files are kept apart per environment in the shared `imperium-storage` bucket is decided when the products work starts (user, 2026-12-12). Inference: without separate prefixes or keys, staging credentials can reach production objects.
