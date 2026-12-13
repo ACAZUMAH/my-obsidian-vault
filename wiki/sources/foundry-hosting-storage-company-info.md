@@ -8,6 +8,7 @@ sources:
   - ../../raw/sources/2026-12-12-foundry-hosting-storage-company-info.md
   - ../../raw/sources/2026-12-13-foundry-production-admin-grant-correction.md
   - ../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md
+  - ../../raw/sources/2026-12-13-foundry-grant-script-removal-decision.md
 confidence: high
 ---
 
@@ -17,7 +18,8 @@ confidence: high
 
 - Raw file: [2026-12-12-foundry-hosting-storage-company-info.md](../../raw/sources/2026-12-12-foundry-hosting-storage-company-info.md)
 - Raw file: [2026-12-13-foundry-production-admin-grant-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-grant-correction.md) (its "Fix" section is superseded)
-- Raw file: [2026-12-13-foundry-production-admin-local-script-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md)
+- Raw file: [2026-12-13-foundry-production-admin-local-script-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md) (its last line, the grant script "unchanged", is superseded)
+- Raw file: [2026-12-13-foundry-grant-script-removal-decision.md](../../raw/sources/2026-12-13-foundry-grant-script-removal-decision.md)
 - Date: 2026-12-12
 - Author: User (statements relayed by the main agent, paraphrased) and the agent's live and code checks the same day
 - Ingested: 2026-12-12
@@ -32,12 +34,13 @@ confidence: high
 - Roadmap (user): finish the tenants portal, then build and link the customer portal; the mostly hardcoded marketing site is to be connected to the backend.
 - Production work needs a production-targeted path (user correction, 2026-12-13, paraphrased): asked for a production Foundry admin with `Platform Super Admin`, the agent first pointed to `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL` (development and staging). When the user asks for something in production and keeps separate per-environment variables (`PROD_MONGO_URL` for production), the agent builds a path that writes to production, never a generic tool that silently writes to the default environment.
 - Nothing about granting production access is ever committed (user rule, 2026-12-13, paraphrased). The agent's committed-command design (`yarn grant:platform-admin:production`, `PROD_MONGO_URL` in `env.ts` and `.env.default`) was rejected and reverted before any commit. Production setup scripts follow how the user wrote them in their own projects, here the Bora Capital backend's gitignored `scripts/admin_production/`: a local folder run by hand, never committed.
+- The committed grant script goes too (user decision, 2026-12-13, "Yes, remove it"): the one-off `scripts/grantPlatformSuperAdmin.ts`, its yarn commands `grant:platform-admin` and `grant:platform-admin:dev`, its repository `AGENTS.md` line and the migration comment that named it are removed, so no committed code grants access. Reason as relayed: nothing about granting access is ever committed; production admin setup is only the local, gitignored `scripts/admin_production/`. The `createPlatformSuperAdminRole` migration (its comment now says it never grants the role to anyone) and the `findOrCreatePlatformSuperAdminRole` service stay.
 
 ## Useful Details
 
 - Organizations are created in Foundry admin (`createOrganization`, Shield `requirePlatformPermission("organizations.create")`), never in the tenants portal, which platform roles never open.
 - First production platform admin (since 2026-12-13): the local, gitignored `scripts/admin_production/` (`createAdministrator.ts`, `README.md`, `constants` with the administrator's details, `helpers` with `requiredEnvironmentValue` and `assertNotLocalDatabase`, `interfaces`), run by hand with `yarn ts-node -r tsconfig-paths/register scripts/admin_production/createAdministrator.ts`. It reads `PROD_MONGO_URL` straight from `process.env` (not in `env.ts` or `.env.default`, no package.json entry), refuses one equal to `MONGO_URL`, creates or promotes the account to `Platform Super Admin`, sets the password from `constants` only when the account has none, keeps an existing one, refuses a disabled account and changes nothing on any validation failure. The only tracked change is the `.gitignore` line `scripts/admin_production`. Sign-in still emails a code, so production email must work.
-- The container route also works: `node dist/scripts/grantPlatformSuperAdmin.js` (`yarn grant:platform-admin`) in the production backend container (App Platform console), then "Set or reset password" in Foundry admin, which depends on email delivery.
+- The container route (`node dist/scripts/grantPlatformSuperAdmin.js`, `yarn grant:platform-admin`, in the production backend container from the App Platform console, then "Set or reset password" in Foundry admin) is removed with the script. Checked with git 2026-12-13 on branch `feat/client-apps`: the script deletion is staged, the `package.json`, `AGENTS.md` and migration-comment edits are unstaged, nothing is committed or pushed, and the working tree also holds unrelated uncommitted slice 2 work. The script stays in history (commit `8bbe125`, on `origin/main` and `origin/develop`) until the removal is merged. After the removal, 45 unit and 120 integration tests, typecheck, lint, format check and build pass (main agent's report).
 - Storage variable names (no values recorded): `SPACES_BUCKET_NAME`, `SPACES_REGION`, `SPACES_ENDPOINT`, `SPACES_ACCESS_KEY_ID`, `SPACES_SECRET_ACCESS_KEY`, `UPLOAD_BASE_URL`. None is in the backend env schema yet; the backend will own uploads.
 - The Resend account connected to the agent has no verified `imperiumvaultguard.com` domain; the account behind the production `RESEND_API_KEY` is unknown.
 
@@ -55,6 +58,7 @@ confidence: high
 
 - Supersedes the portal pages' "Not deployed", "not yet merged" and "Netlify is the agent's default" statements.
 - Superseded the same day: the first 2026-12-13 capture recorded a committed `yarn grant:platform-admin:production` command (`--production --set-password`, `PROD_MONGO_URL` in `env.ts` and `.env.default`, `connectToDb` taking a URL). The user rejected it and it was reverted before any commit; that raw file's "Fix" section describes the uncommitted state at capture and is kept as evidence. The local `scripts/admin_production/` script replaces the container-console grant as the documented first step; the container route stays valid but depends on unverified production email for the password.
+- Superseded later on 2026-12-13: the container route and the "grant script unchanged" state above no longer hold. The user decided to remove the committed `scripts/grantPlatformSuperAdmin.ts` and its yarn commands, which also retires the 2026-12-01 one-off-script choice in [[foundry-admin-and-tenants-portal-directive|Foundry Admin And Tenants Portal Directive]]. Evidence: [removal decision](../../raw/sources/2026-12-13-foundry-grant-script-removal-decision.md). The removal was uncommitted at capture.
 - Inference, not a user statement: the architecture page proposes a private S3-compatible bucket with KYC documents and asset photographs never public. Spaces fits that, but one bucket for both environments means staging credentials can reach production objects unless prefixes or keys separate them; that belongs to the open separation question.
 
 ## Open Questions

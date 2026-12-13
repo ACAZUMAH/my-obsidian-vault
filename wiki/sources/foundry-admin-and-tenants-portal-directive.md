@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-13
 tags: [foundry, admin-portal, tenants-portal, permissions, multi-tenant]
 sources:
   - ../../raw/sources/2026-12-01-foundry-admin-and-tenants-portal-directive.md
@@ -42,6 +42,7 @@ confidence: high
 ## Contradictions Or Tensions
 
 - Supersedes the topology in [[foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]]. That record has one built-in `ADMIN_PORTAL` shared by tenants. Now `ADMIN_PORTAL` belongs to the platform owner, and tenants share `TENANTS_PORTAL`.
+- The one-off bootstrap script claim is superseded (user decision, 2026-12-13): the committed `scripts/grantPlatformSuperAdmin.ts` and its yarn commands are removed because nothing about granting access is committed; the first platform admin now comes only from the local, gitignored `scripts/admin_production/`. See [[foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
 ## Open Questions
 
