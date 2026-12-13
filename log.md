@@ -2,6 +2,26 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] update | Foundry Slice 3 Public Organization Profile
+
+What changed:
+
+- Recorded slice 3 as built and verified but uncommitted: the backend's `getPublicOrganizationProfile` and the Imperium site loading phone, email, address and opening hours from it in the browser, with SSR keeping placeholders.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- The SSR trade-off (crawlers see placeholders for contact details) is on record for a later decision.
+
+Follow-ups:
+
+- Update both pages when slice 3 is committed and merged.
+
 ## [2026-12-13] update | Foundry Slice 2 And Grant Removal Committed
 
 What changed:
