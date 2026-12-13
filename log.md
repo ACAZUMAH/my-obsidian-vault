@@ -2,6 +2,28 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] update | Foundry Slice 2 And Grant Removal Committed
+
+What changed:
+
+- Recorded that the grant-script removal is committed as backend `374691a` on its own branch `chore/remove-grant-script`, and slice 2 (client-app registration) as backend `1f82c61` and admin `98f44b5` on `feat/client-apps`; all three pushed, none merged at capture. Slice 1 and the CORS fix were already merged to `develop` and `main`.
+- Replaced the "uncommitted at capture" and "no client-app registration" claims on the Foundry pages and the Foundry Source Record.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `log.md`
+
+Key result:
+
+- Foundry pages match Git: the remaining step for slice 2 and the removal is review and merge.
+
+Follow-ups:
+
+- After merge, drop the "not merged at capture" qualifiers.
+
 ## [2026-12-13] ingest | Never Commit Access-Grant Scripts In Any Environment
 
 What changed:
