@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] update | Imperium Site Slice 3 Fixed And Pushed
+
+What changed:
+
+- Recorded the site's slice 3 as pushed at `2f3f277`: the `client` key is the constant `IMPERIUM_WEBSITE`, `VITE_API_BASE_URL` stays the GraphQL endpoint, and the contact note checks only the details it names.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Before it goes live, Foundry admin must register `IMPERIUM_WEBSITE` as Imperium's WEBSITE app in each environment.
+
+Follow-ups:
+
+- Drop the "not merged at capture" qualifier after merge.
+
 ## [2026-12-13] ingest | Client Keys Are Code Constants
 
 What changed:
