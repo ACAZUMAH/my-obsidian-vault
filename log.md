@@ -2,6 +2,29 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] ingest | Client Keys Are Code Constants
+
+What changed:
+
+- Added the user's correction: an organization's app sends a fixed `client` key written in its code, never an environment variable; the backend resolves the organization from it. Checked against the LivelyCura CheckCity app and backend.
+- Added a raw file, a development manual rule, a claim on the Foundry Source Record, and updated the Imperium page's slice 3 decision.
+
+Files touched:
+
+- `raw/sources/2026-12-13-client-key-code-constant-correction.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Agents give an organization's app its client key as a constant in code, as CheckCity does.
+
+Follow-ups:
+
+- Replace the Imperium website's `VITE_CLIENT_KEY` with a constant once the user approves the slice 3 fixes.
+
 ## [2026-12-13] update | Foundry Slice 3 Committed, Site Review Findings
 
 What changed:

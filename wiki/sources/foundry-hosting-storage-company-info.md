@@ -10,6 +10,7 @@ sources:
   - ../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md
   - ../../raw/sources/2026-12-13-foundry-grant-script-removal-decision.md
   - ../../raw/sources/2026-12-13-never-commit-access-grant-scripts-rule.md
+  - ../../raw/sources/2026-12-13-client-key-code-constant-correction.md
 confidence: high
 ---
 
@@ -22,6 +23,7 @@ confidence: high
 - Raw file: [2026-12-13-foundry-production-admin-local-script-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md) (its last line, the grant script "unchanged", is superseded)
 - Raw file: [2026-12-13-foundry-grant-script-removal-decision.md](../../raw/sources/2026-12-13-foundry-grant-script-removal-decision.md)
 - Raw file: [2026-12-13-never-commit-access-grant-scripts-rule.md](../../raw/sources/2026-12-13-never-commit-access-grant-scripts-rule.md) (the user's verbatim rule)
+- Raw file: [2026-12-13-client-key-code-constant-correction.md](../../raw/sources/2026-12-13-client-key-code-constant-correction.md) (the user's verbatim correction on client keys)
 - Date: 2026-12-12
 - Author: User (statements relayed by the main agent, paraphrased) and the agent's live and code checks the same day
 - Ingested: 2026-12-12
@@ -37,6 +39,7 @@ confidence: high
 - Production work needs a production-targeted path (user correction, 2026-12-13, paraphrased): asked for a production Foundry admin with `Platform Super Admin`, the agent first pointed to `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL` (development and staging). When the user asks for something in production and keeps separate per-environment variables (`PROD_MONGO_URL` for production), the agent builds a path that writes to production, never a generic tool that silently writes to the default environment.
 - Nothing that grants access is ever committed, in any environment. User rule, 2026-12-13, verbatim: "nothing about the granting the access should commit, can't you see how I write production scripts in the bora backend". The earlier paraphrase limited it to production access. The agent's committed-command design (`yarn grant:platform-admin:production`, `PROD_MONGO_URL` in `env.ts` and `.env.default`) was rejected and reverted before any commit. Production setup scripts follow how the user wrote them in their own projects, here the Bora Capital backend's gitignored `scripts/admin_production/`: a local folder run by hand, never committed.
 - The committed grant script goes too (user decision, 2026-12-13, "Yes, remove it"): the one-off `scripts/grantPlatformSuperAdmin.ts`, its yarn commands `grant:platform-admin` and `grant:platform-admin:dev`, its repository `AGENTS.md` line and the migration comment that named it are removed, so no committed code grants access. Reason as relayed: nothing about granting access is ever committed; production admin setup is only the local, gitignored `scripts/admin_production/`. The `createPlatformSuperAdminRole` migration (its comment now says it never grants the role to anyone) and the `findOrCreatePlatformSuperAdminRole` service stay.
+- Client keys (user correction, 2026-12-13): an organization's app sends a fixed key written in its code, as the CheckCity app does with `CLIENT_NAME = "CHECK_CITY_STOREFRONT"`; the backend resolves the organization from it. The Imperium website's `VITE_CLIENT_KEY` environment variable (slice 3, unpushed) is replaced by a constant, and the key is registered for Imperium in Foundry admin in each environment.
 
 ## Useful Details
 
