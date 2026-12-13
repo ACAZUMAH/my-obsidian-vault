@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] update | Imperium Site Restructured To Providers And Apollo
+
+What changed:
+
+- Recorded the website's restructure after the user's correction: Apollo client in `src/apollo`, providers in `src/providers` (Mantine theme, organization), GraphQL Codegen types, and `VITE_API_BASE_URL` back to the backend origin. The correction itself (raw evidence, manual rule, source claim) was published as `9419c4e`.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- The restructure is verified (536 tests, SSR build, browser check) but uncommitted at capture.
+
+Follow-ups:
+
+- Confirm `STAGING_API_BASE_URL` and `PRODUCTION_API_BASE_URL` hold the backend origin before the change reaches `develop` or `main`.
+
 ## [2026-12-13] update | Imperium Site Slice 3 Fixed And Pushed
 
 What changed:
