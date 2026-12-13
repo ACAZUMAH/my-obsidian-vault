@@ -2,6 +2,32 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] ingest | Foundry Committed Grant Script Removed
+
+What changed:
+
+- Recorded the user's decision ("Yes, remove it") to remove Foundry-Backend's committed one-off `scripts/grantPlatformSuperAdmin.ts`, its yarn commands `grant:platform-admin` and `grant:platform-admin:dev`, its repository `AGENTS.md` line and the migration comment that named it; the `createPlatformSuperAdminRole` migration (now documented as never granting the role) and `findOrCreatePlatformSuperAdminRole` stay. Reason as relayed: nothing about granting access is ever committed; the local, gitignored `scripts/admin_production/` is the only grant path.
+- Verified with git on `feat/client-apps`: deletion staged, other edits unstaged, nothing committed or pushed, unrelated slice 2 work in the same tree; the script stays in history (`8bbe125`, on `origin/main` and `origin/develop`) until merged. Checks after the removal (45 unit, 120 integration, typecheck, lint, format, build) are the main agent's report.
+- Marked the container-console route, the "grant script unchanged" state and the 2026-12-01 one-off-script choice as superseded; added a new raw source instead of editing the earlier one.
+
+Files touched:
+
+- `raw/sources/2026-12-13-foundry-grant-script-removal-decision.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/sources/foundry-admin-and-tenants-portal-directive.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The vault no longer documents any committed Foundry grant command; the only documented grant path is the local production script.
+
+Follow-ups:
+
+- Update the Foundry pages when the removal is committed and merged. The software development manual still scopes the never-commit rule to production access; widen it only if the user states the general rule.
+
 ## [2026-12-13] ingest | Foundry Production Admin Local-Script Correction
 
 What changed:
