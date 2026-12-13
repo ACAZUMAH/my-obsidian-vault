@@ -7,6 +7,7 @@ tags: [foundry, imperium-vault-guard, hosting, digitalocean, netlify, storage, c
 sources:
   - ../../raw/sources/2026-12-12-foundry-hosting-storage-company-info.md
   - ../../raw/sources/2026-12-13-foundry-production-admin-grant-correction.md
+  - ../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md
 confidence: high
 ---
 
@@ -15,7 +16,8 @@ confidence: high
 ## Source
 
 - Raw file: [2026-12-12-foundry-hosting-storage-company-info.md](../../raw/sources/2026-12-12-foundry-hosting-storage-company-info.md)
-- Raw file: [2026-12-13-foundry-production-admin-grant-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-grant-correction.md)
+- Raw file: [2026-12-13-foundry-production-admin-grant-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-grant-correction.md) (its "Fix" section is superseded)
+- Raw file: [2026-12-13-foundry-production-admin-local-script-correction.md](../../raw/sources/2026-12-13-foundry-production-admin-local-script-correction.md)
 - Date: 2026-12-12
 - Author: User (statements relayed by the main agent, paraphrased) and the agent's live and code checks the same day
 - Ingested: 2026-12-12
@@ -28,13 +30,14 @@ confidence: high
 - Storage (user decision): one DigitalOcean Spaces bucket, `imperium-storage`, serves staging and production to save resources. Marketing-site images are identical in both environments and stored once. Per-environment separation of product files is decided when the products work starts.
 - Imperium Vault Guard's public contact details, shown on the marketing site: 7th floor, 3 Shortlands, London W6 8DA, United Kingdom; +447888673156; the public contact mailbox (address withheld by the publish gate's email rule); 10am to 5pm.
 - Roadmap (user): finish the tenants portal, then build and link the customer portal; the mostly hardcoded marketing site is to be connected to the backend.
-- Production work needs a production-targeted path (user correction, 2026-12-13, paraphrased): asked for a production Foundry admin with `Platform Super Admin`, the agent first pointed to `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL` (development and staging). When the user asks for something in production and keeps separate per-environment variables (`PROD_MONGO_URL` for production), the agent builds and uses a command that writes to production, never a generic tool that silently writes to the default environment.
+- Production work needs a production-targeted path (user correction, 2026-12-13, paraphrased): asked for a production Foundry admin with `Platform Super Admin`, the agent first pointed to `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL` (development and staging). When the user asks for something in production and keeps separate per-environment variables (`PROD_MONGO_URL` for production), the agent builds a path that writes to production, never a generic tool that silently writes to the default environment.
+- Nothing about granting production access is ever committed (user rule, 2026-12-13, paraphrased). The agent's committed-command design (`yarn grant:platform-admin:production`, `PROD_MONGO_URL` in `env.ts` and `.env.default`) was rejected and reverted before any commit. Production setup scripts follow how the user wrote them in their own projects, here the Bora Capital backend's gitignored `scripts/admin_production/`: a local folder run by hand, never committed.
 
 ## Useful Details
 
 - Organizations are created in Foundry admin (`createOrganization`, Shield `requirePlatformPermission("organizations.create")`), never in the tenants portal, which platform roles never open.
-- First production platform admin (since 2026-12-13): `yarn grant:platform-admin:production --email … --first-name … --last-name …` (`--production --set-password`) from a developer machine. It connects to `PROD_MONGO_URL`, refuses to run when that is unset, and asks for the password twice at a hidden terminal prompt before connecting, so the password is never an argument and never reaches chat, shell history or logs. The user types it; the agent never types or stores a user's real password. Uncommitted on `feat/client-apps` at capture.
-- The earlier route still works: `node dist/scripts/grantPlatformSuperAdmin.js` (`yarn grant:platform-admin`) in the production backend container (App Platform console), then "Set or reset password" in Foundry admin, which depends on email delivery.
+- First production platform admin (since 2026-12-13): the local, gitignored `scripts/admin_production/` (`createAdministrator.ts`, `README.md`, `constants` with the administrator's details, `helpers` with `requiredEnvironmentValue` and `assertNotLocalDatabase`, `interfaces`), run by hand with `yarn ts-node -r tsconfig-paths/register scripts/admin_production/createAdministrator.ts`. It reads `PROD_MONGO_URL` straight from `process.env` (not in `env.ts` or `.env.default`, no package.json entry), refuses one equal to `MONGO_URL`, creates or promotes the account to `Platform Super Admin`, sets the password from `constants` only when the account has none, keeps an existing one, refuses a disabled account and changes nothing on any validation failure. The only tracked change is the `.gitignore` line `scripts/admin_production`. Sign-in still emails a code, so production email must work.
+- The container route also works: `node dist/scripts/grantPlatformSuperAdmin.js` (`yarn grant:platform-admin`) in the production backend container (App Platform console), then "Set or reset password" in Foundry admin, which depends on email delivery.
 - Storage variable names (no values recorded): `SPACES_BUCKET_NAME`, `SPACES_REGION`, `SPACES_ENDPOINT`, `SPACES_ACCESS_KEY_ID`, `SPACES_SECRET_ACCESS_KEY`, `UPLOAD_BASE_URL`. None is in the backend env schema yet; the backend will own uploads.
 - The Resend account connected to the agent has no verified `imperiumvaultguard.com` domain; the account behind the production `RESEND_API_KEY` is unknown.
 
@@ -46,11 +49,12 @@ confidence: high
 - [[../projects/imperium-vault-guard|Imperium Vault Guard]]
 - [[../projects/imperium-customer-portal|Imperium Customer Portal]]
 - [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]]
+- [[bora-local-only-scripts|Bora Local-Only Scripts]] (the reference pattern for the production admin script)
 
 ## Contradictions Or Tensions
 
 - Supersedes the portal pages' "Not deployed", "not yet merged" and "Netlify is the agent's default" statements.
-- The 2026-12-13 correction replaces the container-console grant as the documented first step for a production admin; the container route stays valid but depends on unverified production email for the password.
+- Superseded the same day: the first 2026-12-13 capture recorded a committed `yarn grant:platform-admin:production` command (`--production --set-password`, `PROD_MONGO_URL` in `env.ts` and `.env.default`, `connectToDb` taking a URL). The user rejected it and it was reverted before any commit; that raw file's "Fix" section describes the uncommitted state at capture and is kept as evidence. The local `scripts/admin_production/` script replaces the container-console grant as the documented first step; the container route stays valid but depends on unverified production email for the password.
 - Inference, not a user statement: the architecture page proposes a private S3-compatible bucket with KYC documents and asset photographs never public. Spaces fits that, but one bucket for both environments means staging credentials can reach production objects unless prefixes or keys separate them; that belongs to the open separation question.
 
 ## Open Questions
