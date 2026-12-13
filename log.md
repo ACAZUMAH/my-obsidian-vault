@@ -2,6 +2,26 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] update | Foundry Slice 3 Committed, Site Review Findings
+
+What changed:
+
+- Recorded backend slice 3 as committed and pushed (`b0b3d54`), and the site commit `374eae2` as local only, with the three defects a read-only review confirmed before push.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- The site's `VITE_API_BASE_URL` already means the GraphQL endpoint (enquiry forms, CI.md); site code must not append `/graphql` to it.
+
+Follow-ups:
+
+- Update both pages when the site fixes land and the branches merge.
+
 ## [2026-12-13] update | Foundry Slice 3 Public Organization Profile
 
 What changed:
