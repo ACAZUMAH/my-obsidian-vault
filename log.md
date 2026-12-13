@@ -2,6 +2,31 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] ingest | Never Commit Access-Grant Scripts In Any Environment
+
+What changed:
+
+- Widened the software development manual's never-commit rule from production access to any environment. No script or command that grants access is committed: no bootstrap grant scripts, no `package.json` grant commands, and no `AGENTS.md` or README lines for them. Such scripts live in local, gitignored folders, as in Bora (`scripts/admin_production` and `scripts/bootstrap`, both confirmed ignored with `git check-ignore`). A migration may create a role but never grants it.
+- Recorded the user's verbatim words: "nothing about the granting the access should commit, can't you see how I write production scripts in the bora backend". Added a new raw file; the earlier, narrower paraphrase in the local-script correction raw file is left unedited.
+- Brought the Foundry Source Record, the Foundry Backend page and two `index.md` summaries in line with the wider rule.
+
+Files touched:
+
+- `raw/sources/2026-12-13-never-commit-access-grant-scripts-rule.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/projects/foundry-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents in any project keep access-granting scripts local and gitignored, whatever the environment, and follow the user's own Bora scripts.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-13] ingest | Foundry Committed Grant Script Removed
 
 What changed:
