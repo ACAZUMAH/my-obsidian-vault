@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-11
+updated: 2026-12-13
 tags: [software-development, operating-manual, project-conventions]
 sources:
   - ../sources/design-skills-install.md
@@ -73,6 +73,7 @@ sources:
   - ../sources/bora-admin-portal-ci-cd-convention.md
   - ../sources/altin-glass-ui-redesign.md
   - ../sources/altin-ui-serlp-reference-correction.md
+  - ../sources/foundry-hosting-storage-company-info.md
 confidence: medium
 ---
 
@@ -146,6 +147,7 @@ This page centralizes durable development preferences and project conventions th
 - A question about continuing is not authorization to edit. During review-gated remediation, wait for the user’s explicit next instruction.
 - An approved multi-step plan runs whole: every step in one run, each verified, no per-step go-ahead (2026-12-04). See [[../sources/foundry-portal-runtime-reference-correction|the Foundry fix-all correction]].
 - Never read `.env` or other secret-bearing files (credentials, keys, tokens), not even to make a live or staging provider call. When a check needs real credentials, give the user the exact call to run instead. See [[../sources/bora-bcl-error-passthrough-and-secret-files|Bora BCL Error Passthrough And Secret-File Boundary]].
+- When the user asks for something to be done in production and keeps separate per-environment variables (Foundry: `MONGO_URL` for development and staging, `PROD_MONGO_URL` for production), build and use a production-targeted path, such as a script or yarn command that writes to the production database. Never hand back a generic tool that silently writes to whatever the default environment points at (user correction, 2026-12-13: a production admin request first got `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL`; the fix was `yarn grant:platform-admin:production`). A password such a command needs is typed by the user at a hidden prompt before it connects, never passed as an argument, put in chat, shell history or logs, or typed or stored by the agent. See [[../projects/foundry-backend|Foundry Backend]] and [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 - Mirror exact UI and scaffolding references when the user asks for exact fidelity. When screenshots are examples, preserve the established system visual language and extract only the requested interaction pattern.
 - When the user asks to copy a sibling implementation exactly, transfer its real components, dependencies, theme/form contracts, and platform assumptions; adapt only the destination project’s business hooks and navigation. A visual approximation is not equivalent.
 - The user's existing projects (LivelyCura, SERLP and other sibling apps) are references for structure, naming, flows and method, never visual templates. A new product gets its own UI, colors, typography and layout unless the user explicitly asks for exact visual fidelity. In the user's words: "you can reference my existing projects that doesn't mean copy and past" (Foundry, 2026-12-02; the same rule as Altin and SERLP, 2026-11-24). See [[../sources/foundry-own-ui-design-directive|Foundry Own UI Design Directive]].
@@ -436,6 +438,7 @@ The 2026-10-31 React Hook Form migration supersedes the Formik library requireme
 - [[../sources/bora-bcl-error-passthrough-and-secret-files|Bora BCL Error Passthrough And Secret-File Boundary]]
 - [[../sources/ceqa-react-hook-form-migration|C.E.Q.A React Hook Form Migration]]
 - [[../sources/agent-workload-limit-on-owner-laptop|Agent Workload Limit On The Owner's Laptop]]
+- [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]]
 
 ## Open Questions
 

@@ -2,6 +2,32 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-13] ingest | Foundry Production-Targeted Admin Grant Correction
+
+What changed:
+
+- Preserved the user's correction that production work gets a production-targeted path: asked for a production Foundry admin with `Platform Super Admin`, the agent first pointed to `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL`. When the user keeps per-environment variables (`PROD_MONGO_URL` for production), the agent builds and uses a command that writes to production.
+- Recorded the fix: `yarn grant:platform-admin:production` (`--production --set-password`) connects to `PROD_MONGO_URL` from a developer machine and asks for the password twice at a hidden prompt before connecting; the agent never types or stores a user's real password. The container-console grant stays as the older route that needs production email.
+- Added the general rule to the software development manual's Change Control.
+
+Files touched:
+
+- `raw/sources/2026-12-13-foundry-production-admin-grant-correction.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents asked to do something in production build a production-targeted command instead of handing back a tool bound to the default environment, and the first production admin no longer depends on unverified production email.
+
+Follow-ups:
+
+- The repository change was uncommitted on `feat/client-apps` at capture; record the commit once it lands.
+
 ## [2026-12-12] ingest | Foundry Hosting, Storage And Imperium Company Details
 
 What changed:

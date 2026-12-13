@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [project, foundry, admin-portal, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -47,7 +47,7 @@ Its own Yarn project and git repository: first commit `6c88426 feat: foundry adm
 
 Live on Netlify (user, 2026-12-12): production `https://foundary-admin-portal.netlify.app`, staging `https://staging-foundry-admin-portal.netlify.app` (the `foundary` spelling is the real hostname). Checked 2026-12-12: both return 200, and each bundle calls its matching API's `/graphql` (production to production, staging to staging). Vite reads `VITE_API_BASE_URL` from `.env` (copied from `.env.default`, which points at the backend's default `http://localhost:8000`), and `vite.config.ts` refuses to build or start without it. Production CORS still refuses the app until the backend's built-in `ADMIN_PORTAL` domain is set: on 2026-12-12 a preflight from the production origin got 400 with no `Access-Control-Allow-Origin`, while the staging origin got 204 from the staging API. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
-Organizations are created here, never in the tenants portal (`createOrganization`, platform permission `organizations.create`). The first production platform admin is granted by script in the backend container, then sets a password here with "Set or reset password" (see [[foundry-backend|Foundry Backend]] Runtime/Deployment).
+Organizations are created here, never in the tenants portal (`createOrganization`, platform permission `organizations.create`). Since 2026-12-13 the first production platform admin is created from a developer machine with the backend's `yarn grant:platform-admin:production`, which writes to the production database and sets the password at a hidden prompt; the older route (a script in the backend container, then "Set or reset password" here) still works but needs production email (see [[foundry-backend|Foundry Backend]] Runtime/Deployment).
 
 CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into `main` through PR #2, 2026-12-12): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify began as the agent's default, copied from the Imperium website's workflows; since 2026-12-12 it is the user's live hosting for the portal. Setup steps live in the repository's `.github/CI.md`.
 

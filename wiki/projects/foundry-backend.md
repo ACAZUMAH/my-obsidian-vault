@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
@@ -56,6 +56,7 @@ Follows the method of [[livelycura-backend|LivelyCura Backend]]:
 ## Commands
 
 - `yarn dev` (runs `yarn migrate:dev` first), `yarn build`, `yarn start` (runs `yarn migrate` first), `yarn generate`, `yarn typecheck`, `yarn lint`, `yarn format:check`, `yarn test:unit`, `yarn test:integration`.
+- Platform admin grants: `yarn grant:platform-admin:dev` (source, `MONGO_URL`), `yarn grant:platform-admin` (built `dist`, `MONGO_URL`, inside a deployed container) and `yarn grant:platform-admin:production` (source, `PROD_MONGO_URL`, from a developer machine, sets the password at a hidden prompt).
 
 ## Runtime/Deployment
 
@@ -65,7 +66,7 @@ CI/CD (GitHub Actions, `.github/`, merged by the user into `develop` and `main` 
 
 Hosting (live, user 2026-12-12): staging `https://api-staging-foundary-pr4w9.ondigitalocean.app`, production `https://api-production-foundry-g6uh8.ondigitalocean.app` (the `foundary` spelling is the real hostname). Checked 2026-12-12: both answer `GET /` with 200 `Hello world!`, and the staging and production portals on Netlify call the matching API's `/graphql`. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
-Production bootstrap of the first platform admin: run `node dist/scripts/grantPlatformSuperAdmin.js --email <email> --first-name <name> --last-name <name>` (package script `grant:platform-admin`) inside the production backend container from the DigitalOcean App Platform console. The person then sets a password with "Set or reset password" in Foundry admin, which needs working email delivery (see Open Questions).
+Production bootstrap of the first platform admin (user correction 2026-12-13): the user runs `yarn grant:platform-admin:production --email <email> --first-name <name> --last-name <name>` (`--production --set-password`) in a terminal on a developer machine. It writes to `PROD_MONGO_URL`, refuses to run when that is unset, and asks for the password twice at a hidden prompt before connecting, so no reset email is needed. The earlier route still works: `node dist/scripts/grantPlatformSuperAdmin.js` (package script `grant:platform-admin`) inside the production backend container from the DigitalOcean App Platform console, after which the person sets a password with "Set or reset password" in Foundry admin, which needs working email delivery (see Open Questions). Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
 File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperium-storage`, serves staging and production to save resources; the backend will own uploads. Marketing-site images are identical in both environments and stored once. Variable names the user listed, none yet in `env.ts` or `.env.default`: `SPACES_BUCKET_NAME`, `SPACES_REGION`, `SPACES_ENDPOINT`, `SPACES_ACCESS_KEY_ID`, `SPACES_SECRET_ACCESS_KEY`, `UPLOAD_BASE_URL`.
 
@@ -106,8 +107,10 @@ File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperi
   - `createUser` and `updateUser` manage platform roles. Every platform-role change runs `assertStaffAccessManagerRemains` in the same transaction, so the last active holder of `staffAccess.manage` cannot be removed.
 - Bootstrap:
   - Migration `2026-12-01-create-platform-super-admin-role-v1` creates the role indexes, then upserts `Platform Super Admin` with the role-name collation.
-  - `scripts/grantPlatformSuperAdmin.ts` (`yarn grant:platform-admin:dev --email … --first-name … --last-name …`) grants the role. It is a one-off script, not a migration (user choice). It takes no password and does not log the email.
-  - The user then sets a password through password reset in Foundry admin.
+  - `scripts/grantPlatformSuperAdmin.ts` (`yarn grant:platform-admin:dev --email … --first-name … --last-name …`) grants the role. It is a one-off script, not a migration (user choice). A password is never an argument, and neither it nor the email is logged.
+  - Without `--set-password` the user then sets a password through password reset in Foundry admin. With it, the script asks twice at a hidden prompt (a terminal is required) before connecting and stores only the hash.
+  - `--production` connects to `PROD_MONGO_URL` instead of `MONGO_URL` (`connectToDb` takes an explicit URL). `PROD_MONGO_URL` is optional in `env.ts`, listed empty in `.env.default`, and never read by the deployed server, where `MONGO_URL` is already production.
+  - Production-targeted paths (user correction 2026-12-13): when the user asks for something in production and keeps per-environment variables, build and use a command that writes to production (`PROD_MONGO_URL`), never hand back a generic tool that writes to `MONGO_URL` (development and staging). The agent never types or stores a user's real password; the user types it at the prompt. At capture these changes were uncommitted on `feat/client-apps`. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 - Notifications: `sendEmail` (Resend) and `getEmailFrom` (organization or platform name with the fixed sender `no-reply@imperiumvaultguard.com`, whatever the brand; user decision 2026-12-12, no environment variable) in `notifications/emails`; plain TypeScript templates in `notifications/emails/templates` (no React).
 - Rate limits: each credential step is limited per IP across every email (50 per 15 minutes) and per email across every IP (20 per 15 minutes); a reset request per IP (30 an hour) and per email (5 an hour). The per-IP-and-email limit was dropped on 2026-12-04 as redundant with the per-email one. Per-email limits stay because passwords can be guessed from many addresses; the `EmailAddress` scalar trims and lower-cases first so letter-case variants share a limit. Limits are in memory per process.
 - WebSocket accepts subscriptions only, with the HTTP depth limit, introspection rule, `formatError` and proxy-aware IP. Shield checks subscriptions only when events resolve, so every subscription guards its own `subscribe`.
@@ -184,5 +187,5 @@ High for the verified foundation, auth and platform/tenant access model; medium 
 - Whether to add a per-request session check for sensitive operations, or keep the 15-minute access-token window.
 - Accepted risk, user decision 2026-12-04 ("can we focus on important things"): reuse detection matches only a token one refresh old. A thief who replays a token retired under 30 s earlier gets the live token and, after rotating twice, keeps the session silently until it expires (stealing a live token and rotating twice was already silent before the window). Declined fixes, if this is ever revisited: a session-bound signed refresh token (`<sessionId>.<nonce>.<mac>`, no storage) or a store of retired-token hashes. Neither catches a thief who stays within 30 s of every user refresh; only sender-constrained tokens do.
 - Follow-up: `clientApps.webBaseUrl` has the same unusable partial index; the production CORS check scans every registered app for an unknown Origin.
-- Production email delivery is unverified (2026-12-12): the Resend account connected to the agent has no verified `imperiumvaultguard.com` domain, and which Resend account the production `RESEND_API_KEY` belongs to is unknown, so mail from `no-reply@imperiumvaultguard.com` (and so the production admin's first "Set or reset password") may not arrive.
+- Production email delivery is unverified (2026-12-12): the Resend account connected to the agent has no verified `imperiumvaultguard.com` domain, and which Resend account the production `RESEND_API_KEY` belongs to is unknown, so mail from `no-reply@imperiumvaultguard.com` (and so a "Set or reset password" email) may not arrive. Since 2026-12-13 the first production admin's password is set at the production grant's hidden prompt instead, so the bootstrap no longer depends on it.
 - How product files are kept apart per environment in the shared `imperium-storage` bucket is decided when the products work starts (user, 2026-12-12). Inference: without separate prefixes or keys, staging credentials can reach production objects.
