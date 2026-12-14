@@ -10443,3 +10443,19 @@ Files touched:
 Key result:
 
 - The backend's environment contract on the project page matches the code.
+
+
+## [2026-12-14] update | Imperium Site Restructure Pushed
+
+What changed:
+
+- The Imperium Vault Guard project page records the providers and Apollo restructure. It was pushed on `feat/organization-profile` as `1a65a29`, after the session that built it hit its usage limit and the work was recovered from its transcript. An independent check confirmed six of the seven review fixes. The seventh, docs that justified the CI by naming reference repos, was finished in the same commit.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- The site's slice 3 branch is complete and waits for the user's PRs. The user's own `clientKey` and `.env.default` edits stay uncommitted.
