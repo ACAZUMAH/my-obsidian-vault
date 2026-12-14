@@ -10476,3 +10476,22 @@ Files touched:
 Key result:
 
 - Slice 4a is built and verified on `feat/media-library` in both repositories, uncommitted, waiting for the user's go-ahead to commit and push.
+
+## [2026-12-14] update | Foundry Product Categories
+
+What changed:
+
+- The Foundry Backend page records the `catalog` domain (product categories, their permissions and public read), the `deleteMedia` refusal for a category's photo and its known race, and the `objectIdField` change.
+- The Foundry Tenants Portal page records Catalog > Categories and its photo picker from the media library.
+- The Imperium Vault Guard page records the user's correction that collection categories are loaded from the backend, how the site reads them, what stays in code by slug, and the stock-photograph wording left for the company's review.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- The collections slice is built and verified end to end in the three repositories, uncommitted, waiting for the user's go-ahead to commit and push.
