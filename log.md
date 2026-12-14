@@ -10459,3 +10459,20 @@ Files touched:
 Key result:
 
 - The site's slice 3 branch is complete and waits for the user's PRs. The user's own `clientKey` and `.env.default` edits stay uncommitted.
+
+## [2026-12-14] update | Foundry Slice 4a Media Library
+
+What changed:
+
+- The Foundry Backend page records the uploads and storage domain built for slice 4a, why the S3 client sends checksums only where S3 requires them (DigitalOcean Spaces does not document the SDK's default flexible checksum headers), and the open alias and rate-limit question left for the user.
+- The Foundry Tenants Portal page records the media library screen and a React Hook Form lesson: a form that outlives its fields reads errors with `useFormState`, because the parent's `formState` snapshot misses errors cleared while nothing displayed them.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- Slice 4a is built and verified on `feat/media-library` in both repositories, uncommitted, waiting for the user's go-ahead to commit and push.

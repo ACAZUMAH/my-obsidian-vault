@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
@@ -120,6 +120,7 @@ File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperi
 
 - `getPublicOrganizationProfile` (slice 3, committed as `b0b3d54` on `feat/public-organization-profile`, stacked on `feat/client-apps`, and pushed 2026-12-13; not merged at capture): an organization's own website or customer portal reads its name, time zone and business profile with no sign-in; no `client` header is a 401 and a platform app a 403 (rule `hasOrganizationApp`). It returns `ctx.organization`, so it costs no query beyond `verifyClient`.
 - Client-app registration (`getClientApps`, `createClientApp`, `updateClientApp`) is committed as `1f82c61` on `feat/client-apps` and pushed 2026-12-13, not merged at capture. No staff invitation emails, employee management beyond each organization's owner, or business domains yet. Production domains for the two built-in apps are unset, so production CORS refuses them. Live evidence (2026-12-12): a CORS preflight to the production API from either production portal origin returns 400 with no `Access-Control-Allow-Origin`, while staging (every origin accepted) returns 204 with it. The fix (`6544067`, `fix/portal-cors-domains`) was merged to `develop` and `main` by 2026-12-13; production CORS was not rechecked after deploy. Access tokens are not checked against the session store per request, so a revoked session's token works until it expires (at most 15 minutes).
+- Slice 4a media library (built and verified 2026-12-14 on `feat/media-library`, uncommitted at capture): the `uploads` domain (`getMedia`, `uploadMedia`, `updateMedia`, `deleteMedia`; `media.read`, `media.upload`, `media.update`, `media.delete`) and `services/storage` on DigitalOcean Spaces through `@aws-sdk/client-s3`. An image arrives as base64 in the mutation (5 MiB, JPEG, PNG or WebP detected from the bytes by `image-size`), is stored `public-read` and immutable under `organizations/<orgId>/media/<uuid>.<ext>`, and its URL is `UPLOAD_BASE_URL` plus the key. A missing `SPACES_*` or `UPLOAD_BASE_URL` setting is a 503 checked before anything is stored. Verified with unit, integration and API end-to-end runs against a fake path-style S3.
 - `MONGO_URL` must be a replica set for transactions; `docker-compose.db.yml` is standalone.
 - The development database still holds the retired seed's records (the Imperium organization, its website and portal apps, a retired admin-portal app record that no longer resolves, and the old migration marker); they are data, not code.
 
@@ -130,6 +131,8 @@ File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperi
 - Deny-by-default Shield chosen because a new project has no compatibility constraint, per the bootstrap manual.
 - The first customer-auth design (a `customers` domain, `CustomerProfile` at signup, tokens bound to an organization) was replaced the same day after the user's correction.
 - Refresh-token reuse (2026-12-04): the user chose a 30-second window in which a repeat gets the same next refresh token, over refusing without revoking (a lost answer still logs out) and over a second new pair (forks the chain; with one current token per session the last tab to write storage decides whether the session survives) or a token family (two live refresh tokens). The first build derived the next token from the presented one and the key alone; review found that anyone holding the key and one old token could compute every later token, even across a key change, so a per-refresh random salt was added.
+
+- Spaces checksums (2026-12-14): the S3 client sets `requestChecksumCalculation` and `responseChecksumValidation` to `WHEN_REQUIRED`. Since SDK 3.729 the client sends `x-amz-checksum-crc32` and `x-amz-sdk-checksum-algorithm` on every PUT by default; DigitalOcean Spaces does not document these headers, and a Spaces project fixed failing uploads the same way (Sunday-Binakin/DelightsBoutique_Backend PR 3). A unit test fails if any `x-amz-checksum-*` header comes back.
 
 ## Verification Expectations
 
@@ -186,6 +189,7 @@ High for the verified foundation, auth and platform/tenant access model; medium 
 
 ## Open Questions
 
+- Open, for the user (2026-12-14): GraphQL aliases let one request repeat `uploadMedia` many times with one 5 MiB variable, and no rate limit exists outside auth. Review flagged it as platform-wide; it was left unfixed pending the user's decision on rate limiting.
 - Staff management inside the tenants portal (inviting employees, organization roles beyond `Owner`) and merging client-app registration from Foundry admin (`feat/client-apps`).
 - Whether to add a per-request session check for sensitive operations, or keep the 15-minute access-token window.
 - Accepted risk, user decision 2026-12-04 ("can we focus on important things"): reuse detection matches only a token one refresh old. A thief who replays a token retired under 30 s earlier gets the live token and, after rotating twice, keeps the session silently until it expires (stealing a live token and rotating twice was already silent before the window). Declined fixes, if this is ever revisited: a session-bound signed refresh token (`<sessionId>.<nonce>.<mac>`, no storage) or a store of retired-token hashes. Neither catches a thief who stays within 30 s of every user refresh; only sender-constrained tokens do.

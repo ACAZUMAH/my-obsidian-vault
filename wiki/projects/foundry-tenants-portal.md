@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-12
+updated: 2026-12-14
 tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -87,6 +87,8 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #2 and into 
 
 ## Decisions And Rationale
 
+- Media library (slice 4a, built 2026-12-14 on `feat/media-library`, uncommitted at capture): Media > Library at `/media/library` uploads, searches, pages, edits and deletes images in place, one panel at a time; `InlineConfirm` and `useEditButtonFocus` moved to shared folders with their second owner, and `EmptyState` and `usePendingFocus` arrived. 513 tests pass; checked in a browser against the harness in light, dark and phone layouts.
+- React Hook Form lesson (2026-12-14): a component's `form.formState` is the render snapshot of the component that called `useForm`, and it refreshes only for keys something has read. A form that outlives its fields (the upload card's form lives in the screen hook) can show errors that were already cleared while nothing displayed them: the mount-time `trigger` then `clearErrors` left "Enter the image’s name." on the card's first opening. Fields components of such a form read errors with `useFormState({ control })`, which starts from the form's current state.
 - Built through the same multi-agent build, review, parity and fix workflows as Foundry admin.
 - No organization header: tenant scope travels in arguments, so the backend's `requirePermission` resolves the organization from the record or from `organizationId`.
 
