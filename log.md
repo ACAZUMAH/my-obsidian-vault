@@ -10585,3 +10585,20 @@ Files touched:
 Key result:
 
 - Long multi-agent builds save a handoff at every round boundary.
+
+## [2026-12-15] update | Foundry Operations Slices Connected End To End
+
+What changed:
+
+- The Foundry Backend, Foundry Tenants Portal and Imperium Vault Guard project pages record the operations slices the user asked for ("everything should have be working, appointment, requesting storage, tracking delivery, customers, kyc, and each collections should have had test products and the ask availability removed"): products, appointments, storage requests, deliveries with public tracking, customers and KYC, built contract-first and checked end to end on a local harness, plus the open questions they leave.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Website requests reach staff in the tenants portal, and staff delivery updates reach the website's tracking page; the customer portal rebuild is next.
