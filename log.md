@@ -10552,3 +10552,21 @@ Files touched:
 Key result:
 
 - The next agent in any of the user's apps uses `awesome-phonenumber` for phone numbers without being asked.
+
+## [2026-12-15] update | Phone Numbers Display With Country Code
+
+What changed:
+
+- The Software Development Operating Manual's phone rule now says saved numbers display with their country code ("+44 20 7946 0958"), never in national form, after the user's correction "the number should be displaying with the country code".
+- The Foundry Tenants Portal and Imperium Vault Guard pages record the change on the contact card, the editor, the enquiry record and the website's company phone.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Phone displays in the user's apps use the international form.
