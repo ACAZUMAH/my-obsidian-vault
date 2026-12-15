@@ -10531,3 +10531,24 @@ Files touched:
 Key result:
 
 - The next throttle or alias-based limit test in Foundry starts from the measured failure mode.
+
+## [2026-12-15] update | Phone Number Standard Across Apps
+
+What changed:
+
+- The Software Development Operating Manual's phone rule now covers all the user's apps, not only LivelyCura: `awesome-phonenumber` for input, E.164 to the API and formatted display, with each app's region. It records the user's correction that agents should know this without being told.
+- The Foundry Tenants Portal page records the phone helpers, the contact editor's local-number input in the organization's country, and formatted display on the contact card and enquiry record.
+- The Imperium Vault Guard page records the website's end-of-build fixes: the formatted company phone, Send keeping focus after sending, and link choices in the SSR markup.
+- `index.md` dates for the manual are refreshed.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The next agent in any of the user's apps uses `awesome-phonenumber` for phone numbers without being asked.
