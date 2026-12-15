@@ -10602,3 +10602,20 @@ Files touched:
 Key result:
 
 - Website requests reach staff in the tenants portal, and staff delivery updates reach the website's tracking page; the customer portal rebuild is next.
+
+## [2026-12-15] update | Foundry Operations Slices Committed
+
+What changed:
+
+- On the user's "commit", the operations slices and the enquiries work were committed, one commit per repository with only the changed files named and not pushed: Foundry Backend `d9992ae` and Foundry Tenants Portal `6153bc6` on `feat/media-library`, Imperium Vault Guard `a1d1feb` on `feat/catalog-categories`. The project pages' "uncommitted at capture" notes for these slices, the media library, the product categories and the site's client key now give their commits.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Each branch is three commits ahead of `develop`; pushing and pull requests wait on the user.
