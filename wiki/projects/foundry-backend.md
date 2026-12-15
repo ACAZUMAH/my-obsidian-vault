@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-14
+updated: 2026-12-15
 tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
@@ -134,6 +134,8 @@ File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperi
 - Refresh-token reuse (2026-12-04): the user chose a 30-second window in which a repeat gets the same next refresh token, over refusing without revoking (a lost answer still logs out) and over a second new pair (forks the chain; with one current token per session the last tab to write storage decides whether the session survives) or a token family (two live refresh tokens). The first build derived the next token from the presented one and the key alone; review found that anyone holding the key and one old token could compute every later token, even across a key change, so a per-refresh random salt was added.
 
 - Spaces checksums (2026-12-14): the S3 client sets `requestChecksumCalculation` and `responseChecksumValidation` to `WHEN_REQUIRED`. Since SDK 3.729 the client sends `x-amz-checksum-crc32` and `x-amz-sdk-checksum-algorithm` on every PUT by default; DigitalOcean Spaces does not document these headers, and a Spaces project fixed failing uploads the same way (Sunday-Binakin/DelightsBoutique_Backend PR 3). A unit test fails if any `x-amz-checksum-*` header comes back.
+- Media library and product categories committed 2026-12-15 on `feat/media-library` as two commits, `5b45f45` (uploads, checked alone) and `281cf76` (catalog); not pushed at capture.
+- Enquiries (user, 2026-12-15, "Adopt all"): website enquiries live in `crm/enquiries` (following LivelyCura's `crm/websiteLeads`, not a new `engagement` domain), one `Enquiry` with a kind (message, service request, appointment request) and staff statuses New, In progress and Closed. `createWebsiteEnquiry` takes the organization from the calling app's `client` key (`hasOrganizationApp`) and is limited per IP and per email, refused attempts not counted; a filled honeypot field is discarded behind a normal answer; no visitor IP is stored. An enquiry never creates a customer or user record: `upsertCustomer` would block the visitor's own later signup, and an enquiry is not a first business action. After the enquiry is stored, the organization's `contactEmail` gets at most one alert every 30 minutes (keyed on a stored `alertedAt`), carrying a link and no visitor text, because every organization's sign-in codes share the one Resend account; a failed send never loses the enquiry. Enquiries are kept until staff delete them, permanently. The per-IP limit assumes one trusted proxy hop, unverified on DigitalOcean App Platform.
 
 ## Verification Expectations
 

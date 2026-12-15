@@ -10495,3 +10495,24 @@ Files touched:
 Key result:
 
 - The collections slice is built and verified end to end in the three repositories, uncommitted, waiting for the user's go-ahead to commit and push.
+
+## [2026-12-15] update | Foundry Enquiries Decisions
+
+What changed:
+
+- The Imperium Vault Guard page records the user's enquiries decisions ("Adopt all"): the live forms stay unconnected behind `enquiryFormsApproved` until the privacy notice is approved, the homepage strip hands off to the request-storage page, the spam controls, the throttled alert email, the statuses, retention and the go-live checks; the categories commits.
+- The Foundry Backend page records the `crm/enquiries` design, why an enquiry never creates a customer, the 30-minute alert throttle and the unverified proxy hop; the media library and catalog commits.
+- The Foundry Tenants Portal page records the Enquiries > Inbox design on admin's register kit with a record page; the media library and catalog commits.
+- `index.md` entries for the three pages are refreshed.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The enquiries slice is decided and being built; slice 4a and categories are committed in the three repositories, not pushed.
