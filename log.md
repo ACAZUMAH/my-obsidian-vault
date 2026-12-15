@@ -10516,3 +10516,18 @@ Files touched:
 Key result:
 
 - The enquiries slice is decided and being built; slice 4a and categories are committed in the three repositories, not pushed.
+
+## [2026-12-15] update | Foundry Backend Throttle Lessons
+
+What changed:
+
+- The Foundry Backend page records two lessons from the enquiries build: a once-per-window alert throttle checked only before the insert races (18 of 20 alerted in a burst), so it is checked again after the insert, and a concurrency test must call the service directly; a rate-limit test with aliases on a non-null field asserts the one refusal and the stored count.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
+Key result:
+
+- The next throttle or alias-based limit test in Foundry starts from the measured failure mode.
