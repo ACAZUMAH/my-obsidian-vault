@@ -10570,3 +10570,18 @@ Files touched:
 Key result:
 
 - Phone displays in the user's apps use the international form.
+
+## [2026-12-15] update | Save Context Before Usage Limits
+
+What changed:
+
+- The Personal Operating Manual's handoff rule now also says to save a snapshot before a usage limit can cut the session off, after the user's instruction "when you are about to hit the weekly limit save the context", given when Foundry build agents stopped at the 5-hour limit.
+
+Files touched:
+
+- `wiki/syntheses/personal-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Long multi-agent builds save a handoff at every round boundary.

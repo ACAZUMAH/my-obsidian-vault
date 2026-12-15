@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-12
+updated: 2026-12-15
 tags: [personal-workflows, preferences, operating-manual, second-brain]
 sources:
   - ../sources/hermes-obsidian-second-brain-kickoff.md
@@ -77,7 +77,7 @@ This page is the central map of durable knowledge about how the user prefers to 
 - Promote stable, repeatable procedures into Hermes skills when exact operational steps would be useful.
 - Preserve exact project skill libraries for project fidelity, and synthesize recurring conventions into generalized backend, frontend-web, and frontend-mobile skills when they represent how the user builds across future projects. Keep source inventories so generalized rules remain auditable.
 - Expect multiple agents to operate simultaneously; reread shared notes before editing and preserve concurrent changes.
-- The user switches agent accounts often, so in-flight work must be resumable by the next agent. Use the `agent-context` skill: save a snapshot to `raw/agent-contexts/` after verified milestones, decisions, and authorization changes, and when the user says they are switching. Check for an open handoff before starting repository work. Snapshots stay local and never contain secrets. See [[../sources/agent-context-handoffs-directive|the 2026-11-23 agent-context handoffs directive]].
+- The user switches agent accounts often, so in-flight work must be resumable by the next agent. Use the `agent-context` skill: save a snapshot to `raw/agent-contexts/` after verified milestones, decisions, and authorization changes, when the user says they are switching, and before a usage limit can cut the session off (the user, 2026-12-15, after background agents stopped at the 5-hour limit: "when you are about to hit the weekly limit save the context"), so in long multi-agent builds save at every round boundary rather than only at the end. Check for an open handoff before starting repository work. Snapshots stay local and never contain secrets. See [[../sources/agent-context-handoffs-directive|the 2026-11-23 agent-context handoffs directive]].
 - Capture first, report after: when something belongs in the vault, add it straight away and tell the user what was added, rather than asking first. Push every vault change in the same turn with `python3 scripts/wiki_tool.py publish`, which commits only the named files behind secret-scan and validation gates. Ask first only before deleting, merging, renaming, or moving pages, or changing raw evidence. See [[../sources/vault-capture-first-auto-publish-directive|Vault Capture-First Auto-Publish Directive]]. Since 2026-12-12 a Claude Code Stop hook enforces this by sweeping pending vault changes when every turn ends, and a launchd sweeper does the same every 60 seconds for Codex, Hermes, and Obsidian edits, because the instruction alone was skipped; see [[../sources/vault-auto-publish-enforcement-correction|Vault Auto-Publish Enforcement Correction]].
 - When asked to add guidance, documentation, conventions, checklists, or skills “to the vault,” place each artifact in its canonical vault layer and connect it through `index.md`. A tracked file in the wrong ownership layer does not satisfy the request.
 - For a Hermes-conversation knowledge harvest, require a directly relevant Hermes conversation before creating a project page or promoting durable claims. Filesystem and Git-root discovery alone are not evidence; repository inspection may verify conversation-derived claims but must not replace them.
