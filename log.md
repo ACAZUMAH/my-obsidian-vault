@@ -10730,3 +10730,21 @@ Files touched:
 Key result:
 
 - Agents tag every Bora PostHog event and log with its environment and filter production views and alerts on it.
+
+## [2026-12-16] ingest | Imperium Customer Portal Rebuild Decisions
+
+What changed:
+
+- Preserved the user's four planning answers for the customer portal rebuild and the agent's survey facts as raw evidence, added a Source Record, and recorded the decisions on the customer portal project page: first release scope, no data migration, `account.imperiumvaultguard.com`, and the prototype's payment screen already taken down.
+
+Files touched:
+
+- `raw/sources/2026-12-16-imperium-customer-portal-rebuild-decisions.md`
+- `wiki/sources/imperium-customer-portal-rebuild-decisions.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents start the rebuild with the backend customer realm and the P1 scope, and do not plan a Supabase migration.

@@ -2,12 +2,13 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-12
+updated: 2026-12-16
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/imperium-website-redesign-directive.md
   - ../sources/foundry-hosting-storage-company-info.md
+  - ../sources/imperium-customer-portal-rebuild-decisions.md
 confidence: medium
 ---
 
@@ -45,6 +46,7 @@ Current site serves imperiumvaultguard.com; hosting details not inspected.
 
 - Rebuild in place on a branch in the same repository (user decision, 2026-12-01); drop the Supabase data code. The crest logo and the old look are no longer kept: the brand is replaced with a new identity and logo (user, 2026-12-05, [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]]).
 - The public marketing site moves to a separate website application.
+- Rebuild decisions (user, 2026-12-16): the first release is account plus what staff already manage (sign-up and sign-in, profile, KYC uploads, the customer's appointments, storage requests and deliveries, the collection with "book to buy"); the prototype's Supabase data is test data and is not migrated; the portal lives at `account.imperiumvaultguard.com`; the prototype's payment screen is already taken down. First backend work: a customer realm (signed-in user on the organization's `CUSTOMER_PORTAL` app, scoped "my" operations). Source: [[../sources/imperium-customer-portal-rebuild-decisions|Imperium Customer Portal Rebuild Decisions]].
 
 ## Constraints
 
@@ -75,5 +77,4 @@ High for the current-state inventory; medium for the rebuild plan.
 
 ## Open Questions
 
-- Must existing Supabase customer, billing or appointment data be migrated?
-- Rebuild branch name and cut-over plan for the live domain.
+- Rebuild branch name; the portal's client key and its registration per environment.
