@@ -10683,3 +10683,19 @@ Files touched:
 Key result:
 
 - Agents no longer assume no customer runs an old build; how breaking GraphQL input changes ship is now an open decision.
+
+## [2026-12-16] update | Documents For The Boss Carry Only Asked-For Content
+
+What changed:
+
+- Recorded the user's corrections to the Bora running-costs PDF: a document the user sends to their boss has no intro blurb, summary cards, unconfirmed "if any" items, or price-source and method footers. Where figures came from belongs in chat.
+
+Files touched:
+
+- `wiki/syntheses/personal-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build the lean version of boss-facing documents first.
