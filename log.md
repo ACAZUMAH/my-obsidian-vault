@@ -10715,3 +10715,18 @@ Files touched:
 Key result:
 
 - Agents build Bora monitoring on PostHog with LivelyCura's pattern, not on Sentry.
+
+## [2026-12-16] update | Bora PostHog: One Project, Environments Told Apart By Property
+
+What changed:
+
+- Recorded the owner's decision to keep production and staging in Bora's single free-plan PostHog project for now, separated by an `environment` property on every event, with a later move to a second project needing only a new staging key.
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Agents tag every Bora PostHog event and log with its environment and filter production views and alerts on it.
