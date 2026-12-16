@@ -10748,3 +10748,22 @@ Files touched:
 Key result:
 
 - Agents start the rebuild with the backend customer realm and the P1 scope, and do not plan a Supabase migration.
+
+## [2026-12-16] ingest | Imperium Customer Portal Design Direction
+
+What changed:
+
+- Preserved the user's choice of design direction for the rebuilt customer portal ("B with C cards" on a board of 28 real reference screenshots) as raw evidence, added a Source Record, recorded the direction on the customer portal project page, and closed the design question on the rebuild decisions record.
+
+Files touched:
+
+- `raw/sources/2026-12-16-imperium-customer-portal-design-direction.md`
+- `wiki/sources/imperium-customer-portal-design-direction.md`
+- `wiki/sources/imperium-customer-portal-rebuild-decisions.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build the portal as an ivory private-bank ledger with photographed object cards, not a dark trading-style console, and show real references before any new look.

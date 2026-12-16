@@ -43,4 +43,4 @@ confidence: high
 
 ## Open Questions
 
-- The portal's client key name and its registration in each environment; the design direction (chosen from real references before any screen is built).
+- The portal's client key name and its registration in each environment. The design direction was chosen on 2026-12-16: [[imperium-customer-portal-design-direction|Imperium Customer Portal Design Direction]].
