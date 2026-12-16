@@ -10634,3 +10634,22 @@ Files touched:
 Key result:
 
 - An "Unknown type" or "Cannot query field" error in a Foundry frontend is checked against the running server's schema before the code is suspected.
+
+## [2026-12-16] update | Imperium Website Company Details Decision
+
+What changed:
+
+- Preserved the user's 2026-12-16 decision on the website's company details as raw evidence and added it to the Imperium company-details Source Record and the Imperium Vault Guard project page: the name is Imperium Vault Guard, the site shows the name and the profile's address only, and no company number, registered office, VAT number or HMRC and FCA registrations.
+
+Files touched:
+
+- `raw/sources/2026-12-16-imperium-company-details-decision.md`
+- `wiki/sources/foundry-hosting-storage-company-info.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents stop treating the registration facts as pending placeholders on the website; whether the business is a UK limited company stays an open question, because a limited company must show its registered number and office.
+

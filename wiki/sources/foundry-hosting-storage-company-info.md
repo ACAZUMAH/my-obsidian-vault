@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [foundry, imperium-vault-guard, hosting, digitalocean, netlify, storage, cors, roadmap, correction]
 sources:
   - ../../raw/sources/2026-12-12-foundry-hosting-storage-company-info.md
@@ -12,6 +12,7 @@ sources:
   - ../../raw/sources/2026-12-13-never-commit-access-grant-scripts-rule.md
   - ../../raw/sources/2026-12-13-client-key-code-constant-correction.md
   - ../../raw/sources/2026-12-13-site-providers-apollo-structure-correction.md
+  - ../../raw/sources/2026-12-16-imperium-company-details-decision.md
 confidence: high
 ---
 
@@ -26,6 +27,7 @@ confidence: high
 - Raw file: [2026-12-13-never-commit-access-grant-scripts-rule.md](../../raw/sources/2026-12-13-never-commit-access-grant-scripts-rule.md) (the user's verbatim rule)
 - Raw file: [2026-12-13-client-key-code-constant-correction.md](../../raw/sources/2026-12-13-client-key-code-constant-correction.md) (the user's verbatim correction on client keys)
 - Raw file: [2026-12-13-site-providers-apollo-structure-correction.md](../../raw/sources/2026-12-13-site-providers-apollo-structure-correction.md) (the user's correction on the website's providers and Apollo folders, expletives omitted)
+- Raw file: [2026-12-16-imperium-company-details-decision.md](../../raw/sources/2026-12-16-imperium-company-details-decision.md) (the website's company details, expletives omitted)
 - Date: 2026-12-12
 - Author: User (statements relayed by the main agent, paraphrased) and the agent's live and code checks the same day
 - Ingested: 2026-12-12
@@ -37,6 +39,7 @@ confidence: high
 - Live checks (2026-12-12): both APIs answer `GET /` with 200 `Hello world!`; all four portals return 200; each portal's bundle calls the matching environment's API `/graphql`; staging CORS preflight from the staging admin origin returns 204 with `Access-Control-Allow-Origin`; production CORS preflight from both production portal origins returns 400 without it, because the built-in `ADMIN_PORTAL` and `TENANTS_PORTAL` `domain` constants are unset in deployed code. A fix was prepared, not committed.
 - Storage (user decision): one DigitalOcean Spaces bucket, `imperium-storage`, serves staging and production to save resources. Marketing-site images are identical in both environments and stored once. Per-environment separation of product files is decided when the products work starts.
 - Imperium Vault Guard's public contact details, shown on the marketing site: 7th floor, 3 Shortlands, London W6 8DA, United Kingdom; +447888673156; the public contact mailbox (address withheld by the publish gate's email rule); 10am to 5pm.
+- Company details (user, 2026-12-16): the company name is Imperium Vault Guard, and the only company data are what the user keeps in the company's Foundry profile and what the old live site (imperiumvaultguard.netlify.app) shows. The website shows no VAT number, HMRC anti-money laundering registration or FCA safe custody registration (user decision: other sites do not). Its company details are the name and the profile's address; no company number or registered office is shown. The user equated the profile's phone number with the company number; a UK company number is the Companies House registration number, so it was not used. A Companies House name search the same day listed no company named Imperium Vault Guard on its first page.
 - Roadmap (user): finish the tenants portal, then build and link the customer portal; the mostly hardcoded marketing site is to be connected to the backend.
 - Production work needs a production-targeted path (user correction, 2026-12-13, paraphrased): asked for a production Foundry admin with `Platform Super Admin`, the agent first pointed to `scripts/grantPlatformSuperAdmin.ts`, which writes only to `MONGO_URL` (development and staging). When the user asks for something in production and keeps separate per-environment variables (`PROD_MONGO_URL` for production), the agent builds a path that writes to production, never a generic tool that silently writes to the default environment.
 - Nothing that grants access is ever committed, in any environment. User rule, 2026-12-13, verbatim: "nothing about the granting the access should commit, can't you see how I write production scripts in the bora backend". The earlier paraphrase limited it to production access. The agent's committed-command design (`yarn grant:platform-admin:production`, `PROD_MONGO_URL` in `env.ts` and `.env.default`) was rejected and reverted before any commit. Production setup scripts follow how the user wrote them in their own projects, here the Bora Capital backend's gitignored `scripts/admin_production/`: a local folder run by hand, never committed.
@@ -74,3 +77,4 @@ confidence: high
 - How product files (and later private customer files) are separated per environment inside the shared bucket.
 - Whether production email delivery from `no-reply@imperiumvaultguard.com` works, given the unknown Resend account.
 - When the production CORS domain fix ships.
+- Whether Imperium Vault Guard is a UK limited company. If it is, its website must show its registered number and registered office, and its VAT number if VAT-registered (agent's reading of the 2015 trading-disclosure regulations and the Electronic Commerce Regulations 2002, not re-checked).

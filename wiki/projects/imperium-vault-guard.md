@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [project, imperium-vault-guard, foundry, gold-trading, custody, hub]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
@@ -65,6 +65,7 @@ Platform hosting is live (user, 2026-12-12): the [[foundry-backend|Foundry Backe
   - Phone: +447888673156
   - Email: the company's public contact mailbox (address withheld here: the vault's publish gate refuses email addresses other than no-reply)
   - Working hours: 10am to 5pm
+- Company details on the website (user, 2026-12-16): the company name is Imperium Vault Guard; the footer, About and legal pages show only the name and the address from the company's Foundry profile. No company number, registered office, VAT number, HMRC anti-money laundering registration or FCA safe custody registration is shown (user decision: other sites do not show them). The only company data are the Foundry profile and the old live site. The phone number is not a company number. Implemented on `feat/catalog-categories`, uncommitted at capture. Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 
 ## Constraints
 
