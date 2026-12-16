@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [personal-workflows, preferences, operating-manual, second-brain]
 sources:
   - ../sources/hermes-obsidian-second-brain-kickoff.md
@@ -46,6 +46,7 @@ This page is the central map of durable knowledge about how the user prefers to 
 - When putting an item to the owner for a decision, explain the issue (how it works today, with an example person), list numbered options with what each covers or leaves out (including ones that won't work, and why), then give "My recommendation" with the reasons. A lone recommendation is not enough. The chat message itself carries this write-up for every item, however many there are; never send a raw, compressed summary or point only to a document (2026-12-03). See [[../sources/livelycura-hrm-feature-by-feature-review|the 2026-11-25 HRM follow-ups correction]].
 - Once the owner decides or rejects a finding, never raise it again in later reviews or audits. Record decided items and brief reviewers with them as known non-issues. See [[../sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog|the 2026-11-21 Bora decisions]].
 - A document for an outside party, such as a partner's API team, covers only what that party asked for. It must not carry decisions for either side, the owner's own to-do lists, or unrelated topics. See [[../sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog|the 2026-11-20 BCL flow document correction]].
+- A document the user sends to their boss carries only what was asked for: no intro blurb, summary cards, unconfirmed "if any" items, or price-source and method footers. Where the figures came from goes in chat, not in the document (user corrections to the Bora running-costs PDF, 2026-12-16).
 
 ### Change And Remediation Work
 
