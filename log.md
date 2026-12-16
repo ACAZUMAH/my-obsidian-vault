@@ -10619,3 +10619,18 @@ Files touched:
 Key result:
 
 - Each branch is three commits ahead of `develop`; pushing and pull requests wait on the user.
+
+## [2026-12-16] update | Foundry Backend Stale Local Server Gotcha
+
+What changed:
+
+- The Foundry Backend project page records that the local `yarn dev` server once kept an orphaned `ts-node` process serving old code on port 8080, so the tenants portal reported unknown GraphQL types for operations the code has, with the check and the fix.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
+Key result:
+
+- An "Unknown type" or "Cannot query field" error in a Foundry frontend is checked against the running server's schema before the code is suspected.
