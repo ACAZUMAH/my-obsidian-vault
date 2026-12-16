@@ -10653,3 +10653,17 @@ Key result:
 
 - Agents stop treating the registration facts as pending placeholders on the website; whether the business is a UK limited company stays an open question, because a limited company must show its registered number and office.
 
+## [2026-12-16] update | Imperium Website Footer Contact And Copyright
+
+What changed:
+
+- Recorded the user's request that the website footer show the company profile's phone and email next to the name and address, and end with a copyright line for the current year. The About and legal pages still show the name and address only.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Agents keep phone, email and the copyright line in the footer; the change is on `feat/catalog-categories`, uncommitted at capture.
