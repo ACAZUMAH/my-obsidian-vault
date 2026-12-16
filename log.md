@@ -10699,3 +10699,19 @@ Files touched:
 Key result:
 
 - Agents build the lean version of boss-facing documents first.
+
+## [2026-12-16] update | Bora Moves Monitoring From Sentry To PostHog
+
+What changed:
+
+- Recorded the owner's decision that PostHog replaces Sentry for error tracking, web and product analytics, and logs in the Bora backend, admin portal and Ghana Card verification app, with the customer app handled by a frontend handoff, following LivelyCura's PostHog setup. Noted the PostHog plan limit: free allows 1 project, pay-as-you-go allows 6.
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build Bora monitoring on PostHog with LivelyCura's pattern, not on Sentry.
