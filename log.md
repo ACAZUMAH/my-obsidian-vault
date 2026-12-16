@@ -10667,3 +10667,18 @@ Files touched:
 Key result:
 
 - Agents keep phone, email and the copyright line in the footer; the change is on `feat/catalog-categories`, uncommitted at capture.
+
+## [2026-12-16] update | Bora App Live On Play Store
+
+What changed:
+
+- Recorded the user's statement that the Bora customer app is live on the Google Play Store, with the App Store release still pending. The 2026-11-06 TestFlight-only premise no longer holds for Android.
+
+Files touched:
+
+- `wiki/projects/bora-capital-mobile-app.md`
+- `log.md`
+
+Key result:
+
+- Agents no longer assume no customer runs an old build; how breaking GraphQL input changes ship is now an open decision.

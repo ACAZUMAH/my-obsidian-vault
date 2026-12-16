@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-11-24
+updated: 2026-12-16
 tags: [project, bora-capital, mobile, expo, investment]
 sources:
   - ../sources/kusantec-bora-project-knowledge-harvest-batch-1.md
@@ -69,6 +69,8 @@ EAS owns native builds and store submission. GitHub Actions use Node 22/npm for 
 Current app configuration disables Expo updates even though update hooks/workflow paths exist. The inspected `develop` branch was based at `393bac0ef0dc` with a pre-existing modified `package-lock.json`; this harvest did not change it.
 
 Distribution (user statement, 2026-11-06): the app ships only through TestFlight, with no public store builds. Breaking backend GraphQL input changes can therefore ship with a new TestFlight build and no deprecate-then-remove phase; the first was the KYC ID image change (send `imgIDFrontString` and `imgIDBackString` only; `imgIDString` removed). Re-check once the app is publicly released. See [[../sources/bora-kyc-supervision-and-statement-update|Bora KYC Supervision And Statement Update]].
+
+Public release (user statement, 2026-12-16): the app is live on the Google Play Store, and the App Store release is still pending. Android customers can now run older public builds, so the TestFlight-only premise above no longer holds for Android. How breaking GraphQL input changes ship from now on has not been decided.
 
 API host (user statements, 2026-11-19): production uses `api-production-bora-x7evx.ondigitalocean.app`, and the app pins its `ondigitalocean.app` certificate, so moving to the recommended `api.boradvisors.com` custom domain needs a new mobile build. Never point the app at `boracapital.com`, which Bora does not control. See [[../sources/bora-accepted-risks-deposit-path-and-api-domain|Bora Accepted Risks, Deposit Path, And API Domain]].
 
