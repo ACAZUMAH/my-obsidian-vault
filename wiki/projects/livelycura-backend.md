@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-11-21
+updated: 2026-12-16
 tags: [project, livelycura, backend, graphql, erp, hrm]
 sources:
+  - ../sources/livelycura-develop-accounting-is-the-standard.md
   - ../sources/livelycura-hrm-shift-management-scope-decision.md
   - ../sources/livelycura-hrm-roles-decide-all-hrm.md
   - ../sources/livelycura-hrm-employee-record-design.md
@@ -166,6 +167,7 @@ Dockerfile plus database, development, and production Compose files. GitHub work
 
 ## Decisions And Rationale
 
+- Develop's accounting is the standard (owner, 2026-12-16): the accounting work merged from `feature/accounting` into `develop` from about 8 Dec 2026 is what is live (system accounts plan, defer-never-block postings, Pending entries, real amounts, payments recording their accounts, reconciliation warnings). Payroll and other feature-branch work follow its rules, conventions and screens; accounting conflicts when merging `develop` adopt develop's rule, not the branch's; agents fix every gap in the same run and leave no follow-ups. Source: [[../sources/livelycura-develop-accounting-is-the-standard|Develop's accounting is the standard]].
 - Separate independent company Fleet operations from the LivelyCura delivery network. Admin owns standalone rider/network dispatch; optional Fleet network participation is an explicit integration. Courier carries Customer, Facility, or Organization requestor references for delivery, order, billing, and remittance, with no company ownership or facility-management scope. Build and verify the backend according to existing repository structure before client work. The retired company Courier was preproduction, so remove it without migration, cutover, materialization, reconciliation, or compatibility layers. Source: [[../sources/livelycura-independent-fleet-and-platform-dispatch|Independent Fleet and platform dispatch decision]].
 
 - Human-in-the-loop MLS flow: draft, AI validation, scientist review/correction or override, finalization, explicit delivery, phone/OTP access, report, explanation.

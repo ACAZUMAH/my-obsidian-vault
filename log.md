@@ -10767,3 +10767,22 @@ Files touched:
 Key result:
 
 - Agents build the portal as an ivory private-bank ledger with photographed object cards, not a dark trading-style console, and show real references before any new look.
+
+## [2026-12-16] ingest | LivelyCura Develop's Accounting Is The Standard
+
+What changed:
+
+- Preserved the owner's verbatim instruction that develop's accounting work is what is live and payroll must follow it, added a Source Record, and recorded the decision on the LivelyCura backend and pharmacy portal project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-16-livelycura-develop-accounting-is-the-standard.md`
+- `wiki/sources/livelycura-develop-accounting-is-the-standard.md`
+- `wiki/projects/livelycura-backend.md`
+- `wiki/projects/livelycura-pharmacy-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Payroll and other feature-branch work follow develop's accounting rules and screens, accounting merge conflicts adopt develop's version, and agents fix every gap in the same run with no follow-ups.

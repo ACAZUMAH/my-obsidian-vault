@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-11-24
+updated: 2026-12-16
 tags: [project, livelycura, erp, web, desktop]
 sources:
+  - ../sources/livelycura-develop-accounting-is-the-standard.md
   - ../sources/livelycura-credit-serlp-not-livelycura.md
   - ../sources/livelycura-serlp-mobile-portal-parity.md
   - ../sources/livelycura-refetch-queries-after-mutation.md
@@ -143,6 +144,7 @@ Vite web app with Docker/Compose, CI/staging/production workflows, and Electron 
 
 ## Decisions And Rationale
 
+- Payroll screens follow develop's live accounting rules, conventions and screens (owner, 2026-12-16); accounting merge conflicts adopt develop's version, and gaps are fixed in the same run with no follow-ups. Source: [[../sources/livelycura-develop-accounting-is-the-standard|Develop's accounting is the standard]].
 - Replace the company Courier console with an independent Fleet product covering vehicles, operators, jobs, trips, and company operations. Platform network fulfillment belongs to Admin; company opt-in is separate. Because the retired company Courier was never used in production, remove it without a legacy Portal surface. Source: [[../sources/livelycura-independent-fleet-and-platform-dispatch|Independent Fleet and platform dispatch decision]].
 
 The Home launchpad is both navigation and a global-control surface. Users should not enter an app merely to search globally, log out, or toggle fullscreen. Large-monitor density can increase, but normal laptops keep a less crowded four-column grid.
