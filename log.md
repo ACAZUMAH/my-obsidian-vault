@@ -10677,6 +10677,7 @@ What changed:
 Files touched:
 
 - `wiki/projects/bora-capital-mobile-app.md`
+- `index.md`
 - `log.md`
 
 Key result:
