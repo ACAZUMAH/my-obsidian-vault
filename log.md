@@ -10839,3 +10839,22 @@ Files touched:
 Key result:
 
 - A delivery reaches a customer's portal only when staff book it from the customer's record (`customerId`); the end-to-end browser run found that gap after the unit tests passed.
+
+## [2026-12-17] ingest | Customer Onboarding And Tenants Portal Revision
+
+What changed:
+
+- Preserved the user's correction of the P1 KYC scope and onboarding order, with the old prototype's customer table, and their tenants portal screen changes; linked both project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md`
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Tenants create screens are pages of their own; KYC collects the old prototype's identity fields; stored items come from the storage request; a collection is booked only after KYC approval.

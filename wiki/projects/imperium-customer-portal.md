@@ -5,6 +5,7 @@ created: 2026-12-01
 updated: 2026-12-17
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
+  - ../sources/customer-onboarding-and-tenants-revision.md
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/imperium-website-redesign-directive.md
   - ../sources/foundry-hosting-storage-company-info.md
@@ -70,6 +71,7 @@ Rebuild: the family CI/CD shape (`ci.yml` and `ci_reuseable.yml` with install, l
 See [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guard Platform Architecture]].
 
 Sequencing (user, 2026-12-12): the rebuild starts after everything on the [[foundry-tenants-portal|Foundry Tenants Portal]] is finished; then the portal is built and linked (the user did not say what it links to). Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
+- Onboarding and KYC (user, 2026-12-17): KYC collects more than documents, as the old prototype did (photo, ID type, next of kin, phone, address); what is stored comes from the storage request (commodity, form, number of pieces and the old deposit fields); staff send the customer to the portal to sign in, set a password and finish KYC, and once approved staff book a collection from the customer's address to the storage facility. Shipping and tracking are to follow `imperiumsecurelogistics.com`. Source: [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Portal Revision]].
 
 ## Verification Expectations
 

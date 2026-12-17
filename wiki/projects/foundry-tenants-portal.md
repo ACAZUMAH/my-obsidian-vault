@@ -5,6 +5,7 @@ created: 2026-12-02
 updated: 2026-12-17
 tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
+  - ../sources/customer-onboarding-and-tenants-revision.md
   - ../sources/foundry-own-ui-design-directive.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
   - ../sources/foundry-hosting-storage-company-info.md
@@ -97,6 +98,7 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #2 and into 
 - React Hook Form lesson (2026-12-14): a component's `form.formState` is the render snapshot of the component that called `useForm`, and it refreshes only for keys something has read. A form that outlives its fields (the upload card's form lives in the screen hook) can show errors that were already cleared while nothing displayed them: the mount-time `trigger` then `clearErrors` left "Enter the image’s name." on the card's first opening. Fields components of such a form read errors with `useFormState({ control })`, which starts from the form's current state.
 - Built through the same multi-agent build, review, parity and fix workflows as Foundry admin.
 - No organization header: tenant scope travels in arguments, so the backend's `requirePermission` resolves the organization from the record or from `organizationId`.
+- Screens revision (user, 2026-12-17): every create screen is its own page, never a card above its register; the KYC reviews tab is removed; the Customers group is labelled CRM and its Directory entry is Customers; the Media > Library tab and its code are removed. Billing, billing history, transactions and orders are still missing. Source: [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Portal Revision]].
 
 ## Verification Expectations
 
