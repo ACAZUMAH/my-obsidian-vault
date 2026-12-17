@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -71,6 +71,7 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #2 and into 
 - **Return paths.** `returnTo` accepts only same-origin paths, checked again after dot segments collapse, and never `/login` or `/reset-password`. `/no-workspace` and `/access-lost` sit behind `requireLoginIn` only and send a user who does have a workspace on to "/" themselves.
 - **Page width cap (user correction, 2026-12-05).** As in [[foundry-admin-portal|Foundry Admin Portal]]: content is fluid up to `--content-max` (74rem, the MacBook width), then centred on wider screens.
 - **Switcher reworked (user, 2026-12-05: "the org switcher at the side bar of the tenants portal is not nice rework it").** The switcher sits on the charcoal without a frame (it fills on hover and while open), shows the organization's monogram in the sidebar's deep hues (`--color-sidebar-monogram-*`, a deep tile with a light ink) and the name, with no role on the button or the menu rows (user correction, 2026-12-05: "I don't fucking want no role at the org switcher"; the agent had restored the mock's role line). Its menu is as wide as the sidebar's content, so it stays inside the sidebar and keeps that width in the phone drawer, with a shorter hint. Behaviour and keyboard handling are unchanged. Not yet shown to the user for approval.
+- Customer portal hand-offs (2026-12-17, P1 of the [[imperium-customer-portal|Imperium Customer Portal]] rebuild, on `feat/customer-portal-invite`, uncommitted): a customer's page carries a Portal account card (No account, Not invited, Invited, Active; Invite to the portal or Send the invitation again, confirmed in place, `customers.update`) and Book a delivery in its header (`deliveries.create`, an active customer), which opens the deliveries register filled in through router state (`bookFor`, read once) and sends the customer's `customerId`. A delivery reaches a customer's portal only through that link: before it, staff had no way to set `customerId`, a gap found in the end-to-end browser run, not by the tests.
 
 ## Constraints
 
