@@ -10858,3 +10858,19 @@ Files touched:
 Key result:
 
 - Tenants create screens are pages of their own; KYC collects the old prototype's identity fields; stored items come from the storage request; a collection is booked only after KYC approval.
+
+## [2026-12-17] ingest | Onboarding Revision Decisions
+
+What changed:
+
+- Preserved the user's four answers on the onboarding and tenants revision (KYC fields, catalogue photos, the CRM group, payments) and recorded them on the revision's Source Record.
+
+Files touched:
+
+- `raw/sources/2026-12-17-onboarding-revision-decisions.md`
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `log.md`
+
+Key result:
+
+- CRM groups customers, enquiries, appointments and storage requests; catalogue photos upload in their forms; staff record payments; KYC takes the old fields plus an ID number.
