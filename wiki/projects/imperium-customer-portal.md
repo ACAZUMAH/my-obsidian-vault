@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
@@ -27,21 +27,27 @@ After the rebuild: sign-up and sign-in, KYC, cart and checkout, purchases, store
 
 Current (2026-12-01): Vite 6, React 18, TypeScript 5.6, Mantine 7, Redux Toolkit with redux-persist, React Router 7, Supabase client; Apollo Client and Sanity installed but unused. Yarn. Build output goes to `../live`. Package name is still `findjobs`.
 
+Rebuild (P0 built and verified 2026-12-17 on `feat/rebuild`, from `main` `c1eb6f9`, uncommitted at capture): package `imperium-customer-portal`; Vite 6, React 19, TypeScript strict, Mantine 9 with CSS modules, Apollo Client 3 with GraphQL Codegen (generated types committed), Redux Toolkit with redux-persist for the session only, React Router 7, Vitest 2 with jsdom and Testing Library; Newsreader and Geist from Fontsource; Yarn 1 (lockfile seeded from the tenants portal); dev port 3003. Written with the method of the [[foundry-tenants-portal|Foundry Tenants Portal]], never copied from it.
+
 ## Architecture
 
 Current: feature folders directly under `src` (`home`, `buy`, `cart`, `deposit`, `payment`, `billing`, `tracking`, `contacts`, `about`, `user`, `login`), with hooks calling Supabase tables from the browser and client-side route protection.
 
 ## Folder Ownership
 
-To be re-established by the rebuild following the family web baseline.
+Rebuild: `src/app` (providers), `src/apollo` (cache policies), `src/asset/css` (`tokens.css` holds every colour, typeface, radius and duration), `src/authentication`, `src/components` (`AppLoader`, `Conditional`), `src/constants` (with `themes/` mapping Mantine onto the tokens), `src/hooks`, `src/interfaces` (with generated `graphql/`), `src/layouts/auth`, `src/providers` (`system/` keeps tabs on one session), `src/redux`, `src/router`, `src/services/apolloClient.ts`. Feature folders join at the `src` root; no `shared`, `common` or `utils` folders (`src/structure.test.ts` and `src/namingConventions.test.ts` enforce the family rules). The repository carries `AGENTS.md` (with `CLAUDE.md` pointing to it), `PRODUCT.md` and `DESIGN.md` in Impeccable's schemas.
 
 ## Commands
 
 Current: `yarn dev`, `yarn build`, `yarn lint`, `yarn preview`.
 
+Rebuild: `yarn generate` (from a running backend; `GRAPHQL_SCHEMA` overrides the URL), `yarn type-check`, `yarn lint`, `yarn format:check`, `yarn test` (on the laptop `--minWorkers=1 --maxWorkers=2`; Vitest 2 rejects `--maxWorkers` alone), `yarn build`. `vite.config.ts` refuses to start or build without `VITE_API_BASE_URL`.
+
 ## Runtime/Deployment
 
-Current site serves imperiumvaultguard.com; hosting details not inspected.
+Current site serves imperiumvaultguard.com; hosting details not inspected. The prototype's `main` has no GitHub workflows.
+
+Rebuild: the family CI/CD shape (`ci.yml` and `ci_reuseable.yml` with install, lint-format, build, test and a gating `CI` job; `staging.yml` on `develop`, `production.yml` on `main`; Netlify deploy jobs; `STAGING_API_BASE_URL`/`PRODUCTION_API_BASE_URL` variables; `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID` secrets), documented in `.github/CI.md`. The production site carries `account.imperiumvaultguard.com`. Until P1 is live, `main` keeps the prototype and the rebuild deploys from `develop` to staging only; the `develop` to `main` pull request is the cut-over.
 
 ## Durable Conventions
 
@@ -49,6 +55,9 @@ Current site serves imperiumvaultguard.com; hosting details not inspected.
 - The public marketing site moves to a separate website application.
 - Rebuild decisions (user, 2026-12-16): the first release is account plus what staff already manage (sign-up and sign-in, profile, KYC uploads, the customer's appointments, storage requests and deliveries, the collection with "book to buy"); the prototype's Supabase data is test data and is not migrated; the portal lives at `account.imperiumvaultguard.com`; the prototype's payment screen is already taken down. First backend work: a customer realm (signed-in user on the organization's `CUSTOMER_PORTAL` app, scoped "my" operations). Source: [[../sources/imperium-customer-portal-rebuild-decisions|Imperium Customer Portal Rebuild Decisions]].
 - Design direction (user, 2026-12-16, chosen from a board of real reference screenshots): the ivory private-bank ledger (warm ivory, ink-brown text, serif headings and totals, ruled tables with right-aligned figures, almost no colour) with object cards for items (photo plus weight, purity, serial number and insured value, grouped by category, money secondary). Anchors: Goldmoney's Holding sign-in, the C. Hoare & Co. app, the Cult Wines portal and Chrono24's watch collection. Not the dark trading-style console. Source: [[../sources/imperium-customer-portal-design-direction|Imperium Customer Portal Design Direction]].
+
+- Client key (2026-12-17): `IMPERIUM_VAULT_GUARD_PORTAL`, a code constant (`clientName`), registered per environment in Foundry admin as the organization's `CUSTOMER_PORTAL` app; its web address drives production CORS (development and staging accept any origin). Registered on the local development backend under the active Imperium organization (`imperium-vault-guard-1`; a suspended duplicate `imperium-vault-guard` also exists there) with `https://account.imperiumvaultguard.com`. Access tokens are bound to the app that issued them, so the portal's tokens work only here (see [[foundry-backend|Foundry Backend]]).
+- P0 shape (2026-12-17): one page, Sign in, under the organization's name from `getPublicOrganizationProfile`, saying signing in opens soon; every other path redirects to it. The session layer refreshes once on an HTTP 401 (single flight, `refreshSession` with the client header alone) and keeps tabs on one session. The router is built once until guarded pages arrive in P1.
 
 ## Constraints
 
@@ -79,5 +88,5 @@ High for the current-state inventory; medium for the rebuild plan.
 
 ## Open Questions
 
-- Rebuild branch name; the portal's client key and its registration per environment.
+- Staging registration of `IMPERIUM_VAULT_GUARD_PORTAL`, the two Netlify sites, the repository variables and secrets, and the `develop` branch (left to the user, 2026-12-17); whether the staging backend shares the development database (unverified).
 - Which of the reference board's motion references to adopt.
