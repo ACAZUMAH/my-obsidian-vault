@@ -2,10 +2,11 @@
 type: source
 status: active
 created: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-17
 tags: [preferences, git, branches, worktrees, decision]
 sources:
   - ../../raw/sources/2026-11-12-no-project-copies-direction.md
+  - ../../raw/sources/2026-12-17-no-project-copies-recurrence.md
 source_date: 2026-11-12
 ingested: 2026-11-12
 confidence: high
@@ -19,6 +20,7 @@ confidence: high
 - Date: 2026-11-12
 - Author: The owner (paraphrased, with one short quote), relayed by the Claude Code session
 - Ingested: 2026-11-12
+- Recurrence: [Work put in project copies again (Foundry)](../../raw/sources/2026-12-17-no-project-copies-recurrence.md), 2026-12-17
 
 ## Core Claims
 
@@ -29,6 +31,7 @@ confidence: high
 ## Useful Details
 
 - It happened twice: a portal JSON-LD hotfix copy on 2026-11-11, and a backend copy for the optional cancel reason on 2026-11-12, which the owner had picked from a recommended option without reading it as "a copy of the project".
+- It happened a third time on 2026-12-17 (Foundry): Claude Code put the Imperium customer portal rebuild and the backend customer realm in worktree folders, unasked, because the owner's dev servers ran from the usual folders. The owner could not find or switch to the work and rejected it ("have everything in the folders, don't send to new folder"). Both branches were moved into the usual folders. A running dev server is never a reason for a copy.
 - In-place alternatives: put the change on the current branch and split it into its own commit and branch when committing, or wait until the other work is committed.
 
 ## Connections

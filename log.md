@@ -10803,3 +10803,20 @@ Files touched:
 Key result:
 
 - Payroll and other feature-branch work follow develop's accounting rules and screens, accounting merge conflicts adopt develop's version, and agents fix every gap in the same run with no follow-ups.
+
+## [2026-12-17] ingest | No Project Copies Recurrence
+
+What changed:
+
+- Preserved the owner's rejection of worktree folders made for the Imperium customer portal rebuild and backend customer realm, and recorded it as a third occurrence on the no-project-copies Source Record and in the personal operating manual.
+
+Files touched:
+
+- `raw/sources/2026-12-17-no-project-copies-recurrence.md`
+- `wiki/sources/no-project-copies-direction.md`
+- `wiki/syntheses/personal-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- A running dev server or uncommitted work in the usual folder is never a reason for a project copy; agents switch in place or ask first.
