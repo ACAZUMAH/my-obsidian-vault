@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [project, foundry, backend, graphql, node]
 sources:
   - ../sources/foundry-backend-bootstrap-directive.md
@@ -82,6 +82,7 @@ File storage (user decision 2026-12-12): one DigitalOcean Spaces bucket, `imperi
 - CRM: `upsertCustomer` creates an organization's customer (and links or creates the user for its email) on the first business action at that organization, never at signup (LivelyCura lazy pattern). A customer created by staff has no password; signup says so and password reset sets one.
 - CORS (as LivelyCura, user instruction 2026-12-01): no Origin passes; development and staging accept every origin; production accepts a built-in app's `domain` or an active registered app's `webBaseUrl`. Allowed origins never go in env. Source: [[../sources/foundry-livelycura-structure-correction|Foundry LivelyCura Structure Correction]].
 - Apps: organizations register `WEBSITE` and `CUSTOMER_PORTAL` apps (with `webBaseUrl`) in `clientapps`. The built-in `ADMIN_PORTAL` and `TENANTS_PORTAL` are code constants found by `getApp`. `resolveClientAppRequestContext` resolves an organization's key together with its organization in one aggregation, and ignores retired kinds.
+- Customer realm (P0 of the customer portal rebuild, built and verified 2026-12-17 on `feat/customer-realm` from `develop` `67696c4`, uncommitted at capture): access tokens also carry `clientAppKey`, checked against the request's `client` header over HTTP and WebSocket (`verifyClient` now runs before `verifyToken`), so a token works only in the app whose session issued it; a token without the claim is refused once and the portals refresh silently on that 401. Shield's `isCustomerPortalUser` admits a signed-in user calling from an organization's `CUSTOMER_PORTAL` app (no client 401; the website and platform apps 403 with `CUSTOMER_PORTAL_REQUIRED_MESSAGE`; signed out 401). `getMyCustomerProfile` returns the customer-safe `CustomerProfile` (reference, names, email, phone, date of birth, address, KYC status; never notes, status or ids) through `getCurrentCustomer({ organizationId, userId })`, which finds only an active, not deleted record, so an archived customer gets null until restored. `ensureCurrentCustomer` waits for its first caller in P1. Verified: unit 141/141, integration 403/403, build. See [[imperium-customer-portal|Imperium Customer Portal]].
 - Login access per app (`validateUserLoginAccess`, mirroring LivelyCura's app classification):
   - Customer apps need an enabled user.
   - Foundry admin needs an active platform role.

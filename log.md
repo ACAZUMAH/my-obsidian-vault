@@ -2,6 +2,23 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-17] update | Imperium Customer Portal P0 Foundations
+
+What changed:
+
+- Recorded the customer portal rebuild's P0 as built and verified (uncommitted): the `feat/rebuild` scaffold and its stack, layout, commands, CI/CD shape and docs; the constant client key `IMPERIUM_VAULT_GUARD_PORTAL` and its local registration; and, on Foundry-Backend's `feat/customer-realm`, the token-to-app binding, `isCustomerPortalUser` and `getMyCustomerProfile`.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/foundry-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The portal's rebuild state, its client key rules (production CORS only) and the backend's customer realm are findable without the session; the rebuild stays off `main` until P1 is live.
+
 ## [2026-12-13] update | Imperium Site Restructured To Providers And Apollo
 
 What changed:
