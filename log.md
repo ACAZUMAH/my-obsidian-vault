@@ -10820,3 +10820,22 @@ Files touched:
 Key result:
 
 - A running dev server or uncommitted work in the usual folder is never a reason for a project copy; agents switch in place or ask first.
+
+## [2026-12-17] update | Imperium Customer Portal P1 Built
+
+What changed:
+
+- Recorded the verified P1 build of the customer portal rebuild across its four repositories: the portal's screens and shape, the tenants portal's Portal account card and Book a delivery hand-off, the backend's portal access, invitation and delivery-to-customer link, and the website's portal paths.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- A delivery reaches a customer's portal only when staff book it from the customer's record (`customerId`); the end-to-end browser run found that gap after the unit tests passed.
