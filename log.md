@@ -10874,3 +10874,18 @@ Files touched:
 Key result:
 
 - CRM groups customers, enquiries, appointments and storage requests; catalogue photos upload in their forms; staff record payments; KYC takes the old fields plus an ID number.
+
+## [2026-12-17] update | Tenants Portal Screens Revision Built
+
+What changed:
+
+- Recorded the built R1 screens revision on the tenants portal page: the `/crm` group, the four new-record pages, the KYC reviews tab and media library removed, and catalogue photos uploaded from their forms on Save, with the checks and the browser run that verified it.
+
+Files touched:
+
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- A photo goes up only when its record is saved, so Cancel stores nothing, and the uploaded photo replaces the file in the form so a refused save never uploads it twice.
