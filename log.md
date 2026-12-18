@@ -10889,3 +10889,20 @@ Files touched:
 Key result:
 
 - A photo goes up only when its record is saved, so Cancel stores nothing, and the uploaded photo replaces the file in the form so a refused save never uploads it twice.
+
+## [2026-12-18] update | Shipping And Tracking Decisions
+
+What changed:
+
+- Recorded the study of the reference logistics site (from the user's screenshots) and the user's four shipping decisions: public tracking without personal details, Shipments naming, international addresses, and Foundry's random reference kept.
+
+Files touched:
+
+- `raw/sources/2026-12-18-shipping-and-tracking-decisions.md`
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Foundry's shipments take the reference site's fields, typed and validated, while public tracking keeps showing only status, places and the timeline, never who sends what to whom.

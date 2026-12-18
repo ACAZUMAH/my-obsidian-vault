@@ -2,11 +2,12 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-17
-tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, decision]
+updated: 2026-12-18
+tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
   - ../../raw/sources/2026-12-17-onboarding-revision-decisions.md
+  - ../../raw/sources/2026-12-18-shipping-and-tracking-decisions.md
 confidence: high
 ---
 
@@ -16,6 +17,7 @@ confidence: high
 
 - Raw file: [2026-12-17-customer-onboarding-and-tenants-revision.md](../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md)
 - Raw file: [2026-12-17-onboarding-revision-decisions.md](../../raw/sources/2026-12-17-onboarding-revision-decisions.md)
+- Raw file: [2026-12-18-shipping-and-tracking-decisions.md](../../raw/sources/2026-12-18-shipping-and-tracking-decisions.md)
 - Date: 2026-12-17
 - Author: User (correction after the P1 build report), with the agent's read-only findings the same day
 - Ingested: 2026-12-17
@@ -36,10 +38,18 @@ confidence: high
 - CRM holds Customers, Enquiries, Appointments and Storage requests, as the backend's crm module does; in the tenants code they become one `src/crm` domain with routes under `/crm`.
 - Payments: customers pay by bank transfer or in person and staff record each payment against its invoice; no card data, a card gateway later.
 
+## Decisions (User, 2026-12-18: Shipping And Tracking)
+
+- Public tracking keeps the reference plus the postcode and shows only the status, places at city level, the expected delivery date and the timeline; never the parties' names, addresses, phones or emails, the contents, weight, freight or payment, since for valuables those mark a target.
+- Deliveries are called Shipments in the tenants portal and the customer portal.
+- A shipper's or receiver's address may be in any country.
+- Foundry's random tracking reference stays, with no prefix; the reference site's sequential digits are not copied.
+
 ## Useful Details
 
 - The old table mixed identity with a single deposit on one row and kept a `password` column; Foundry keeps identity on the customer and KYC, declared items on the storage request, and verified custody facts (vault number, fees per day, date of deposit) on a deposit record, so one customer can hold several deposits (agent recommendation, pending the user's confirmation).
 - The catalogue's photo picker reads the media library; removing the library needs another way to add category and product photos (agent finding).
+- The reference logistics site is WordPress with the WPCargo plugin. Each shipment has a shipper and a receiver, shipment details (Incoterm, mode, packages, weight, carrier and its reference, pickup, departure and expected delivery dates, freight, payment mode) and a history whose rows carry a location and who handled them; it prints a three-copy waybill with a barcode. Its public tracking shows both parties' contact details to anyone with the number, its history rows can be deleted, and it checks none of its dates or amounts (agent reading of the user's screenshots, 2026-12-18). Foundry adopts the fields, typed and validated, with updates never deleted.
 
 ## Connections
 
@@ -55,4 +65,4 @@ confidence: high
 
 ## Open Questions
 
-- The units for weight and purity (proposed: grams, fineness in parts per thousand, carats for diamonds), VAT and the storage fee cadence for invoices, and what the logistics site shows behind its human-verification check.
+- The units for weight and purity (proposed: grams, fineness in parts per thousand, carats for diamonds), VAT and the storage fee cadence for invoices.
