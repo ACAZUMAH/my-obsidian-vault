@@ -30,14 +30,13 @@ confidence: high
 
 - The board is a local file, `/Users/acazumah/Documents/Foundry/design-inspo/imperium-portal-2.html`, with 31 numbered references; the anchors of the pick are 1 (the website's homepage), 2 (Chronova, a watch collection dashboard), 4 (Maison Vale, a dark commerce overview) and 9 (Timeless, objects as captioned plates). 27 (an invoice list) is the column set for Billing.
 - Lesson: a pick that depends on imagery and type scale must be built with them from the first screen; a text-only first pass of an object-led direction reads as a different, worse direction.
+- Build feedback (user, 2026-12-18, verbatim): "that doesn't let it follow the portal design. it looks too ai and confusing to use, it's a portal not a marketing site". The first Maison noir build had followed the website's editorial system (huge serif titles with an italic word, gold numerals, hairline-only sections, text links) instead of the picked references' dashboard structure.
 
 ## Connections
 
 - [[../projects/imperium-customer-portal|Imperium Customer Portal]]
 - [[imperium-customer-portal-design-direction|Imperium Customer Portal Design Direction]] (superseded)
 - [[imperium-website-redesign-directive|Imperium Website Redesign Directive]]
-
-- Build feedback (user, 2026-12-18, verbatim): "that doesn't let it follow the portal design. it looks too ai and confusing to use, it's a portal not a marketing site". The first Maison noir build had followed the website's editorial system (huge serif titles with an italic word, gold numerals, hairline-only sections, text links) instead of the picked references' dashboard structure.
 
 ## Contradictions Or Tensions
 
