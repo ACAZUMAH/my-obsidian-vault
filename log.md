@@ -10972,3 +10972,22 @@ Files touched:
 Key result:
 
 - With React Hook Form's `onTouched` mode, a blur validates even after `reset()`: move focus off the field before resetting a form sent with Enter.
+
+## [2026-12-18] update | Customer Portal Design Round 2
+
+What changed:
+
+- Recorded the user's second design pick for the Imperium customer portal, made from a new board of real reference screenshots after they rejected the ivory build: Maison noir, the website signed in, with holdings as photographed objects on ivory plates. Marked the 2026-12-16 direction superseded.
+
+Files touched:
+
+- `raw/sources/2026-12-18-imperium-customer-portal-design-round-2.md`
+- `wiki/sources/imperium-customer-portal-design-round-2.md`
+- `wiki/sources/imperium-customer-portal-design-direction.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- An object-led direction built without its photographs and type scale reads as a different, worse direction; build the imagery in from the first screen.

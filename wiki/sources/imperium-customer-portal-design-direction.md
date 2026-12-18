@@ -1,8 +1,8 @@
 ---
 type: source
-status: active
+status: superseded
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-18
 tags: [imperium-vault-guard, customer-portal, design, decision]
 sources:
   - ../../raw/sources/2026-12-16-imperium-customer-portal-design-direction.md
@@ -39,7 +39,8 @@ confidence: high
 
 ## Contradictions Or Tensions
 
-- None recorded. The website's homepage is dark, but its collection pages are ivory; the portal follows the ivory side.
+- Superseded on 2026-12-18 by [[imperium-customer-portal-design-round-2|Imperium Customer Portal Design Round 2]]: the user rejected the ivory build and picked the dark Maison noir ground with ivory plates for objects.
+- The website's homepage is dark, but its collection pages are ivory; this record had the portal follow the ivory side.
 
 ## Open Questions
 
