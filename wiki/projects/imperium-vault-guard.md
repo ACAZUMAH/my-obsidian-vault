@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-17
+updated: 2026-12-18
 tags: [project, imperium-vault-guard, foundry, gold-trading, custody, hub]
 sources:
   - ../sources/imperium-vault-guard-platform-brief.md
@@ -87,6 +87,7 @@ Platform hosting is live (user, 2026-12-12): the [[foundry-backend|Foundry Backe
 - Website direction (user pick, 2026-12-05: "A, with C and 13, 15"): dark maison with gold as light, the object-led custodian's catalogue grammar for collection pages, and motion from Cartier's object isolation and Bulgari's pinned horizontal track. The reference gallery is `/Users/acazumah/Documents/Foundry/design-inspo/imperium-website.html`.
 - Website photographs are licensed stock with no visible credit or caption (user, 2026-12-05: "remove the credits you added to the images, that's not necessary"); provenance is kept in the repository (`docs/research/stock-media.md`, `src/constants/media.ts`).
 - Storage request items built (R2, 2026-12-18, on `feat/customer-portal-links`, uncommitted at capture): the request form takes 1 to 20 items, a diamond's weight in carats and every other in grams, fineness for gold, silver and platinum only, and the declared value only once the organization's currency has loaded; the homepage's `?category=` fills the first item.
+- Tracking built (R3, 2026-12-18, on `feat/customer-portal-links`, uncommitted at capture): still the reference plus the postcode of the address we deliver to or collect from, in any country's format; the result shows the status, From and To (town and country), the expected delivery and the timeline with each update's town, without updates staff marked as mistakes, and never a name, address, contact, contents, weight or carrier. A lookup sent with Enter leaves its field before the form resets, so the field's blur never reports the emptied value as missing. 84 test files and 790 tests pass, and `build:ssr:local` builds.
 
 ## Verification Expectations
 

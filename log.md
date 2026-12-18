@@ -10924,3 +10924,21 @@ Files touched:
 Key result:
 
 - `submittedAt` means the first document, not the submission, and the portal's first step is "About you" so it doesn't share a name with the profile page.
+
+## [2026-12-18] update | Shipping And Tracking Built (R3)
+
+What changed:
+
+- Recorded what R3 built in the backend, website, customer portal and tenants portal: shipments with a shipper and a receiver in any country, typed details, ten statuses, updates with a place and a handler that are marked as mistakes instead of deleted, public tracking at town level, and the tenants portal's Shipments screens with a waybill and a tracking print.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Redirects that must keep the hash run from a component, since React Router strips it from a loader's request, and a gold shipment's weight in kilograms is shown exactly.

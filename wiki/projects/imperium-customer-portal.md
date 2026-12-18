@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-17
+updated: 2026-12-18
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
   - ../sources/customer-onboarding-and-tenants-revision.md
@@ -73,6 +73,7 @@ See [[../concepts/imperium-vault-guard-platform-architecture|Imperium Vault Guar
 Sequencing (user, 2026-12-12): the rebuild starts after everything on the [[foundry-tenants-portal|Foundry Tenants Portal]] is finished; then the portal is built and linked (the user did not say what it links to). Source: [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]].
 - Onboarding and KYC (user, 2026-12-17): KYC collects more than documents, as the old prototype did (photo, ID type, next of kin, phone, address); what is stored comes from the storage request (commodity, form, number of pieces and the old deposit fields); staff send the customer to the portal to sign in, set a password and finish KYC, and once approved staff book a collection from the customer's address to the storage facility. Shipping and tracking are to follow `imperiumsecurelogistics.com`. Source: [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Portal Revision]].
 - Onboarding built (R2, 2026-12-18, on `feat/rebuild`, uncommitted at capture): Identity is "Complete your verification" in five steps (About you, Next of kin, Your ID with the ID copy and a photo, Proof of address, Review and submit), and Storage takes 1 to 20 items, worked out on the typed digits. The first step is "About you" because "Your details" is the profile page its hint links to, and before the first save creates the customer record it shows the account's name.
+- Shipments built (R3, 2026-12-18, on `feat/rebuild`, uncommitted at capture): Deliveries became Shipments (`/shipments`, `/shipments/:reference`; the old `/deliveries` paths redirect). A shipment's page shows everything `CustomerDelivery` holds (both parties, the details and the timeline, without updates staff marked as mistakes) and offers Print, a print stylesheet of the tracking view; its tab is titled with the stored reference. 22 test files and 103 tests pass.
 
 ## Verification Expectations
 
