@@ -10906,3 +10906,21 @@ Files touched:
 Key result:
 
 - Foundry's shipments take the reference site's fields, typed and validated, while public tracking keeps showing only status, places and the timeline, never who sends what to whom.
+
+## [2026-12-18] update | Onboarding Data Built (R2)
+
+What changed:
+
+- Recorded what R2 built in the backend, website, customer portal and tenants portal: typed storage request items, the customer's ID and next of kin, the portal's five-step verification and submission, and a collection that needs verified KYC and carries its storage request.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- `submittedAt` means the first document, not the submission, and the portal's first step is "About you" so it doesn't share a name with the profile page.

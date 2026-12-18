@@ -86,6 +86,7 @@ Platform hosting is live (user, 2026-12-12): the [[foundry-backend|Foundry Backe
 - The website's look is chosen from real references, not agent-drawn concepts (user, 2026-12-05: "looking too ai ... search for inspo from the internet and other ui inspo websites"), and the site carries motion design within the brief's subtle-animation rule. Source: [[../sources/imperium-website-redesign-directive|Imperium Website Redesign Directive]].
 - Website direction (user pick, 2026-12-05: "A, with C and 13, 15"): dark maison with gold as light, the object-led custodian's catalogue grammar for collection pages, and motion from Cartier's object isolation and Bulgari's pinned horizontal track. The reference gallery is `/Users/acazumah/Documents/Foundry/design-inspo/imperium-website.html`.
 - Website photographs are licensed stock with no visible credit or caption (user, 2026-12-05: "remove the credits you added to the images, that's not necessary"); provenance is kept in the repository (`docs/research/stock-media.md`, `src/constants/media.ts`).
+- Storage request items built (R2, 2026-12-18, on `feat/customer-portal-links`, uncommitted at capture): the request form takes 1 to 20 items, a diamond's weight in carats and every other in grams, fineness for gold, silver and platinum only, and the declared value only once the organization's currency has loaded; the homepage's `?category=` fills the first item.
 
 ## Verification Expectations
 
