@@ -37,6 +37,8 @@ confidence: high
 - [[imperium-customer-portal-design-direction|Imperium Customer Portal Design Direction]] (superseded)
 - [[imperium-website-redesign-directive|Imperium Website Redesign Directive]]
 
+- Build feedback (user, 2026-12-18, verbatim): "that doesn't let it follow the portal design. it looks too ai and confusing to use, it's a portal not a marketing site". The first Maison noir build had followed the website's editorial system (huge serif titles with an italic word, gold numerals, hairline-only sections, text links) instead of the picked references' dashboard structure.
+
 ## Contradictions Or Tensions
 
 - Supersedes the 2026-12-16 choice of the ivory ledger as the ground. The object cards survive, now as ivory plates on the dark ground.

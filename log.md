@@ -10991,3 +10991,20 @@ Files touched:
 Key result:
 
 - An object-led direction built without its photographs and type scale reads as a different, worse direction; build the imagery in from the first screen.
+
+## [2026-12-18] update | A Portal Is An App, Not A Marketing Site
+
+What changed:
+
+- Recorded the user's rejection of the first Maison noir build of the Imperium customer portal, which carried the website's editorial devices into the app, as a development-manual rule: portals follow the picked references' app structure and take only palette and brand from the marketing site.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/sources/imperium-customer-portal-design-round-2.md`
+- `raw/sources/2026-12-18-imperium-customer-portal-design-round-2.md`
+- `log.md`
+
+Key result:
+
+- Portals get app conventions (nav with icons, real buttons, panels, tables, badges); marketing devices stay on the marketing site.

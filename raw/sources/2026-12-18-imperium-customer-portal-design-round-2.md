@@ -30,3 +30,7 @@ A with B's ivory plates: it is the website's own system (dark maison, gold as li
 - Question: "Which direction should I build the portal redesign in?" Options: "A + B plates (Recommended)", "B Ivory gallery", "C Collector's vault", "D Quiet private bank".
 - Answer (verbatim): "A + B plates (Recommended)".
 - The user did not pick individual numbers or motion references.
+
+## Feedback On The First Build Of The Pick (Same Day)
+
+The agent's fork built the pick by following the website's editorial system over the board's references (its brief said the website's rules win where they differ). The user's response (verbatim): "that doesn't let it follow the portal design. it looks too ai and confusing to use, it's a portal not a marketing site".
