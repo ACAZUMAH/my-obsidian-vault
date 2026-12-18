@@ -10957,3 +10957,18 @@ Files touched:
 Key result:
 
 - Anything a React Router loader builds from `request.url` has no hash; take it from the address bar only while that shows the same path and query.
+
+## [2026-12-18] update | Website Forms Leave Their Field Before Resetting
+
+What changed:
+
+- Recorded on the Imperium Vault Guard page that every website form now moves focus to its submit before it resets, after the contact, appointment and storage request forms reported an emptied field missing once a visitor who sent with Enter left it.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- With React Hook Form's `onTouched` mode, a blur validates even after `reset()`: move focus off the field before resetting a form sent with Enter.
