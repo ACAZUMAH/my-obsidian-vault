@@ -10942,3 +10942,18 @@ Files touched:
 Key result:
 
 - Redirects that must keep the hash run from a component, since React Router strips it from a loader's request, and a gold shipment's weight in kilograms is shown exactly.
+
+## [2026-12-18] update | Login Return Keeps The Hash
+
+What changed:
+
+- Recorded on the tenants portal page that the login guard's `returnTo` now keeps a page's hash, read from the address bar because a loader's request never carries one.
+
+Files touched:
+
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
+Key result:
+
+- Anything a React Router loader builds from `request.url` has no hash; take it from the address bar only while that shows the same path and query.
