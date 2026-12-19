@@ -2,6 +2,19 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-19] update | Imperium Portal Shell Corrections And Tenants R4 Browser Run
+
+What changed:
+
+- Recorded the user's two shell corrections to the customer portal: the page body centres beside the sidebar on wide screens, and the sidebar's account is one compact row opening a menu (Your details, Sign out).
+- Recorded the tenants R4 read-only browser run on the user's sign-in: every screen renders; the write flows wait, since they would create records in the user's database.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `log.md`
+
 ## [2026-12-19] update | Foundry R4 Orders, Billing And Portal Dashboard Built
 
 What changed:
