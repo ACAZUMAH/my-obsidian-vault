@@ -2,6 +2,17 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-19] update | Imperium Customer Portal Staging Removed
+
+What changed:
+
+- Recorded that the customer portal's staging workflow and its documentation were removed at the user's word, leaving production as the only deploy target.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
 ## [2026-12-19] update | Foundry Revision Pushed And Customer Portal Without Staging
 
 What changed:
