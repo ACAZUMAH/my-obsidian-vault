@@ -2,6 +2,20 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-19] update | Foundry Revision Pushed And Customer Portal Without Staging
+
+What changed:
+
+- Recorded the user's decision that the customer portal has no staging environment, only production, and what in its repository still assumes one.
+- Recorded that the four revision branches were committed and pushed on the user's word (backend `feat/customer-realm`, website `feat/customer-portal-links`, customer portal `feat/rebuild`, tenants `feat/customer-portal-invite`); nothing merged.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/foundry-backend.md`
+- `log.md`
+
 ## [2026-12-19] update | Imperium Portal Shell Corrections And Tenants R4 Browser Run
 
 What changed:
