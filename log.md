@@ -2,6 +2,30 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-19] update | Foundry R4 Orders, Billing And Portal Dashboard Built
+
+What changed:
+
+- Recorded R4 as built (uncommitted on each branch): the backend `billing` module, the tenants portal's Orders and Billing groups with the nine review fixes and their reusable test lessons, and the customer portal rebuilt as the dashboard app with holdings, orders and billing.
+- Recorded the user's final design pick for the customer portal, "Picked dashboard refs", and marked Maison noir's editorial direction superseded.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/sources/imperium-customer-portal-design-round-2.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Test servers should answer only what each document selects, since `MockedProvider` passes extra fields that the real API never sends.
+
+Follow-ups:
+
+- A browser run of the tenants R4 screens, which waits on the user to sign in; commits per repository on the user's word.
+
 ## [2026-12-17] update | Imperium Customer Portal P0 Foundations
 
 What changed:

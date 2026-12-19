@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [imperium-vault-guard, customer-portal, design, decision]
 sources:
   - ../../raw/sources/2026-12-18-imperium-customer-portal-design-round-2.md
@@ -31,6 +31,7 @@ confidence: high
 - The board is a local file, `/Users/acazumah/Documents/Foundry/design-inspo/imperium-portal-2.html`, with 31 numbered references; the anchors of the pick are 1 (the website's homepage), 2 (Chronova, a watch collection dashboard), 4 (Maison Vale, a dark commerce overview) and 9 (Timeless, objects as captioned plates). 27 (an invoice list) is the column set for Billing.
 - Lesson: a pick that depends on imagery and type scale must be built with them from the first screen; a text-only first pass of an object-led direction reads as a different, worse direction.
 - Build feedback (user, 2026-12-18, verbatim): "that doesn't let it follow the portal design. it looks too ai and confusing to use, it's a portal not a marketing site". The first Maison noir build had followed the website's editorial system (huge serif titles with an italic word, gold numerals, hairline-only sections, text links) instead of the picked references' dashboard structure.
+- Final pick (user, 2026-12-18, asked what to follow after that feedback): "Picked dashboard refs". Imperium's dark colours and logo in an app layout like refs 2, 3, 4 and 27 (sidebar with icons, top bar, panels, tables with headers, real buttons, status badges, plain sans text), with the serif only in the logo.
 
 ## Connections
 
