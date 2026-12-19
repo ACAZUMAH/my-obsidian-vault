@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-16
+updated: 2026-12-19
 tags: [project, livelycura, erp, web, desktop]
 sources:
+  - ../sources/livelycura-pos-barcode-scanning-decisions.md
   - ../sources/livelycura-develop-accounting-is-the-standard.md
   - ../sources/livelycura-credit-serlp-not-livelycura.md
   - ../sources/livelycura-serlp-mobile-portal-parity.md
@@ -168,6 +169,8 @@ HRM holidays were decided on 2026-10-23 and are not yet built: everyone is off o
 HRM shift management was decided on 2026-11-21 and is not yet built: shift actions on the shift page, Shifts, Schedules and the employee page count roles at the shift's own branch, so HR's organization-wide role covers every branch and a branch manager needs a branch role with shift rights. Source: [[../sources/livelycura-hrm-shift-management-scope-decision|LivelyCura HRM Shift Management Scope Decision]].
 
 On 2026-11-23 the owner widened "roles decide" to all of HRM: approving open-shift pickups, overtime and leave, and every other day-to-day HRM action, count roles at the record's branch with organization-wide roles counting everywhere, so HR runs it all where a business has an HR team and branch managers act only when given the permissions; approver notifications follow the same rule. Source: [[../sources/livelycura-hrm-roles-decide-all-hrm|LivelyCura HRM Roles Decide For All HRM]].
+
+- Barcode scanning (owner, 2026-12-19, not yet built): Sale POS, Order POS and the Sell screen (whose old listener never matched) take a keyboard-style scanner whether or not the cursor is in the search box; an unknown code offers Add product (New product with the barcode filled in, opened in a new tab because the web till's cart lives only on its page) to people allowed to add products; the Barcode field on create and edit takes a scan without submitting and warns at once about a barcode another product uses. The desktop app gets this through the live site. Work is on `feature/barcode-scanning` cut from `develop`. Source: [[../sources/livelycura-pos-barcode-scanning-decisions|Barcode scanning decisions]].
 
 ## Verification Expectations
 

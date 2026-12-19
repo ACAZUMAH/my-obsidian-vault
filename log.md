@@ -11070,3 +11070,23 @@ Files touched:
 Key result:
 
 - Portals get app conventions (nav with icons, real buttons, panels, tables, badges); marketing devices stay on the marketing site.
+
+## [2026-12-19] ingest | LivelyCura Barcode Scanning Decisions
+
+What changed:
+
+- Preserved the owner's verbatim acceptance of the agent's barcode-scanning picks ("okay all you picks, but create new branches") with the listed picks as context, added a Source Record, and recorded the decision on the LivelyCura backend, pharmacy portal and SERLP Mobile project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-19-livelycura-pos-barcode-scanning-decisions.md`
+- `wiki/sources/livelycura-pos-barcode-scanning-decisions.md`
+- `wiki/projects/livelycura-backend.md`
+- `wiki/projects/livelycura-pharmacy-portal.md`
+- `wiki/projects/serlp-mobile.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build barcode scanning to the agreed rules (match order, one unit per barcode, Add product for unknown codes, search-box scanning elsewhere) on `feature/barcode-scanning` branches cut from develop, not on `feature/hrm`.

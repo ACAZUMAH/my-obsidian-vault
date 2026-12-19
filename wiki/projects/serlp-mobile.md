@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-11-26
+updated: 2026-12-19
 tags: [project, serlp, expo, erp, mobile]
 sources:
+  - ../sources/livelycura-pos-barcode-scanning-decisions.md
   - ../sources/livelycura-serlp-mobile-create-in-drawer.md
   - ../sources/livelycura-credit-serlp-not-livelycura.md
   - ../sources/livelycura-serlp-mobile-portal-parity.md
@@ -97,6 +98,7 @@ Expo/EAS application with CI, preview, and production GitHub workflows.
 - HRM holidays were decided on 2026-10-23 and are not yet built: everyone is off on public holidays unless marked as working, and creating a holiday requires choosing its type and "Every year" or "This year only". The full rules live on [[../projects/livelycura-backend|LivelyCura Backend]] (Holidays); source: [[../sources/livelycura-hrm-holidays-decisions|LivelyCura HRM Holidays Decisions]].
 - HRM shift management was decided on 2026-11-21 and is not yet built: shift actions count roles at the shift's own branch on every shift screen and in SERLP AI, so HR's organization-wide role covers every branch and a branch manager needs a branch role with shift rights. Source: [[../sources/livelycura-hrm-shift-management-scope-decision|LivelyCura HRM Shift Management Scope Decision]].
 - On 2026-11-23 the owner widened "roles decide" to all of HRM: approving open-shift pickups, overtime and leave, and every other day-to-day HRM action, count roles at the record's branch with organization-wide roles counting everywhere, so HR runs it all where a business has an HR team and branch managers act only when given the permissions; approver notifications follow the same rule. Source: [[../sources/livelycura-hrm-roles-decide-all-hrm|LivelyCura HRM Roles Decide For All HRM]].
+- Barcode scanning (owner, 2026-12-19, not yet built): Sale POS and Order POS get a Scan button that keeps the camera open (Expo's own camera package, no custom native module), vibrates and beeps per scan, and adds a held item only once; a phone-paired Bluetooth scanner works through the product search box; the Barcode field on New product and Edit gets a scan icon with the duplicate warning; an unknown code offers Add product as a screen on top; the camera permission text mentions scanning barcodes. Codes: EAN-13/8, UPC-A/E, Code 128, Code 39, QR, GS1 DataMatrix. The camera ships in a new store build, not over the air. Work is on `feature/barcode-scanning` cut from `develop`. Source: [[../sources/livelycura-pos-barcode-scanning-decisions|Barcode scanning decisions]].
 
 Reusing the proven family mobile shell reduces divergent navigation, state, and GraphQL patterns while allowing SERLP operator features to remain mobile-specific. Keeping marketplace classification out of product forms preserves the same ordinary ERP contract for organizations regardless of marketplace access.
 
