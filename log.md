@@ -11151,3 +11151,23 @@ Files touched:
 Key result:
 
 - Agents build every part of a request whose design the user answered, in one run.
+
+## [2026-12-20] update | Imperium Email Colours Per-Organization Brand
+
+What changed:
+
+- Preserved the user's directive to draw the emails in Imperium's colours and their choice of a per-organization email brand over hard-coded colours; recorded the build on the backend and tenants portal pages and Imperium's palette on its project page.
+
+Files touched:
+
+- `raw/sources/2026-12-20-imperium-email-colours-per-organization-brand.md`
+- `wiki/sources/imperium-email-colours-per-organization-brand.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents give a tenant its own look through organization data, never by naming it in Foundry's shared code.
