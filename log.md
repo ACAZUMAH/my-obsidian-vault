@@ -11189,3 +11189,22 @@ Files touched:
 Key result:
 
 - Agents answer sitelink requests with candidate signals (names, links, crawlability), never a promise that a sitelink will appear.
+
+## [2026-12-20] update | Foundry Admin Organization Roles And Staff
+
+What changed:
+
+- Preserved the user's directive that Foundry admin adds staff to an organization with roles created for it, and recorded the access model built for it.
+
+Files touched:
+
+- `raw/sources/2026-12-20-foundry-admin-organization-roles-and-staff.md`
+- `wiki/sources/foundry-admin-organization-roles-and-staff.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents give an organization's staff access from Foundry admin with roles made for that organization, behind the separate `organizations.staff` key.

@@ -106,6 +106,7 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into 
 
 - Built and reviewed by multi-agent workflows on 2026-12-01 and 2026-12-02: build, a two-lens review, fixes, a parity pass against the tenants portal, then two targeted fix rounds. Each round was verified independently, with mutation checks.
 - One router for the app's life; its loaders run again (`revalidate`) when `isLoggedIn` or the platform permissions change. No user id in the key: another user's session reaches a tab only through a reload. The tenants portal rebuilds its router per organization instead. The root route's `errorElement` is `RouteError` with Retry (rework steps 11 and 14, 2026-12-05).
+- Organization roles and staff (user, 2026-12-20; on `feat/organization-staff`, uncommitted at capture): Roles and Staff cards on the organization page and tabs in its slide-over, gated by `organizations.staff` for changes; the permission editor moved to `src/components` so platform and organization roles share it. See [[../sources/foundry-admin-organization-roles-and-staff|Foundry Admin Organization Roles And Staff]].
 
 ## Verification Expectations
 
