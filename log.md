@@ -11090,3 +11090,23 @@ Files touched:
 Key result:
 
 - Agents build barcode scanning to the agreed rules (match order, one unit per barcode, Add product for unknown codes, search-box scanning elsewhere) on `feature/barcode-scanning` branches cut from develop, not on `feature/hrm`.
+
+## [2026-12-20] update | Imperium Scheduled Billing, Notifications And Support Decisions
+
+What changed:
+
+- Preserved the user's four design answers (hourly in-process billing check, a Billing settings switch that bills the previous month from the 1st, an in-app notification feed plus email, threaded support tickets) with the options as offered, added them to the revision Source Record, and recorded the decision on the backend, tenants portal and customer portal project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-20-billing-notifications-support-decisions.md`
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build scheduled storage billing, portal notifications and support to these choices without asking again.

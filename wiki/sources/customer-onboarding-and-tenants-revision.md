@@ -2,12 +2,13 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-18
+updated: 2026-12-20
 tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
   - ../../raw/sources/2026-12-17-onboarding-revision-decisions.md
   - ../../raw/sources/2026-12-18-shipping-and-tracking-decisions.md
+  - ../../raw/sources/2026-12-20-billing-notifications-support-decisions.md
 confidence: high
 ---
 
@@ -18,6 +19,7 @@ confidence: high
 - Raw file: [2026-12-17-customer-onboarding-and-tenants-revision.md](../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md)
 - Raw file: [2026-12-17-onboarding-revision-decisions.md](../../raw/sources/2026-12-17-onboarding-revision-decisions.md)
 - Raw file: [2026-12-18-shipping-and-tracking-decisions.md](../../raw/sources/2026-12-18-shipping-and-tracking-decisions.md)
+- Raw file: [2026-12-20-billing-notifications-support-decisions.md](../../raw/sources/2026-12-20-billing-notifications-support-decisions.md)
 - Date: 2026-12-17
 - Author: User (correction after the P1 build report), with the agent's read-only findings the same day
 - Ingested: 2026-12-17
@@ -44,6 +46,13 @@ confidence: high
 - Deliveries are called Shipments in the tenants portal and the customer portal.
 - A shipper's or receiver's address may be in any country.
 - Foundry's random tracking reference stays, with no prefix; the reference site's sequential digits are not copied.
+
+## Decisions (User, 2026-12-20: Scheduled Billing, Notifications, Support)
+
+- Scheduled storage billing runs inside the backend: an hourly check bills every opted-in organization whose last month has ended in its time zone and is not yet billed, catching up after restarts; no DigitalOcean job or external cron. It relies on `runStorageBilling` being idempotent per customer and month.
+- Each organization opts in with a "Bill storage automatically" switch in the tenants portal's Billing settings; it bills the previous month from the 1st. The manual Bill storage stays.
+- Customer portal notifications are an in-app feed with read and unread plus email for the important events (invoice issued or overdue, shipment status change, identity decision, appointment confirmed or cancelled, order price confirmed, support reply).
+- Support is threaded tickets: the customer opens one with a subject and a message, staff reply from a Support inbox in the tenants portal, both sides see the thread, and a ticket is open, answered or closed. No attachments in this round.
 
 ## Useful Details
 
