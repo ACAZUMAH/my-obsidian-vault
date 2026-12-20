@@ -5,6 +5,7 @@ created: 2026-12-01
 updated: 2026-12-20
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
+  - ../sources/imperium-react-email-status-notifications-correction.md
   - ../sources/customer-onboarding-and-tenants-revision.md
   - ../sources/imperium-vault-guard-platform-brief.md
   - ../sources/imperium-website-redesign-directive.md
@@ -80,6 +81,8 @@ Sequencing (user, 2026-12-12): the rebuild starts after everything on the [[foun
 - Holdings, orders and billing built (R4, 2026-12-19, on `feat/rebuild`; the whole rebuild committed and pushed there as `e8a1eb0` on the user's word, not merged), with every screen rebuilt as the dashboard app: the Overview's four stat tiles and its attention, activity and shipments panels; Holdings as tiles or a table; Orders with each order's progress; Billing with the balance due, what is overdue and what was paid this year; an invoice that prints on A4; and Request to buy, for verified identities only. A screenshot run at desktop and phone widths led to four fixes. On one column, "Needs your attention" follows the stat tiles (the column `display: contents`, then `order`). A flush panel clips its lit row to its corners. A ledger row keeps its reference on one line on a phone. Date ranges read "1 to 30 November 2026". 29 test files and 132 tests pass.
 - Shell corrections (user, 2026-12-19: "the body should be at the center, and the sidebar footer is design is wrong and not nice"). On a wide screen the page body and the footer centre in the space beside the sidebar once wider than `--content-width`, rather than sitting left with a wide gap on the right. The sidebar's account is one compact row (initials, name, email, a selector icon) opening a menu upwards with Your details and Sign out (`AccountMenu`, after refs 2 and 3's account block), replacing the stacked details link and full-width Sign out button. 30 test files and 135 tests pass.
 - Scheduled billing, notifications and support (user, 2026-12-20; not built at capture): monthly storage billing runs from an hourly in-process check for organizations that switch on "Bill storage automatically" in Billing settings, billing the previous month from the 1st in the organization's time zone (manual Bill storage stays); the customer portal gets an in-app notification feed with read and unread plus email for important events; support is threaded tickets the customer opens and staff answer from a tenants Support inbox (open, answered, closed; no attachments). See [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Portal Revision]].
+
+- Notifications page (2026-12-20, uncommitted at capture): `/notifications` lists the customer's notices newest first, all or unread, twenty a page; opening one marks it read on the way to its page; Mark all as read; the sidebar's Notifications entry shows the unread count and the phone bar has a bell. Built after the user said the feature was not visible. Source: [[../sources/imperium-react-email-status-notifications-correction|Imperium React Email, Status Notifications And Business Removal]].
 
 ## Verification Expectations
 

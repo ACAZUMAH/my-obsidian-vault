@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-15
+updated: 2026-12-20
 tags: [software-development, operating-manual, project-conventions]
 sources:
   - ../sources/design-skills-install.md
@@ -192,6 +192,7 @@ This page centralizes durable development preferences and project conventions th
 - Do not restore fake schema fields, resolvers, permissions, or hardcoded data merely to satisfy stale tests. Remove the unsupported contract and update consumers, Shield rules, generated artifacts, and tests honestly.
 - Separate domain concerns into owned folders, interfaces, models, services, and tests. Do not centralize a feature in one file or import a convenient helper from an unrelated business domain.
 - Reuse established domain infrastructure—such as agent workflows, email templates, and generated GraphQL contracts—before creating parallel mechanisms.
+- Transactional email in the user's Node/TypeScript backends is React Email (`@react-email/components` components with a shared layout, rendered to HTML with a plain-text part), as in compFlow and Bora; check the user's other backends before writing email HTML by hand (user correction 2026-12-20, [[../sources/imperium-react-email-status-notifications-correction|source]]).
 - Write a repeated operation once and import it everywhere. When the same model write, query options, or projection appears in several services, extract one shared function instead of copying it. Keep transactional and non-transactional variants separate, with the session as a required parameter on the transactional one (for example Bora's `updateUserInSession` and `updateUser`). User corrections, 2026-10-16. See [[../sources/bora-single-user-update-path|Bora User-Update Paths]].
 - Search for existing catalogs and relationship services before adding a new model. Reuse first-class records and dedicated add/remove operations rather than creating parallel taxonomies or link tables.
 - Give materially different domain transitions their own services, mutations, permissions, and tests. Do not overload publish, update, or another nearby action to implement activate, deactivate, archive, or status progression.

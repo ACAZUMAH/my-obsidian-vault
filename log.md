@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-20] ingest | Imperium React Email, Status Notifications And Business Removal
+
+What changed:
+
+- Recorded the user's correction that backend emails use React Email like their other backends, the directive that every shipment status update emails the customer, the visible portal notifications feed, and the website's business service removal.
+
+Files touched:
+
+- `raw/sources/2026-12-20-imperium-react-email-status-notifications-business-removal.md`
+- `wiki/sources/imperium-react-email-status-notifications-correction.md`
+- `wiki/projects/foundry-backend.md`, `wiki/projects/imperium-customer-portal.md`, `wiki/projects/imperium-vault-guard.md`
+- `wiki/syntheses/software-development-operating-manual.md`, `index.md`
+
+Key result:
+
+- The backend page no longer says templates are plain TypeScript; the manual carries the React Email rule for the user's Node backends.
+
+Follow-ups:
+
+- Update the project pages when the work is committed; scheduled billing and support tickets remain.
+
 ## [2026-12-19] update | Imperium Customer Portal Staging Removed
 
 What changed:
