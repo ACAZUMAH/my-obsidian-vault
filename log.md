@@ -11131,3 +11131,23 @@ Files touched:
 Key result:
 
 - Agents build scheduled storage billing, portal notifications and support to these choices without asking again.
+
+## [2026-12-20] update | Scheduled Storage Billing Build Correction
+
+What changed:
+
+- Preserved the user's correction that an approved part of a request was left unbuilt, added it to the whole-scope rule in the personal operating manual, and recorded scheduled storage billing as built on the backend and tenants portal project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-20-scheduled-storage-billing-build-correction.md`
+- `wiki/sources/scheduled-storage-billing-build-correction.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/syntheses/personal-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build every part of a request whose design the user answered, in one run.
