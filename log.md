@@ -11171,3 +11171,21 @@ Files touched:
 Key result:
 
 - Agents give a tenant its own look through organization data, never by naming it in Foundry's shared code.
+
+## [2026-12-20] update | Imperium Website Sign In New Tab And Track Your Shipment
+
+What changed:
+
+- Preserved the user's directives that website Sign in opens a new tab and that the tracking page should show under the site in Google; recorded what sitelinks allow, the crawler-shell finding and the rename on the Imperium project page.
+
+Files touched:
+
+- `raw/sources/2026-12-20-imperium-website-sign-in-new-tab-and-track-your-shipment.md`
+- `wiki/sources/imperium-website-sign-in-new-tab-and-track-your-shipment.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents answer sitelink requests with candidate signals (names, links, crawlability), never a promise that a sitelink will appear.
