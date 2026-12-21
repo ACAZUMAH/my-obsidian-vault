@@ -16,6 +16,7 @@ sources:
   - ../sources/call-center-wider-search-hook-and-action-correction.md
   - ../sources/ceqa-react-hook-form-migration.md
   - ../sources/call-center-agent-dashboard-contract.md
+  - ../sources/call-center-order-notes-integration.md
 confidence: high
 ---
 
@@ -67,6 +68,7 @@ Give call-center agents a resilient assisted-ordering surface that integrates ca
 - `src/customers`, `src/customer`: phone-driven customer search and standalone customer details respectively. Each owns its screen, components, query hooks, interfaces and styles; shared private-request lifecycle primitives live under `src/hooks`.
 - `src/dashboard`: the signed-in agent's own live sales page: a greeting header with the period buttons, then a bento grid of the six cards the user chose (net sales, total orders and average order with sparklines and change chips; payment method, sales by branch, delivery vs pickup) and, across the bottom row, the this-period-vs-last area chart. Helpers, interfaces, one-operation hooks, a CSS module and presentation components live in their own folders. Mantine BarChart lessons are in [[../sources/call-center-agent-dashboard-contract|Call Center Agent Dashboard Contract]].
 - `src/chat`: call-centre support-chat queue, conversation UI, staff notifications, attachments, order links, GraphQL request hooks, access helpers, and focused tests. The feature root orchestrates hooks while typed presentation components live under `components`.
+- `src/orderNotes`: order notes between the call centre and the branch: the `OrderNotes` panel mounted on both order screens, the `OrderNotesInbox` header menu (unread branch replies plus the brand-wide live feed that patches list badges), `OrderNoteSummaryBadge` used by `src/orders` rows and mobile cards, one-operation hooks, pure helpers, constants, interfaces and tests. See [[../sources/call-center-order-notes-integration|Call Center Order Notes Integration]].
 - `src/notifications/firebaseMessaging.ts` and `public/firebase-messaging-sw.js`: optional browser FCM registration and background push routing; sign-in remains usable when messaging is unconfigured or denied.
 - `src/router`, `src/layouts`: route protection and authenticated/order layouts.
 - `src/interfaces/graphql`: generated GraphQL contracts; generated files are evidence only, not manually edited knowledge sources.
@@ -103,6 +105,8 @@ Give call-center agents a resilient assisted-ordering surface that integrates ca
 - `getChatConversation` is most-recent-first. Normalize it to chronological display, deduplicate live messages, and render `role: "event"` as centered state text rather than a participant bubble.
 - Queue assignment is sufficient to reply, but an unassigned pool item must be claimed first. Display `originKind`, branch/order context, and `rotationCount` because they explain escalation origin and urgency.
 - Upload chat files to `/chat-attachment` before sending their attachment IDs through `replyToChat`. Preserve uploaded IDs across a failed send; allow attachment-only messages; enforce JPEG/PNG/WebP/PDF, 10 MB per file, and five files per message before upload; reject HEIC/HEIF with conversion guidance.
+- The graphql-ws client sends `Authorization: Bearer <token>` in `connectionParams`, read from the store at every (re)connect, and `SubscriptionProvider` calls `terminate()` when the token or active tenant changes so live subscriptions resubscribe on a correctly scoped socket. Staging authorizes `orderNoteAdded` per field and answers `Invalid credentials` without a token, while token-less chat/payment subscriptions keep working.
+- Order notes: `markOrderNotesRead` marks replies read for the whole call-centre side, so call it only while the notes are on a visible screen and once per new set of unread replies. Patch live `noteSummary` changes into cached order-list pages by order id rather than refetching every loaded page; refresh the unread inbox only for `NEW` from `BRANCH` or `READ` by `CALL_CENTRE`. Order-note bell and push clicks route by `orderType` (`CALL_CENTER_ORDER` → `/orders/callcenter/:id`, `CUSTOMER_ORDER` → `/orders/app/:id`).
 - Agent login supplies the browser FCM token as `aDeviceToken` when Firebase public configuration and permission are available. Logout sends the stored token before clearing it. Push configuration is optional and must never block the in-app polled queue or notification center.
 - Checkout idempotency is tied to a stable fingerprint of branch, cart, form values, and gift recipients.
 - Reuse the same key for retries/double-clicks of the same payload; rotate it when relevant input changes or a checkout finishes.
@@ -178,6 +182,7 @@ Give call-center agents a resilient assisted-ordering surface that integrates ca
 - Validate maintained chat/login/logout GraphQL operation documents against the current staging schema before relying on generated-type presence alone. Verify pool/mine separation, claim-gated reply, assigned reply, chronological event rendering, notification deep links/read state, attach/detach order, close confirmation, attachment-only send, failed-send retention, queue polling, and live-message subscription.
 - Verify chat controls with backend-denied access messages and cross-brand/non-support conversations; never assume disabled UI replaces authorization. Exercise `/chats` and `/chats/:conversationId` with a mock or safe agent session and inspect the browser console for JavaScript failures.
 - Verify the dashboard with a signed-in agent session: every totals variable carries `callCenterAgentId`, sales fields carry no `status` while count fields carry the five sales statuses, figures match the agent's own sales orders, Year/Week/Today/Custom windows, the Live/Updated label advancing on its own, and the bento layout at 1440, 1024 and 375 wide in both themes. On the Orders tab, "Taken by: Me" must return only the signed-in agent's orders.
+- Verify order notes against a mock built from the staging introspection schema (it validates every operation document and can fire branch replies and reads): list badges, inbox → order, automatic mark-read only while visible, send with server refusal, live read receipts, live replies on an open screen, live badges without list refetch, bell routing, both order types, and dark/mobile layouts.
 - Run focused checkout idempotency, gift-recipient, availability, exact-location, and address-reset tests.
 - Run `yarn build` and `yarn test --run`; distinguish assertion passes from unhandled-error exit failures.
 - Verify duplicate clicks, retry after transient failure, changed payload, successful completion, and mobile-payment confirmation.
@@ -201,6 +206,7 @@ Give call-center agents a resilient assisted-ordering surface that integrates ca
 - [[../sources/ceqa-react-hook-form-migration|C.E.Q.A React Hook Form Migration]]: user migration decision and structure correction; commit `310dbac` on `feature/react-hook-form`, stacked on `c780f8c`; RHF behaviour checks and live checkout verification.
 - [[../sources/call-center-customer-detail-navigation-correction|Call Center Customer Detail Navigation Correction]]: direct acceptance of styling and rejection of inline profile navigation, with current route/folder ownership and theme-contrast verification.
 
+- [[../sources/call-center-order-notes-integration|Call Center Order Notes Integration]]: backend integration guide (in-repo `docs/ORDER_NOTES_CALL_CENTER_GUIDE.md`), staging schema introspection and WebSocket probes, and the 2026-12-21 build verified against a schema-backed mock; uncommitted on `feature/orders-infinite-scroll`.
 - [[../sources/call-center-agent-dashboard-contract|Call Center Agent Dashboard Contract]]: user and manager request for per-agent live fulfilled sales; read-only agent-token probes of totals, reports and chat queue; dashboard verified in the browser 2026-11-27, uncommitted on `feature/orders-infinite-scroll`.
 
 - Current repository: `/Users/acazumah/Documents/C.E.Q.A/call-center-web-app`, branch `develop`, base commit `6a9cff6b681f`; the multi-brand integration remained uncommitted at verification.

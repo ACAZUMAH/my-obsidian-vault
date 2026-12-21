@@ -2,6 +2,28 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-21] ingest | Call Center Order Notes Integration
+
+What changed:
+
+- Recorded the call-centre order-notes contract, the staging finding that `orderNoteAdded` needs the token in graphql-ws `connectionParams`, and the conventions for marking replies read, patching list badges, and routing order-note notifications.
+
+Files touched:
+
+- `raw/sources/2026-12-21-call-center-order-notes-integration.md`
+- `wiki/sources/call-center-order-notes-integration.md`
+- `wiki/projects/call-center-web-app.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Call Center Web App gains `src/orderNotes` ownership, the WebSocket authentication rule, and a schema-backed mock verification path.
+
+Follow-ups:
+
+- Confirm whether the server binds brand scope at connect; decide whether `ORDER_NOTE_UNREAD` deserves an in-app toast.
+
 ## [2026-12-20] ingest | Imperium React Email, Status Notifications And Business Removal
 
 What changed:
