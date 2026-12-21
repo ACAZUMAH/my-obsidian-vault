@@ -11304,3 +11304,18 @@ Files touched:
 Key result:
 
 - Tracking works on the live origin once deployed; only the request forms wait on the privacy notice.
+
+## [2026-12-21] update | Imperium Website Sends With No Approval Gate
+
+What changed:
+
+- The Imperium Vault Guard project page now records the user's decision to remove every send gate from the website ("don't fucking be putting any gates on them"): the request forms and the tracking lookup send whenever the API is set, replacing the earlier entry that freed only tracking.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Once deployed, the live site's forms and tracking reach the API.
