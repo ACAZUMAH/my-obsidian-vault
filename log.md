@@ -11319,3 +11319,18 @@ Files touched:
 Key result:
 
 - Once deployed, the live site's forms and tracking reach the API.
+
+## [2026-12-21] update | No Release Gates
+
+What changed:
+
+- The Software Development Operating Manual's Change Control adds the user's rule that what is pushed is live: no code switches, approval constants or launch flags that must be flipped later; validation, permissions and missing required configuration are not gates.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Agents ship built features enabled and raise prerequisites in words instead of hiding features behind switches.
