@@ -11266,3 +11266,26 @@ Key result:
 Follow-ups:
 
 - The user decides which definition the dashboard uses; probe the live totals queries with and without `status` first.
+
+## [2026-12-21] update | Call Center Sales Status Default Verified; Dashboard Switched
+
+What changed:
+
+- Preserved a live, read-only probe of the totals API. With no `status`, sales totals and the per-branch list return exactly the `ACCEPTED`-to-`COMPLETED` set, while the order count returns every status.
+- Resolved the sales-status open question on the agent dashboard Source Record and added the API-default contract. Updated the Call Center Web App convention and verification lines and both index entries.
+
+Files touched:
+
+- `raw/sources/2026-12-21-call-center-sales-status-api-check.md`
+- `wiki/sources/call-center-agent-dashboard-contract.md`
+- `wiki/projects/call-center-web-app.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents count a sale from `ACCEPTED` on. They send no `status` for sales totals and lists, but always send the five sales statuses for order counts, which have no default.
+
+Follow-ups:
+
+- Commit on the user's word. Ask the backend to give the order count the same sales default.
