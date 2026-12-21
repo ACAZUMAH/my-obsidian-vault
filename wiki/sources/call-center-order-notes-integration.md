@@ -22,7 +22,7 @@ confidence: high
 
 - Order notes are a short, two-sided channel between the call centre (`CALL_CENTRE`: agents, brand admins, super admins) and the branch (`BRANCH`: sales persons). Each side reads the other side's notes; every call names the order by `orderType` plus `orderId`.
 - The staging API authorizes `orderNoteAdded` per subscription field: without a token in graphql-ws `connectionParams` it acks the connection but answers `Invalid credentials`. The call-centre app's WebSocket client must therefore send `Authorization: Bearer <token>`, read at connect time, and reconnect on login or brand switch.
-- Agents see notes in a panel on both order screens, badges from `noteSummary` on both order lists and mobile cards, a header inbox of unread branch replies, and order-note bell/push clicks that open the order.
+- Agents see notes in a panel on both order screens, badges from `noteSummary` on both order lists and mobile cards, unread branch replies inside the header notifications bell, and order-note bell/push clicks that open the order. The first build gave replies their own header icon; the user rejected that on 2026-12-21: "everything should go into the notifications menu, so remove the chat and the cart menus away".
 - Branch replies are marked read only while the notes are on a visible screen, because `markOrderNotesRead` marks them read for the whole call-centre side and the branch sees "Read by".
 
 ## Useful Details

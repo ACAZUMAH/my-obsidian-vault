@@ -2,6 +2,26 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-21] maintenance | Call Center Header Has One Notifications Menu
+
+What changed:
+
+- Recorded the user's correction that all alerts, including branch replies, belong in the header bell, with no separate chat or cart icons.
+
+Files touched:
+
+- `wiki/projects/call-center-web-app.md`
+- `wiki/sources/call-center-order-notes-integration.md`
+- `log.md`
+
+Key result:
+
+- New alert types extend `StaffNotificationsMenu` instead of adding header icons.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-21] ingest | Call Center Order Notes Integration
 
 What changed:
