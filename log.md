@@ -11226,3 +11226,22 @@ Files touched:
 Key result:
 
 - Agents build Foundry admin record views as full pages, never slide-overs.
+
+## [2026-12-21] update | Foundry Admin Organization Page Tabs
+
+What changed:
+
+- Preserved the user's correction that the Foundry admin organization page shows its sections in tabs instead of all at once.
+
+Files touched:
+
+- `raw/sources/2026-12-21-foundry-admin-organization-page-tabs.md`
+- `wiki/sources/foundry-admin-no-slide-overs.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents lay out the organization page as tabs (Overview, Apps, Roles, Staff), one on screen at a time.
+

@@ -91,6 +91,7 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into 
   - a footer with rows per page, the range and page numbers.
   Only controls the API supports appear. Rows open the record's full page for all three registers (slide-overs removed 2026-12-20, below).
 - **No slide-overs (user correction, 2026-12-20: "remove the drawers away make them a full view page").** Every record opens on its own page; the row menu's edit items open the page on that editor, and the back link returns to the register as it was left. Supersedes the slide-over choice below. See [[../sources/foundry-admin-no-slide-overs|Foundry Admin No Slide-Overs]].
+- **Organization page in tabs (user correction, 2026-12-21: "the org view put them in tabs I don't like how everything is displayed out like that").** Overview (facts, Settings, Status), Apps, Roles and Staff are underline tabs, one on screen at a time, the tab in the URL. User and role pages keep their cards.
 - **Slide-overs, toasts and titles (user choices, 2026-12-02; slide-overs superseded 2026-12-20).**
   - Every record slide-over (organizations, users, roles) uses underline tabs, one section at a time, with its actions pinned in a footer. Stacked cards are not used in the drawer.
   - Toasts sit bottom-right, clear of the drawer's header buttons.
