@@ -11208,3 +11208,21 @@ Files touched:
 Key result:
 
 - Agents give an organization's staff access from Foundry admin with roles made for that organization, behind the separate `organizations.staff` key.
+
+## [2026-12-21] update | Foundry Admin No Slide-Overs
+
+What changed:
+
+- Preserved the user's correction that Foundry admin opens records on full pages instead of slide-over drawers, and marked the 2026-12-02 slide-over choice as superseded.
+
+Files touched:
+
+- `raw/sources/2026-12-20-foundry-admin-no-slide-overs.md`
+- `wiki/sources/foundry-admin-no-slide-overs.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents build Foundry admin record views as full pages, never slide-overs.

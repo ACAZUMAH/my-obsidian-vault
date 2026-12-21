@@ -2,12 +2,13 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-13
+updated: 2026-12-21
 tags: [project, foundry, admin-portal, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
   - ../sources/foundry-admin-and-tenants-portal-directive.md
   - ../sources/foundry-hosting-storage-company-info.md
+  - ../sources/foundry-admin-no-slide-overs.md
 confidence: medium
 ---
 
@@ -88,8 +89,9 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into 
   - a breadcrumb, then the title with a count chip of the whole register, a one-line description and the primary action;
   - a bordered table card with status tabs and counts plus search inside it, a tinted header band, 56px rows, monogram tiles or initials, and soft status pills;
   - a footer with rows per page, the range and page numbers.
-  Only controls the API supports appear. Rows open a slide-over (`?selected=`) for all three registers.
-- **Slide-overs, toasts and titles (user choices, 2026-12-02).**
+  Only controls the API supports appear. Rows open the record's full page for all three registers (slide-overs removed 2026-12-20, below).
+- **No slide-overs (user correction, 2026-12-20: "remove the drawers away make them a full view page").** Every record opens on its own page; the row menu's edit items open the page on that editor, and the back link returns to the register as it was left. Supersedes the slide-over choice below. See [[../sources/foundry-admin-no-slide-overs|Foundry Admin No Slide-Overs]].
+- **Slide-overs, toasts and titles (user choices, 2026-12-02; slide-overs superseded 2026-12-20).**
   - Every record slide-over (organizations, users, roles) uses underline tabs, one section at a time, with its actions pinned in a footer. Stacked cards are not used in the drawer.
   - Toasts sit bottom-right, clear of the drawer's header buttons.
   - Page titles are 24px, as in the approved mock.
@@ -106,7 +108,7 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into 
 
 - Built and reviewed by multi-agent workflows on 2026-12-01 and 2026-12-02: build, a two-lens review, fixes, a parity pass against the tenants portal, then two targeted fix rounds. Each round was verified independently, with mutation checks.
 - One router for the app's life; its loaders run again (`revalidate`) when `isLoggedIn` or the platform permissions change. No user id in the key: another user's session reaches a tab only through a reload. The tenants portal rebuilds its router per organization instead. The root route's `errorElement` is `RouteError` with Retry (rework steps 11 and 14, 2026-12-05).
-- Organization roles and staff (user, 2026-12-20; on `feat/organization-staff`, uncommitted at capture): Roles and Staff cards on the organization page and tabs in its slide-over, gated by `organizations.staff` for changes; the permission editor moved to `src/components` so platform and organization roles share it. See [[../sources/foundry-admin-organization-roles-and-staff|Foundry Admin Organization Roles And Staff]].
+- Organization roles and staff (user, 2026-12-20; on `feat/organization-staff`, uncommitted at capture): Roles and Staff cards on the organization page, gated by `organizations.staff` for changes; the permission editor moved to `src/components` so platform and organization roles share it. See [[../sources/foundry-admin-organization-roles-and-staff|Foundry Admin Organization Roles And Staff]].
 
 ## Verification Expectations
 
