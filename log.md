@@ -11289,3 +11289,18 @@ Key result:
 Follow-ups:
 
 - Commit on the user's word. Ask the backend to give the order count the same sales default.
+
+## [2026-12-21] update | Imperium Tracking Sends Without The Forms' Approval
+
+What changed:
+
+- The Imperium Vault Guard project page records why the live site's tracking sent nothing (it shared the request forms' privacy gate) and the fix after the user's "why the fuck can't I track on the marketing site?": the lookup sends whenever the API is set.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Tracking works on the live origin once deployed; only the request forms wait on the privacy notice.
