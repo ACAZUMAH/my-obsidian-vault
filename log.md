@@ -11245,3 +11245,24 @@ Key result:
 
 - Agents lay out the organization page as tabs (Overview, Apps, Roles, Staff), one on screen at a time.
 
+## [2026-12-21] update | Call Center Sales Status Definition Reported
+
+What changed:
+
+- Preserved a teammate's 2026-12-19 statement, verbatim with the name removed: sales are `ACCEPTED`, `READY`, `DELIVERING`, `DELIVERED` and `COMPLETED`, and the totals API applies that by default when no `status` is passed.
+- Added it as an open question on the agent dashboard Source Record and flagged it in the Call Center Web App convention line. It is unverified and not adopted.
+
+Files touched:
+
+- `raw/sources/2026-12-19-call-center-sales-status-definition.md`
+- `wiki/sources/call-center-agent-dashboard-contract.md`
+- `wiki/projects/call-center-web-app.md`
+- `log.md`
+
+Key result:
+
+- Agents know the sales-status definition is disputed (fulfilled only vs accepted onward) and verify the API default before changing the dashboard.
+
+Follow-ups:
+
+- The user decides which definition the dashboard uses; probe the live totals queries with and without `status` first.
