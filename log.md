@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-22] maintenance | Profile Picture On A Holding's Page
+
+What changed:
+
+- Recorded the user's decision that a holding's page in the customer portal shows the account holder's profile picture, square, with their details.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
+Key result:
+
+- The picture is square on a holding's page and a circle everywhere else.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-21] maintenance | Call Center Header Has One Notifications Menu
 
 What changed:
