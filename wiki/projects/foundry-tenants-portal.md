@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-20
+updated: 2026-12-22
 tags: [project, foundry, tenants-portal, multi-tenant, react, vite]
 sources:
   - ../sources/customer-onboarding-and-tenants-revision.md
@@ -106,6 +106,7 @@ CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #2 and into 
 - Scheduled billing, notifications and support (user, 2026-12-20; not built at capture): monthly storage billing runs from an hourly in-process check for organizations that switch on "Bill storage automatically" in Billing settings, billing the previous month from the 1st in the organization's time zone (manual Bill storage stays); the customer portal gets an in-app notification feed with read and unread plus email for important events; support is threaded tickets the customer opens and staff answer from a tenants Support inbox (open, answered, closed; no attachments). See [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Portal Revision]].
 - Bill storage automatically built (2026-12-20, `feat/scheduled-storage-billing` from develop, uncommitted at capture): a switch in the Overview's Billing settings editor, controlled with `useController` because Mantine's `Switch` keeps its own checked state, and a Storage billing line on the card (by hand, or automatic with the last month billed); `formatMonth` moved to `src/helpers`. 193 test files and 1,578 tests pass, the build passes, and the editor was viewed on the user's running portal without saving. See [[../sources/scheduled-storage-billing-build-correction|the build correction]].
 - Email brand card (user, 2026-12-20; `feat/organization-email-brand` from develop, uncommitted at capture): the Overview's Email brand card (organization.update to edit) sets the header, header text, accent and background colours of the organization's emails with Mantine `ColorInput`s held by `useController`, sent whole as `emailBrand` (blank colours standard, all blank `null`). See [[../sources/imperium-email-colours-per-organization-brand|the email colours decision]].
+- Printed invoice (user, 2026-12-22: “the receipts are still wrong … including the company logo and name nicely”; on `feat/weight-units`, uncommitted at capture): one A4 document with the organization's logo beside its name and address, Bill to beside the issue and due dates, what is due, the lines, the payments received and how to pay; VAT appears only when a line carries it. The customer portal prints the same document; change both together. New invoice has an Issue date, and an invoice's page has Change issue date.
 
 ## Verification Expectations
 

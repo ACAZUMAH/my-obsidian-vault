@@ -11393,3 +11393,20 @@ Files touched:
 Key result:
 
 - Agents keep the postcode check as tracking's only guard and never put placeholder art on a holding.
+
+## [2026-12-22] update | Invoice Issue Date, VAT And Printed Invoice
+
+What changed:
+
+- The Foundry Backend, Tenants Portal and Imperium Customer Portal pages record the user's decisions on invoices: the issue date is separate from the created date and can be edited, an invoice made without VAT never mentions VAT, and both apps print one document with the company's logo and name.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
+Key result:
+
+- Agents change both printed invoices together and never print a web page's cards as a receipt.
