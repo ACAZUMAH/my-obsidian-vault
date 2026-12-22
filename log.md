@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-22] update | Staff KYC And Editable Tracking Numbers
+
+What changed:
+
+- Recorded the user's decisions that staff can fill in, submit and edit a customer's whole KYC, and that a shipment's tracking number is editable until it moves on from Shipping initiated.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
+Key result:
+
+- KYC completeness is one rule for the customer and staff, and an old tracking number is never reused.
+
 ## [2026-12-22] update | Foundry Support Tickets
 
 What changed:

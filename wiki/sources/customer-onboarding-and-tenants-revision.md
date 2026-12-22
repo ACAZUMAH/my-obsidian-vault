@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-20
+updated: 2026-12-22
 tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
@@ -45,7 +45,7 @@ confidence: high
 - Public tracking keeps the reference plus the postcode and shows only the status, places at city level, the expected delivery date and the timeline; never the parties' names, addresses, phones or emails, the contents, weight, freight or payment, since for valuables those mark a target.
 - Deliveries are called Shipments in the tenants portal and the customer portal.
 - A shipper's or receiver's address may be in any country.
-- Foundry's random tracking reference stays, with no prefix; the reference site's sequential digits are not copied.
+- Foundry's random tracking reference stays, with no prefix; the reference site's sequential digits are not copied. Amended 2026-12-22: it is what a booking starts with, and staff may change it (below).
 
 ## Decisions (User, 2026-12-20: Scheduled Billing, Notifications, Support)
 
@@ -53,6 +53,11 @@ confidence: high
 - Each organization opts in with a "Bill storage automatically" switch in the tenants portal's Billing settings; it bills the previous month from the 1st. The manual Bill storage stays.
 - Customer portal notifications are an in-app feed with read and unread plus email for the important events (invoice issued or overdue, shipment status change, identity decision, appointment confirmed or cancelled, order price confirmed, support reply).
 - Support is threaded tickets: the customer opens one with a subject and a message, staff reply from a Support inbox in the tenants portal, both sides see the thread, and a ticket is open, answered or closed. No attachments in this round.
+
+## Decisions (User, 2026-12-22: Staff KYC, Tracking Numbers)
+
+- Staff can create a customer with the whole KYC, profile picture included, and edit all of it afterwards; it is not only for the customer's own onboarding.
+- A generated tracking number is editable until the shipment moves from Shipping initiated to any other status, then it is fixed. Earlier numbers keep finding the shipment (agent's design, so a number already given out still works).
 
 ## Useful Details
 
