@@ -2,6 +2,23 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-22] update | Foundry Support Tickets
+
+What changed:
+
+- The Foundry Backend, Tenants Portal and Imperium Customer Portal pages record how support tickets were built: who a message leaves waiting, what notices never repeat, live updates over GraphQL subscriptions, and the one-process limit of the in-memory PubSub.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
+Key result:
+
+- Agents keep live updates on subscriptions, check a subscription's caller before the stream opens, and never show customers a staff member's name.
+
 ## [2026-12-22] maintenance | Vault Number And Date Of Deposit
 
 What changed:
