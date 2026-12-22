@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-16
+updated: 2026-12-22
 tags: [project, bora-capital, backend, graphql, fintech]
 sources:
   - ../sources/kusantec-bora-project-knowledge-harvest-batch-1.md
@@ -200,7 +200,7 @@ The inspected branch was `feature/updates` at base commit `49fe85765b8c` with su
 - Mobile-money wallets use `createMobileMoneyWallet`: normalize the Ghana number, create an inactive pending wallet, send an SMS challenge bound to that wallet resource, and activate only after challenge verification. Bank wallets continue to use insert-based `createWallet` and may coexist.
 - Send every new notification through `notifyUsers`: it writes the inbox item and one delivery row per channel in one transaction, and the cron worker delivers them with leases, retries, and SMS pacing. Do not call Expo, Resend, Nalo, or Hubtel inline for new notification types.
 - Staff-facing notifications are admin-portal inbox items only (`channels: []`); ask before adding email, push, or SMS for staff.
-- Signup welcome, KYC approval, deposit, and withdrawal events keep their own templated email, SMS, and push and add an inbox-only item through `addCustomerInboxNotification`, keyed by the event. A customer-app sign-in sends a `NEW_SIGNIN` security alert ("New sign-in to your account") to the account's other signed-in phones, replacing the welcome-back push; it stays out of the inbox, and admin-portal sign-ins send no push.
+- The signup welcome goes by templated email and push, never by SMS (owner instruction, 2026-12-22; [raw evidence](../../raw/sources/2026-12-22-bora-welcome-no-sms.md)). KYC approval goes by push only, and deposit and withdrawal events by templated email, SMS, and push. Each adds an inbox-only item through `addCustomerInboxNotification`, keyed by the event. A customer-app sign-in sends a `NEW_SIGNIN` security alert ("New sign-in to your account") to the account's other signed-in phones, replacing the welcome-back push; it stays out of the inbox, and admin-portal sign-ins send no push.
 - Push registrations are per install, never per user (2026-10-21): one `PushDevice` row per install with a unique token and installation id, bound to the signed-in user and session. Session revocation deletes the matching devices, and every send uses only devices whose session is active, unexpired, and owned by the same user. Registration needs the customer-app client, a session-bound token, `installationId`, `buildType`, and `appId`; production accepts only the store build. Any push Expo refuses is retried; only `DeviceNotRegistered` deletes a device. Push tokens are credentials and never reach logs. See [[../sources/bora-push-device-binding|Bora Push Notifications Bound To Device And Session]].
 - Marketing: customers are never asked for consent, receive marketing by default, and may switch off push, email, or SMS. In-app inbox items and banners are never gated. Transactional notifications ignore preferences; marketing deliveries re-check consent at send time.
 - Nalo is the SMS provider and Hubtel stays switchable (2026-10-21): SMS goes through Nalo (`NALO_API_KEY`, sender `Boradvisors`) unless `SMS_PROVIDER` is exactly `hubtel`. Any provider failure is retried, as with Hubtel. See [[../sources/bora-notifications-marketing|Bora Notifications, Campaigns, And Banners]].

@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-09-30
-updated: 2026-10-21
+updated: 2026-12-22
 tags: [bora-capital, backend, notifications, marketing, campaigns, uploads]
 sources:
   - ../../raw/sources/2026-09-30-bora-notifications-campaigns-banners.md
@@ -13,6 +13,7 @@ sources:
   - ../../raw/sources/2026-10-21-bora-nalo-sms-provider.md
   - ../../raw/sources/2026-10-21-bora-nalo-sms-simplification.md
   - ../../raw/sources/2026-10-21-bora-nalo-msisdn-plus.md
+  - ../../raw/sources/2026-12-22-bora-welcome-no-sms.md
 confidence: high
 ---
 
@@ -28,6 +29,7 @@ confidence: high
 - Follow-up raw file: [2026-10-21-bora-nalo-sms-provider.md](../../raw/sources/2026-10-21-bora-nalo-sms-provider.md)
 - Follow-up raw file: [2026-10-21-bora-nalo-sms-simplification.md](../../raw/sources/2026-10-21-bora-nalo-sms-simplification.md)
 - Follow-up raw file: [2026-10-21-bora-nalo-msisdn-plus.md](../../raw/sources/2026-10-21-bora-nalo-msisdn-plus.md)
+- Follow-up raw file: [2026-12-22-bora-welcome-no-sms.md](../../raw/sources/2026-12-22-bora-welcome-no-sms.md)
 - Date: 2026-09-30
 - Author: direct user direction with Claude Code implementation
 - Ingested: 2026-09-30
@@ -37,7 +39,7 @@ confidence: high
 - Every notification is an inbox row plus one delivery row per external channel, written in one transaction; a leased, retrying cron worker sends push (Expo), email (Resend batch), and SMS (Nalo by default, Hubtel by switch). User writes never wait on or fail because of a provider.
 - The client key picks the inbox: the customer app reads the CUSTOMER audience and the admin portal the STAFF audience, even for the same person.
 - Staff notifications are admin-inbox only. Customers get support replies and resolutions in the inbox and by push; notification text names only the case number.
-- Signup welcome, KYC approval, deposit, and withdrawal events keep their own templated email, SMS, and push and also add an inbox-only item keyed by the event, so repeats never duplicate it. Since 2026-10-21 a customer-app sign-in sends a `NEW_SIGNIN` security alert to the account's other signed-in phones instead of the welcome-back push; it stays out of the inbox. Push devices are per install and session-bound; see [[bora-push-device-binding|Bora Push Notifications Bound To Device And Session]].
+- The signup welcome goes by templated email and push, never by SMS (owner, 2026-12-22; [raw evidence](../../raw/sources/2026-12-22-bora-welcome-no-sms.md)). KYC approval goes by push only. Deposit and withdrawal events go by templated email, SMS, and push. Each of them also adds an inbox-only item keyed by the event, so repeats never duplicate it. Since 2026-10-21 a customer-app sign-in sends a `NEW_SIGNIN` security alert to the account's other signed-in phones instead of the welcome-back push; it stays out of the inbox. Push devices are per install and session-bound; see [[bora-push-device-binding|Bora Push Notifications Bound To Device And Session]].
 - Every push carries the Bora sound and Android channel (2026-10-13): `sound: "bora_signature_v1.wav"` for iOS and `channelId: "bora_updates_v1"` for Android. `sendPushNotification` applies them as overridable defaults. The app bundles the file and creates the channel; a sound change ships as a new `_v2` file and channel together, because Android channel sounds are fixed once created. Expo does not display an Android push whose channel is missing on the device, while iOS falls back to the default sound when the file is missing. Per-token capability gating (`capabilities`, `appVersion`, a feature switch), proposed by the mobile developer, was rejected because the app is not in production and every build is a fresh install. It becomes necessary for any channel change after launch.
 - Marketing consent: customers are never asked, receive marketing by default, and can switch off push, email, or SMS. In-app marketing is never gated. Consent is checked again at send time for marketing deliveries because paced SMS can take hours.
 - Campaigns always create inbox items and add consented channels per recipient; dispatch is resumable through a compare-and-swap cursor and cancel works mid-send.

@@ -2,6 +2,29 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-22] ingest | Bora Signup Welcome Is Never An SMS
+
+What changed:
+
+- Recorded the owner's instruction that Bora's signup welcome is not sent by SMS. It goes by email, and the push and inbox item stay as they were.
+- Corrected the channel list for KYC approval, which goes by push only in the current code.
+
+Files touched:
+
+- `raw/sources/2026-12-22-bora-welcome-no-sms.md`
+- `wiki/sources/bora-notifications-marketing.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents do not add an SMS to the signup welcome.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-22] maintenance | Profile Picture On A Holding's Page
 
 What changed:
