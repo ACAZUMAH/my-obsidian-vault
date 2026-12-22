@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-22] maintenance | Vault Number And Date Of Deposit
+
+What changed:
+
+- Recorded the user's decision that staff type a vault number and a date of deposit on a deposit, apart from when it was created, and that the customer sees both.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
+Key result:
+
+- The customer sees the vault number; the vault location and note stay staff only.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-22] ingest | Bora Signup Welcome Is Never An SMS
 
 What changed:
