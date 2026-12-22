@@ -11376,3 +11376,20 @@ Files touched:
 Key result:
 
 - Agents ship built features enabled and raise prerequisites in words instead of hiding features behind switches.
+
+## [2026-12-22] update | Imperium Full Tracking And Real Holding Photos
+
+What changed:
+
+- The Imperium Vault Guard project page records the user's decision that website tracking shows the whole shipment once the reference and postcode match, reversing the 2026-12-18 rule that it never showed names, addresses or details.
+- The Imperium Customer Portal page records that holdings show staff's real photo of each stored item, never a drawing.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `log.md`
+
+Key result:
+
+- Agents keep the postcode check as tracking's only guard and never put placeholder art on a holding.
