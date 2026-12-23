@@ -15,6 +15,7 @@ Files touched:
 - `wiki/projects/foundry-tenants-portal.md`
 - `wiki/projects/imperium-customer-portal.md`
 - `wiki/projects/imperium-vault-guard.md`
+- `index.md`
 - `log.md`
 
 Key result:
