@@ -11598,3 +11598,18 @@ Files touched:
 Key result:
 
 - Agents move the dev gear before judging a dead tap in the bottom-right corner as an app bug.
+
+## [2026-12-23] update | Finish One Numbered List Before Offering Another
+
+What changed:
+
+- Added a pacing rule to the personal operating manual: finish a numbered list in order, name the list and number in every offer, and explain each item in plain words before and after the work.
+
+Files touched:
+
+- `wiki/syntheses/personal-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Agents stop sliding from one list of work into another without the user noticing.

@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-16
+updated: 2026-12-23
 tags: [personal-workflows, preferences, operating-manual, second-brain]
 sources:
   - ../sources/hermes-obsidian-second-brain-kickoff.md
@@ -52,6 +52,7 @@ This page is the central map of durable knowledge about how the user prefers to 
 
 - Handle security remediation one issue at a time.
 - Explain each fix and verify it before starting the next issue.
+- When the work is a numbered list, finish that list in order before offering work from another one. Name the list and the item's number in every offer and button. Before each item, say in plain words what goes wrong today and for whom; after it, what changed and what customers will notice (user correction, 2026-12-23: "I wasn't really following so I don't know what you did").
 - Prefer a paced sequence that avoids confusion and overload over a large batch of simultaneous changes.
 - A question about whether work can continue is not authorization to edit. During a paced sequence, wait for an explicit next instruction.
 - Once the user approves a whole plan ("adopt all", "fix all", "fix everything"), carry out every step of it in one run, verifying each, without stopping to ask for a go-ahead between steps. Pacing governs how each change is explained and verified, not permission for steps already approved (user correction, 2026-12-04: "I thought I fucking told you fix all of them why are still doing them step by step"). See [[../sources/foundry-portal-runtime-reference-correction|the Foundry fix-all correction]].
