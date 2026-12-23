@@ -11528,3 +11528,23 @@ Files touched:
 Key result:
 
 - Agents change both printed invoices together and never print a web page's cards as a receipt.
+
+## [2026-12-23] ingest | Branch Opening And Delivery Hours
+
+What changed:
+
+- Added the owner's accepted picks for per-day branch opening and delivery hours in Check City and Red and Hot, edited from the portal and serlp-mobile.
+
+Files touched:
+
+- `raw/sources/2026-12-23-livelycura-branch-opening-delivery-hours-decisions.md`
+- `wiki/sources/livelycura-branch-opening-delivery-hours-decisions.md`
+- `wiki/projects/livelycura-backend.md`
+- `wiki/projects/livelycura-pharmacy-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents compute branch open and delivery status from the clock and never flip the online-selling switches on a timer.
+
