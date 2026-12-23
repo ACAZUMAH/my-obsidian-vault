@@ -11583,3 +11583,18 @@ Key result:
 
 - Agents compute branch open and delivery status from the clock and never flip the online-selling switches on a timer.
 
+
+## [2026-12-23] update | Simulator Dev-Menu Gear Swallows Taps
+
+What changed:
+
+- Added a verification lesson to the SERLP Mobile project page: the Expo dev-menu floating gear catches taps near it on the iOS Simulator.
+
+Files touched:
+
+- `wiki/projects/serlp-mobile.md`
+- `log.md`
+
+Key result:
+
+- Agents move the dev gear before judging a dead tap in the bottom-right corner as an app bug.

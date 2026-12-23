@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-19
+updated: 2026-12-23
 tags: [project, serlp, expo, erp, mobile]
 sources:
   - ../sources/livelycura-pos-barcode-scanning-decisions.md
@@ -105,6 +105,8 @@ Reusing the proven family mobile shell reduces divergent navigation, state, and 
 ## Verification Expectations
 
 Run codegen, type check, formatting, and intended native platform. Verify auth persistence, workspace selection, navigation, dashboard, selling, inventory, reports, safe areas, and EAS compatibility. For stock behavior, verify create/edit flag compatibility, query coverage, non-stock lines, bundle/manufacturing combinations, sale-item keyed return quantities, and `saleItemId` serialization. Rebuild and launch the intended native client both with and without the optional update module; TypeScript does not prove runtime availability.
+
+On the iOS Simulator dev build, the Expo dev-menu floating gear (bottom right by default) swallows taps on controls near it, and an accessibility read then shows only the gear. Drag the gear away before tapping a control in that corner; a tap that seems to do nothing there is not an app bug until it fails with the gear moved (seen 2026-12-23 on branch detail's Opening hours Edit link, Claude session `4cd45bb6`).
 
 ## Evidence
 
