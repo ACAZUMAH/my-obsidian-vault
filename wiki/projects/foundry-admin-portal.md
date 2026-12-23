@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-02
-updated: 2026-12-21
+updated: 2026-12-23
 tags: [project, foundry, admin-portal, react, vite]
 sources:
   - ../sources/foundry-own-ui-design-directive.md
@@ -51,6 +51,8 @@ Live on Netlify (user, 2026-12-12): production `https://foundary-admin-portal.ne
 Organizations are created here, never in the tenants portal (`createOrganization`, platform permission `organizations.create`). Since 2026-12-13 the first production platform admin is created or promoted by the backend's local, gitignored `scripts/admin_production/createAdministrator.ts` (the user's Bora pattern, run by hand, never committed), which writes to the production database and gives a new account its password from the script's local constants; signing in here still needs the emailed code, so production email must work. The older route (the committed grant script run in the backend container, then "Set or reset password" here) is gone: the user decided on 2026-12-13 to remove `scripts/grantPlatformSuperAdmin.ts` and its yarn commands (committed as backend `374691a` on `chore/remove-grant-script` and pushed, not merged at capture), so the local script is the only grant path (see [[foundry-backend|Foundry Backend]] Durable Conventions, Bootstrap).
 
 CI/CD (GitHub Actions, `.github/`, merged into `develop` through PR #1 and into `main` through PR #2, 2026-12-12): a reusable workflow runs `Install`, `Lint and Format`, `Build Web` (with `.env.default`, since `vite.config.ts` needs `VITE_API_BASE_URL`) and `Test`, gated by one `CI` job; `staging.yml` (`develop`) and `production.yml` (`main`) run CI, build with the repository variable `STAGING_API_BASE_URL` or `PRODUCTION_API_BASE_URL`, upload the bundle, check that the commit is still the branch head, then deploy it with netlify-cli 17.38.1 (secrets `NETLIFY_AUTH_TOKEN`, `NETLIFY_STAGING_SITE_ID`, `NETLIFY_PRODUCTION_SITE_ID`). Netlify began as the agent's default, copied from the Imperium website's workflows; since 2026-12-12 it is the user's live hosting for the portal. Setup steps live in the repository's `.github/CI.md`.
+
+Staging removed from CI (user, 2026-12-23: “remove all the staging cis away and leave only the productions”; on `ci/remove-staging`, uncommitted at capture): `staging.yml` is gone, so a push to `develop` deploys nothing and only `main` deploys, to production. Pull requests to either branch still run CI. The staging site on Netlify itself, its secrets and its variables are the user's to remove.
 
 ## Durable Conventions
 

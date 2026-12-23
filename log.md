@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-23] update | Production-Only CI
+
+What changed:
+
+- Recorded the user's decision to remove the staging deployments from the Foundry repositories' CI and keep production only.
+
+Files touched:
+
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-admin-portal.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- `develop` collects work and deploys nothing; `main` is the only branch that deploys.
+
 ## [2026-12-23] update | Joint Names, Customer Documents, White Tracking
 
 What changed:
