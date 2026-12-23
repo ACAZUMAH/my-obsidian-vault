@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-23] update | Joint Names, Customer Documents, White Tracking
+
+What changed:
+
+- Recorded the user's decisions that a shipment may carry an optional second name, that staff upload documents for a customer who sees them in the customer portal, and that the website's tracking result shows on white.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `log.md`
+
+Key result:
+
+- Documents staff share with a customer are kept apart from KYC documents, which are evidence and reviewed.
+
 ## [2026-12-22] update | Staff KYC And Editable Tracking Numbers
 
 What changed:

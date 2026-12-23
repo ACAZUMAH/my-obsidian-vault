@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
@@ -58,6 +58,12 @@ confidence: high
 
 - Staff can create a customer with the whole KYC, profile picture included, and edit all of it afterwards; it is not only for the customer's own onboarding.
 - A generated tracking number is editable until the shipment moves from Shipping initiated to any other status, then it is fixed. Earlier numbers keep finding the shipment (agent's design, so a number already given out still works).
+
+## Decisions (User, 2026-12-23: Joint Names, Documents, White Tracking)
+
+- A shipment can be in joint names: the second name is optional, for whether the shipment is joined or not. It applies to the shipper and the receiver alike (agent's reading).
+- A customer has a documents section: staff upload documents for them in the staff app and the customer sees them in the customer portal.
+- The website's tracking information shows on a white background, not black.
 
 ## Useful Details
 
