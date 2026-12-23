@@ -2,6 +2,22 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-23] update | Tracking Result On Cream
+
+What changed:
+
+- Corrected the tracking result's background from pure white to the website's cream, on the user's correction.
+
+Files touched:
+
+- `wiki/projects/imperium-vault-guard.md`
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `log.md`
+
+Key result:
+
+- A colour word from the user means the nearest colour the design already has, not a new one.
+
 ## [2026-12-23] update | Production-Only CI
 
 What changed:

@@ -63,7 +63,7 @@ confidence: high
 
 - A shipment can be in joint names: the second name is optional, for whether the shipment is joined or not. It applies to the shipper and the receiver alike (agent's reading).
 - A customer has a documents section: staff upload documents for them in the staff app and the customer sees them in the customer portal.
-- The website's tracking information shows on a white background, not black.
+- The website's tracking information shows on a white background, not black. Corrected the same day: “white” meant the cream of the How tracking works section, never pure white.
 
 ## Useful Details
 
