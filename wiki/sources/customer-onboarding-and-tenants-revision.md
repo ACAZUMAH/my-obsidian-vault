@@ -72,6 +72,14 @@ confidence: high
 - In the customer portal, a joint account's holding shows its holders' details side by side, then the holding's details below.
 - Agent's design, not yet confirmed by the user: a joint account is one customer record with one reference, one identity check that needs everyone complete, and one set of holdings, orders and invoices; only the first person's email signs in; nobody can be added to or removed from an account once it exists; a shipment saved with a second name keeps both, joined into its one name.
 
+## Decisions (User, 2026-12-24: Support Chat)
+
+- The user rejected how the support screens built on 2026-12-22 look, in both apps (“I still don't like how the ui looks, both the tenants and the portal”), and picked each new look from a board of real product screens.
+- Staff app: a chat inbox, the tickets, the open conversation and the customer's details side by side, filling the window.
+- Customer portal: two panes, the customer's conversations on the left and the open one on the right, down to the message box. With nothing open it asks “How can we help?” over ready topics, so there is no separate ticket form. On a phone it is the list, then the conversation.
+- Unchanged: a conversation is a ticket with a reference and one of three statuses, live, without attachments, and the customer sees the organization's name, never the staff member's.
+- Agent's design, not yet confirmed by the user: the topics are Shipment, Storage, Invoice and Documents; the topic picked names the ticket, and without one its first words do; staff see each customer's picture, a small copy of their identity check photo, beside their tickets.
+
 ## Useful Details
 
 - The old table mixed identity with a single deposit on one row and kept a `password` column; Foundry keeps identity on the customer and KYC, declared items on the storage request, and verified custody facts (vault number, fees per day, date of deposit) on a deposit record, so one customer can hold several deposits (agent recommendation, pending the user's confirmation).

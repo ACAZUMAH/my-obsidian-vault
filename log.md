@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-24] update | Support Becomes A Chat In Both Apps
+
+What changed:
+
+- Recorded that the user rejected the look of the support screens and picked a chat inbox for the staff app and a two-pane chat for the customer portal, with what stays the same, the small customer pictures the backend now keeps, and two lessons from checking the screens.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- A support ticket keeps its reference, statuses and live updates; only how it looks and how one is started changed.
+
 ## [2026-12-24] update | Shipments Lose The Second Name
 
 What changed:
