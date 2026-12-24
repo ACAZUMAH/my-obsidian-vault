@@ -2,6 +2,22 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-24] update | Local Speed Is Not A Verdict On Production
+
+What changed:
+
+- Added a verification rule to the software development operating manual: judge production risk by what the code does, not by timings from the local machine.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents stop turning local timings into predictions about hosted production, which is many times faster.
+
 ## [2026-12-23] update | Tracking Result On Cream
 
 What changed:

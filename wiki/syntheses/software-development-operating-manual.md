@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-21
+updated: 2026-12-24
 tags: [software-development, operating-manual, project-conventions]
 sources:
   - ../sources/design-skills-install.md
@@ -167,6 +167,7 @@ This page centralizes durable development preferences and project conventions th
 - No release gates (user, 2026-12-21: “validating the form is one thing, but gating with can I won't get that time to be enabling and disabling them when I push I push”). What is pushed is live: never hold a built feature back behind a code switch, approval constant, launch flag or environment check that someone must flip later (the Imperium website's `enquiryFormsApproved` kept its forms and tracking silent on the live site and was removed). Validation, permissions and an unset required configuration (no API address) are not gates. When a legal or business prerequisite seems to block a feature, say so once and ship the feature anyway unless the user decides otherwise.
 - Web portal CI/CD is split into jobs, each with steps, copied from `livelycura-admin-portal` (the same in `livelycura-pharmacy-portal` and Foundry's `imperium-vault-gaurd`): reusable CI with `install`, `lint-format`, `build`, `test` and a gating `ci` job; self-contained `staging.yml` (`develop`) and `production.yml` (`main`) with `build-production` (artifact) → `deploy-production` jobs. Never one job that builds and deploys, never a host-side build, and never bring in an unrelated project's CI such as compflow's (user correction, 2026-12-11: "every fucking ci has jobs has steps"). On DigitalOcean App Platform static sites the deploy job pushes the bundle to a `production-build` branch and runs `doctl apps create-deployment --wait`. API URLs are repository variables named per environment (`STAGING_…`/`PRODUCTION_…`), secrets are repository-level and environment-named (`NETLIFY_STAGING_SITE_ID`); never hardcode API URLs in workflow YAML or rely on environment-scoped values. See [[../sources/bora-admin-portal-ci-cd-convention|Bora Admin Portal CI/CD Convention]].
 - A mutation check counts only when the mutated code compiles and a test assertion fails; a compile error is a false pass for the test suite.
+- Local speed is not a verdict on production (user, 2026-12-24: hosted production is many times faster than the local machine, so “don't be using the local as verdict to predict things that can course trouble”). Judge a risk by what the code does: a missing limit, a skipped check, a fixed wait, a count. Local before/after runs show that a fix works and that answers stay the same; never turn their timings into a production prediction, a severity, or a reason to change code. When production speed matters, say it is unknown and ask for production's own figures.
 - Yarn v1 can leave stale nested packages that `yarn install --force` does not prune. `yarn check --verify-tree` exposes them and rebuilding the affected scopes fixes them; a cached build image can carry the same drift, so clear the build cache when a newly imported dependency fails to load.
 
 - Make the narrow requested change without deleting or collapsing adjacent architecture. Preserve existing reads, filters, permission rules, loaders, hooks, and extension points unless removal is explicitly in scope.
