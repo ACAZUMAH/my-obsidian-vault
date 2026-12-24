@@ -2,6 +2,25 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-24] update | Joint Accounts Belong To The Customer
+
+What changed:
+
+- Recorded the user's correction that joint belongs to the customer, not to a shipment: a joint account of two to four people, made from a Joint tab beside Single, whose holders show side by side above a holding's details in the customer portal.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- A joint account is one customer record that embeds its people, so holdings, orders, invoices and shipments needed no change.
+
 ## [2026-12-24] update | Local Speed Is Not A Verdict On Production
 
 What changed:

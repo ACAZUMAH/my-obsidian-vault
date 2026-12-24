@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [project, imperium-vault-guard, customer-portal, frontend, react]
 sources:
   - ../sources/imperium-react-email-status-notifications-correction.md
@@ -84,6 +84,7 @@ Sequencing (user, 2026-12-12): the rebuild starts after everything on the [[foun
 - Support tickets built 2026-12-22 (branch `feat/customer-support` in the three Foundry repositories): the customer opens and follows tickets under Support, live over one WebSocket. Staff's messages show the organization's name, never the staff member's. The live connection code is kept the same as the tenants portal's.
 - A customer whose KYC staff completed and submitted goes straight to the portal's home, never to `/verify`; a shipment opened by an earlier tracking number shows under its current one (user decisions, 2026-12-22, on [[foundry-tenants-portal|Foundry Tenants Portal]]).
 - Documents (user, 2026-12-23; built on `feat/customer-documents`, uncommitted at capture): a Documents page in the navigation lists what staff uploaded for the customer, read-only, newest first; they are told of each one in Notifications and by email. A shipment in joint names shows both. Source: [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Revision]].
+- Joint accounts (user, 2026-12-24; built on `feat/joint-accounts`, uncommitted at capture): a joint account's holding shows its two to four holders side by side (picture, name, contact, address, ID, next of kin), then the holding's details, then its items. The profile shows the same columns with Edit details for each person, the identity check takes each person through their own steps to one submission, and an invoice is billed to everyone. An account of one person looks as it did. Source: [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Revision]].
 
 - Real photos on holdings (user, 2026-12-22: “we need to have real image of the particular thing stored in the deposit”, not a “dummy sticker”): staff add one private photo per deposit item in the tenants portal, and the holding's tile and item rows show it through a link signed for an hour; an item without one says "No photo yet", never a drawing in its place. Built on `feat/identity-onboarding`, uncommitted at capture.
 - The account holder's picture on a holding (user, 2026-12-22): a holding's page shows the customer's profile picture, square, at the top of Account holder with their name and customer reference beside it, not their details alone; their initials without one. Everywhere else the picture stays a circle. Built on `feat/identity-onboarding`, uncommitted at capture.

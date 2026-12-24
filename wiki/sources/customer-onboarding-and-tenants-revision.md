@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
@@ -65,6 +65,13 @@ confidence: high
 - A customer has a documents section: staff upload documents for them in the staff app and the customer sees them in the customer portal.
 - The website's tracking information shows on a white background, not black. Corrected the same day: “white” meant the cream of the How tracking works section, never pure white.
 
+## Decisions (User, 2026-12-24: Joint Accounts)
+
+- Joint belongs to the customer, not to a shipment: the user had misheard the client (“I didn't listen well when they were explaining”). The second name on a shipment, built on 2026-12-23, came from that mishearing.
+- Creating a customer in the staff app has two tabs, Single and Joint. Single makes one customer with all the details; Joint makes one joint account for two, three or four people, with each one's details entered.
+- In the customer portal, a joint account's holding shows its holders' details side by side, then the holding's details below.
+- Agent's design, not yet confirmed by the user: a joint account is one customer record with one reference, one identity check that needs everyone complete, and one set of holdings, orders and invoices; only the first person's email signs in; nobody can be added to or removed from an account once it exists; the shipment's second name stays until the user says to remove it.
+
 ## Useful Details
 
 - The old table mixed identity with a single deposit on one row and kept a `password` column; Foundry keeps identity on the customer and KYC, declared items on the storage request, and verified custody facts (vault number, fees per day, date of deposit) on a deposit record, so one customer can hold several deposits (agent recommendation, pending the user's confirmation).
@@ -82,6 +89,7 @@ confidence: high
 
 - Supersedes the P1 KYC scope in [[imperium-customer-portal-rebuild-decisions|Imperium Customer Portal Rebuild Decisions]] (documents and their outcome only).
 - Reverses the tenants portal's media library and KYC reviews screens and its create cards above registers.
+- The 2026-12-24 joint account decision replaces the 2026-12-23 reading that a shipment is what is in joint names.
 
 ## Open Questions
 
