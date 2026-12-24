@@ -2,6 +2,21 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-24] update | Tests That Run Out Of Time Only In CI
+
+What changed:
+
+- Added the rule for a test that passes locally and runs out of time in CI: reproduce it on the Mac's slow cores, then set the suite's limits once.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- The next CI-only timeout can be reproduced here in about a minute instead of guessed at.
+
 ## [2026-12-24] update | Support Becomes A Chat In Both Apps
 
 What changed:
