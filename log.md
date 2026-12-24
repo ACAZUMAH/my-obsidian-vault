@@ -2,6 +2,21 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-24] update | Fetch Before Citing Another Repository
+
+What changed:
+
+- Added the rule to fetch another repository, and compare its last push with the release or change in question, before stating what its code does.
+
+Files touched:
+
+- `wiki/syntheses/software-development-operating-manual.md`
+- `log.md`
+
+Key result:
+
+- Old code is no longer used as evidence for what a live app does.
+
 ## [2026-12-24] update | Tests That Run Out Of Time Only In CI
 
 What changed:
