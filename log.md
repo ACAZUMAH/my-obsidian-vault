@@ -2,6 +2,26 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-24] update | Shipments Lose The Second Name
+
+What changed:
+
+- Recorded the user's decision to remove the second name from shipments, now that joint belongs to the customer, with how saved names are kept and what the API still answers until every app is released.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-backend.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- A shipment's side has one name; second names already saved are joined to it, so none is lost.
+
 ## [2026-12-24] update | Joint Accounts Belong To The Customer
 
 What changed:
