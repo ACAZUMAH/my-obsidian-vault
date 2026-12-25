@@ -251,6 +251,7 @@ These are concise provenance and retrieval nodes for immutable evidence under `r
 - [[wiki/sources/hermes-persistent-memory-import|Hermes Persistent Memory Import]] — Preserves and promotes previously isolated user and project knowledge from Hermes profile memory. Updated: 2026-07-20.
 - [[wiki/sources/hermes-obsidian-second-brain-kickoff|Hermes–Obsidian Second Brain Kickoff]] — Records the directive to connect Hermes to this vault and seed it with durable working preferences. Updated: 2026-07-20.
 - [[wiki/sources/llm-wiki-idea|LLM Wiki Idea]] — Describes a pattern for LLM-maintained personal knowledge bases that compile sources into a persistent markdown wiki rather than relying only on query-time RAG. Updated: 2026-05-13.
+- [[wiki/sources/hummytots-kids-channel-direction|HummyTots Kids Channel Direction]] — The user's 2026-12-25 decisions for the HummyTots YouTube channel: global audience, broad name, cartoon kids, letters, animals and vehicles. Type: source. Updated: 2026-12-25.
 
 ## Concepts
 
@@ -305,6 +306,7 @@ These are concise provenance and retrieval nodes for immutable evidence under `r
 - [[wiki/entities/codex|Codex]] — Coding agent connected through global instructions and environment to the same canonical vault. Updated: 2026-07-20.
 - [[wiki/entities/claude-code|Claude Code]] — Coding agent connected through `~/.claude/CLAUDE.md`, environment, and symlinked vault skills to the same canonical vault. Updated: 2026-11-23.
 - [[wiki/entities/obsidian|Obsidian]] — The local markdown knowledge-base app used as the human-facing IDE for browsing and visualizing the wiki. Updated: 2026-07-20.
+- [[wiki/entities/hummytots|HummyTots]] — The user's worldwide kids' nursery-rhyme YouTube channel: broad brand, soft 3D cartoon look, no videos yet. Updated: 2026-12-25.
 
 ## Questions
 

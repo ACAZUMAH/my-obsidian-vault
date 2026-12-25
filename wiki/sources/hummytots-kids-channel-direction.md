@@ -1,0 +1,45 @@
+---
+type: source
+status: active
+created: 2026-12-25
+updated: 2026-12-25
+tags: [youtube, kids-content, branding]
+sources:
+  - ../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md
+source_date: 2026-12-25
+ingested: 2026-12-25
+confidence: high
+---
+
+# HummyTots Kids Channel Direction
+
+## Source
+
+- Raw file: [2026-12-25-hummytots-kids-channel-direction.md](../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md)
+- Date: 2026-12-25
+- Author: the user, in conversation with Claude Code
+- Ingested: 2026-12-25
+
+## Core Claims
+
+- HummyTots is a worldwide nursery-rhyme and kids' learning channel, not tied to Ghana or West Africa.
+- The channel name and brand must stay broad. A single video topic never becomes the channel theme.
+- Videos use cartoon kids, letters, animals and vehicles, in line with the reference channels.
+- The look is soft 3D cartoon, set by the user's own banner artwork.
+
+## Useful Details
+
+- Handle `@HummyTots`; tagline "Sing, play and learn!". The channel page was live with no videos on 2026-12-25.
+- Banner characters: a boy, a girl, a giraffe, an elephant and a lion.
+
+## Connections
+
+- [[wiki/entities/hummytots|HummyTots]]
+
+## Contradictions Or Tensions
+
+- None.
+
+## Open Questions
+
+- Whether the banner characters are the permanent video cast has not been confirmed by the user.

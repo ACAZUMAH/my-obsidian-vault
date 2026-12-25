@@ -2,6 +2,28 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-25] ingest | HummyTots Kids Channel Direction
+
+What changed:
+
+- Recorded the user's decisions for the HummyTots YouTube channel and created its entity page.
+
+Files touched:
+
+- `raw/sources/2026-12-25-hummytots-kids-channel-direction.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Channel is global and broadly branded; one video topic never becomes the channel theme.
+
+Follow-ups:
+
+- Confirm the permanent cast and the production tools.
+
 ## [2026-12-24] update | Fetch Before Citing Another Repository
 
 What changed:
