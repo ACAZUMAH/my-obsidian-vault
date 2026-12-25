@@ -6,6 +6,7 @@ updated: 2026-12-25
 tags: [livelycura, payroll, hrm, accounting, decision]
 sources:
   - ../../raw/sources/2026-12-25-livelycura-payslips-paid-from-chosen-account.md
+  - ../../raw/sources/2026-12-25-livelycura-payslips-always-one-account.md
 source_date: 2026-12-25
 ingested: 2026-12-25
 confidence: high
@@ -16,6 +17,7 @@ confidence: high
 ## Source
 
 - Raw file: [Payslips are paid from an account someone chooses](../../raw/sources/2026-12-25-livelycura-payslips-paid-from-chosen-account.md)
+- Raw file: [Payslips are always paid from one account](../../raw/sources/2026-12-25-livelycura-payslips-always-one-account.md)
 - Date: 2026-12-25
 - Author: Product owner (verbatim)
 - Ingested: 2026-12-25
@@ -24,6 +26,8 @@ confidence: high
 
 - Whoever pays generated payslips selects the account the money comes from.
 - The default account (the Payroll payment account setting in accounting Configuration) is not used to pay payslips any more.
+- Each Mark as paid press pays everyone ticked from one account, picked by hand. "Each person's usual account" is not a choice; a group paid in different ways takes one press per account.
+- This replaces the earlier payroll design, where each employee had a "Usually paid from" account.
 
 ## Useful Details
 
@@ -43,5 +47,4 @@ confidence: high
 
 ## Open Questions
 
-- Does "Each person's usual account" stay as a choice people can pick, or is it always one account picked by hand?
-- Do Pay deductions and Give salary advance, which also start on the default, start empty too?
+- Proposed in the build plan, not yet approved: Pay deductions and Give salary advance start empty too, and the Payroll payment account box leaves the Configuration screens.

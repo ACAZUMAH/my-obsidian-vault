@@ -11737,3 +11737,23 @@ Files touched:
 Key result:
 
 - Paying payslips never starts on or falls back to the default Payroll payment account; the change is not built yet, and whether "Each person's usual account" stays as a choice is open.
+
+## [2026-12-25] ingest | LivelyCura Payslips Are Always Paid From One Account
+
+What changed:
+
+- Preserved the owner's answer that each Mark as paid press pays from one account, and closed that open question on the Source Record, the backend and pharmacy portal project pages and the index.
+- Added a constraint to the backend project page: an older branch can rebuild indexes that a newer migration dropped from the shared dev database.
+
+Files touched:
+
+- `raw/sources/2026-12-25-livelycura-payslips-always-one-account.md`
+- `wiki/sources/livelycura-payslips-paid-from-chosen-account.md`
+- `wiki/projects/livelycura-backend.md`
+- `wiki/projects/livelycura-pharmacy-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Whoever pays payslips picks one account for everyone ticked; usual accounts per employee and the default account both go. Not built yet.
