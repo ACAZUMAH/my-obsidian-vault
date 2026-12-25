@@ -11757,3 +11757,23 @@ Files touched:
 Key result:
 
 - Whoever pays payslips picks one account for everyone ticked; usual accounts per employee and the default account both go. Not built yet.
+
+## [2026-12-25] update | LivelyCura One-Account Payslip Payments Are Built
+
+What changed:
+
+- The backend, pharmacy portal and serlp-mobile project pages, the Source Record and the index now say the one-account payslip change is built on `feature/hrm` (not yet in `develop`), what each app does, and which stored setting stays.
+- Closed the Source Record's open question: Pay deductions and Give salary advance start with no account too, and the Payroll payment account box left the Configuration screens.
+
+Files touched:
+
+- `wiki/sources/livelycura-payslips-paid-from-chosen-account.md`
+- `wiki/projects/livelycura-backend.md`
+- `wiki/projects/livelycura-pharmacy-portal.md`
+- `wiki/projects/serlp-mobile.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Payroll money always leaves an account someone picks; only payments recorded before each kept its own account still read the stored setting.
