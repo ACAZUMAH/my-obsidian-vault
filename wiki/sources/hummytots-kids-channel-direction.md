@@ -6,6 +6,7 @@ updated: 2026-12-25
 tags: [youtube, kids-content, branding]
 sources:
   - ../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md
+  - ../../raw/sources/2026-12-25-hummytots-song-voice-direction.md
 source_date: 2026-12-25
 ingested: 2026-12-25
 confidence: high
@@ -16,6 +17,7 @@ confidence: high
 ## Source
 
 - Raw file: [2026-12-25-hummytots-kids-channel-direction.md](../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md)
+- Raw file: [2026-12-25-hummytots-song-voice-direction.md](../../raw/sources/2026-12-25-hummytots-song-voice-direction.md)
 - Date: 2026-12-25
 - Author: the user, in conversation with Claude Code
 - Ingested: 2026-12-25
@@ -26,6 +28,7 @@ confidence: high
 - The channel name and brand must stay broad. A single video topic never becomes the channel theme.
 - Videos use cartoon kids, letters, animals and vehicles, in line with the reference channels.
 - The look is soft 3D cartoon, set by the user's own banner artwork.
+- Song voices must not sound like AI. A group of children singing together is approved. Any woman's voice must be a better, more natural one than the first draft's.
 
 ## Useful Details
 

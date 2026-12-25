@@ -251,7 +251,7 @@ These are concise provenance and retrieval nodes for immutable evidence under `r
 - [[wiki/sources/hermes-persistent-memory-import|Hermes Persistent Memory Import]] — Preserves and promotes previously isolated user and project knowledge from Hermes profile memory. Updated: 2026-07-20.
 - [[wiki/sources/hermes-obsidian-second-brain-kickoff|Hermes–Obsidian Second Brain Kickoff]] — Records the directive to connect Hermes to this vault and seed it with durable working preferences. Updated: 2026-07-20.
 - [[wiki/sources/llm-wiki-idea|LLM Wiki Idea]] — Describes a pattern for LLM-maintained personal knowledge bases that compile sources into a persistent markdown wiki rather than relying only on query-time RAG. Updated: 2026-05-13.
-- [[wiki/sources/hummytots-kids-channel-direction|HummyTots Kids Channel Direction]] — The user's 2026-12-25 decisions for the HummyTots YouTube channel: global audience, broad name, cartoon kids, letters, animals and vehicles. Type: source. Updated: 2026-12-25.
+- [[wiki/sources/hummytots-kids-channel-direction|HummyTots Kids Channel Direction]] — The user's 2026-12-25 decisions for the HummyTots YouTube channel: global audience, broad name, cartoon kids, letters, animals and vehicles, natural song voices. Type: source. Updated: 2026-12-25.
 
 ## Concepts
 

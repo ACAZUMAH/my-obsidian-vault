@@ -22,6 +22,8 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 - The brand stays broad. Do not name or theme the channel around one topic such as clouds, cars or pets.
 - Content uses cartoon kids, letters, animals and vehicles. Reference channels are Singaroo KIDS, Pip's Puzzle Island, Monkey Junior and Cocomelon.
 - Look: soft 3D cartoon, as in the user's banner with a boy, a girl, a giraffe, an elephant and a lion.
+- Song voices: a group of children singing together is approved. When a song uses a woman's voice, find a natural one first and let the user pick, because the first solo woman sounded like AI.
+- The first song, "ABC Car Wash", was chosen on 2026-12-25. It was made with ElevenLabs Music.
 - Working files live in the local `Youtube` folder: `brand/` and `pilot/`.
 
 ## Related
@@ -34,5 +36,5 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 
 ## Open Questions
 
-- Which tools will produce the videos and songs. Higgsfield and ElevenLabs are preferred by the user but were not set up for generation on 2026-12-25.
+- Which tool will produce the videos. ElevenLabs makes the songs. Higgsfield is the user's preferred video tool, but it was not set up for generation on 2026-12-25.
 - Whether the banner characters are the permanent cast.

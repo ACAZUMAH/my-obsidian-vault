@@ -11799,3 +11799,22 @@ Files touched:
 Key result:
 
 - Payroll money always leaves an account someone picks; only payments recorded before each kept its own account still read the stored setting.
+
+## [2026-12-25] ingest | HummyTots Song Voice Direction
+
+What changed:
+
+- Recorded the user's choice of a children's group for the first HummyTots song and the rule that any woman's voice must sound more natural than the first draft's.
+- Closed part of the open tool question on the entity page: ElevenLabs makes the songs.
+
+Files touched:
+
+- `raw/sources/2026-12-25-hummytots-song-voice-direction.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- HummyTots songs use natural-sounding voices; women's voices are picked by the user from samples.
