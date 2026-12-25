@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-19
+updated: 2026-12-25
 tags: [project, livelycura, backend, graphql, erp, hrm]
 sources:
+  - ../sources/livelycura-payslips-paid-from-chosen-account.md
   - ../sources/livelycura-pos-barcode-scanning-decisions.md
   - ../sources/livelycura-develop-accounting-is-the-standard.md
   - ../sources/livelycura-hrm-shift-management-scope-decision.md
@@ -217,6 +218,7 @@ On 2026-11-23 the owner widened "roles decide" to all of HRM: approving open-shi
 - Barcode scanning at the tills and on products (owner, 2026-12-19, not yet built): one lookup finds the organization's product by Barcode, then product code, then EAN/UPC/GTIN Compliance identifiers (leading zeros ignored, GS1 GTIN read out), with the branch's price and stock; product search also matches an exact barcode or product code; a duplicate barcode gets a plain message naming the product instead of the MongoDB duplicate-key error. One barcode is one unit; carton selling is out of scope. Work is on `feature/barcode-scanning` cut from `develop`. Source: [[../sources/livelycura-pos-barcode-scanning-decisions|Barcode scanning decisions]].
 
 - Branch opening and delivery hours for storefront apps (owner, 2026-12-23, being built): per-day opening hours and delivery hours on each Branch, read in the organization's time zone at every listing, fee estimate and order; the online-selling switches are never flipped by a timer and stay the manual override; no hours means open all day; delivery outside its hours leaves Pickup only. Work is on `feature/branch-hours` cut from `develop`. Source: [[../sources/livelycura-branch-opening-delivery-hours-decisions|Branch opening and delivery hours decisions]].
+- Payslips are paid from an account someone chooses (owner, 2026-12-25, not yet built): the Payroll payment account setting is no longer used to pay payslips, so `resolvePayrollPaymentAccounts` must stop falling back to it. Payments recorded before each kept its own account still book from the setting. Source: [[../sources/livelycura-payslips-paid-from-chosen-account|LivelyCura: Payslips Are Paid From An Account Someone Chooses]].
 
 ## Verification Expectations
 

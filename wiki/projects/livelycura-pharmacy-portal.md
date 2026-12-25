@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-19
+updated: 2026-12-25
 tags: [project, livelycura, erp, web, desktop]
 sources:
+  - ../sources/livelycura-payslips-paid-from-chosen-account.md
   - ../sources/livelycura-pos-barcode-scanning-decisions.md
   - ../sources/livelycura-develop-accounting-is-the-standard.md
   - ../sources/livelycura-credit-serlp-not-livelycura.md
@@ -173,6 +174,7 @@ On 2026-11-23 the owner widened "roles decide" to all of HRM: approving open-shi
 - Barcode scanning (owner, 2026-12-19, not yet built): Sale POS, Order POS and the Sell screen (whose old listener never matched) take a keyboard-style scanner whether or not the cursor is in the search box; an unknown code offers Add product (New product with the barcode filled in, opened in a new tab because the web till's cart lives only on its page) to people allowed to add products; the Barcode field on create and edit takes a scan without submitting and warns at once about a barcode another product uses. The desktop app gets this through the live site. Work is on `feature/barcode-scanning` cut from `develop`. Source: [[../sources/livelycura-pos-barcode-scanning-decisions|Barcode scanning decisions]].
 
 - Branch opening and delivery hours (owner, 2026-12-23, being built): edited on the custom app Branches tab (shared with Selling's Online store) and each branch page, with the online-selling permission; serlp-mobile gets the same switches and hours. Source: [[../sources/livelycura-branch-opening-delivery-hours-decisions|Branch opening and delivery hours decisions]].
+- Payslips are paid from an account someone chooses (owner, 2026-12-25, not yet built): Mark as paid must not start on, or fall back to, the default Payroll payment account. serlp-mobile gets the same. Source: [[../sources/livelycura-payslips-paid-from-chosen-account|LivelyCura: Payslips Are Paid From An Account Someone Chooses]].
 
 ## Verification Expectations
 

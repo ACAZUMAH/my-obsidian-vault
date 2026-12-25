@@ -2,9 +2,10 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-23
+updated: 2026-12-25
 tags: [project, serlp, expo, erp, mobile]
 sources:
+  - ../sources/livelycura-payslips-paid-from-chosen-account.md
   - ../sources/livelycura-pos-barcode-scanning-decisions.md
   - ../sources/livelycura-serlp-mobile-create-in-drawer.md
   - ../sources/livelycura-credit-serlp-not-livelycura.md
@@ -101,6 +102,7 @@ Expo/EAS application with CI, preview, and production GitHub workflows.
 - Barcode scanning (owner, 2026-12-19, not yet built): Sale POS and Order POS get a Scan button that keeps the camera open (Expo's own camera package, no custom native module), vibrates and beeps per scan, and adds a held item only once; a phone-paired Bluetooth scanner works through the product search box; the Barcode field on New product and Edit gets a scan icon with the duplicate warning; an unknown code offers Add product as a screen on top; the camera permission text mentions scanning barcodes. Codes: EAN-13/8, UPC-A/E, Code 128, Code 39, QR, GS1 DataMatrix. The camera ships in a new store build, not over the air. Work is on `feature/barcode-scanning` cut from `develop`. Source: [[../sources/livelycura-pos-barcode-scanning-decisions|Barcode scanning decisions]].
 
 Reusing the proven family mobile shell reduces divergent navigation, state, and GraphQL patterns while allowing SERLP operator features to remain mobile-specific. Keeping marketplace classification out of product forms preserves the same ordinary ERP contract for organizations regardless of marketplace access.
+- Payslips are paid from an account someone chooses (owner, 2026-12-25, not yet built): Mark as paid on the phone follows the web, with no default account. Source: [[../sources/livelycura-payslips-paid-from-chosen-account|LivelyCura: Payslips Are Paid From An Account Someone Chooses]].
 
 ## Verification Expectations
 

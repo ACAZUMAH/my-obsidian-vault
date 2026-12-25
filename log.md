@@ -11717,3 +11717,23 @@ Files touched:
 Key result:
 
 - Agents stop sliding from one list of work into another without the user noticing.
+
+## [2026-12-25] ingest | LivelyCura Payslips Are Paid From A Chosen Account
+
+What changed:
+
+- Preserved the owner's verbatim instruction that whoever pays generated payslips selects the account and the default one is not used again, added a Source Record, and recorded the decision on the LivelyCura backend, pharmacy portal and SERLP Mobile project pages.
+
+Files touched:
+
+- `raw/sources/2026-12-25-livelycura-payslips-paid-from-chosen-account.md`
+- `wiki/sources/livelycura-payslips-paid-from-chosen-account.md`
+- `wiki/projects/livelycura-backend.md`
+- `wiki/projects/livelycura-pharmacy-portal.md`
+- `wiki/projects/serlp-mobile.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Paying payslips never starts on or falls back to the default Payroll payment account; the change is not built yet, and whether "Each person's usual account" stays as a choice is open.
