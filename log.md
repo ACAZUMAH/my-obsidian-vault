@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-26] ingest | Bora Admin Portal Changes Are Made Here
+
+What changed:
+
+- Recorded the owner's decision that the agent makes the admin portal's side of a backend update in the portal repository, and that a frontend handoff file covers the customer app only. It replaces the earlier rule that the portal was left to the frontend developer.
+
+Files touched:
+
+- `raw/sources/2026-12-26-bora-admin-portal-changes-made-here.md`
+- `wiki/sources/bora-frontend-handoff-frozen.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Portal changes ship from the portal repository after the backend; the handoff file is only for the customer app.
+
 ## [2026-12-26] ingest | Bora One Handoff File Per Update
 
 What changed:

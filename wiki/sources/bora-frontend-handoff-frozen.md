@@ -15,6 +15,7 @@ sources:
   - ../../raw/sources/2026-11-22-bora-frontend-handoff-2026-11-22.md
   - ../../raw/sources/2026-11-22-bora-email-case-insensitive-matching.md
   - ../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md
+  - ../../raw/sources/2026-12-26-bora-admin-portal-changes-made-here.md
 source_date: 2026-10-12
 ingested: 2026-10-12
 confidence: high
@@ -35,9 +36,10 @@ confidence: high
 ## Core Claims
 
 - A frontend handoff the user has sent to the frontend developer must never be edited.
-- Each new backend update gets a new dated handoff, `docs/frontend-handoff-YYYY-MM-DD.md`, that states what it adds since the previous one (user correction, 2026-10-28, repeated). Add to an existing dated file only when the user says so for that update; an earlier "not sent" answer expires once the file is committed, pushed or a new update starts. Items are marked for the customer app or the admin portal ([raw evidence](../../raw/sources/2026-10-28-bora-new-handoff-per-update-and-portal-ownership.md)).
-- The admin portal (`Kusantec/bora-admin-portal`) is the frontend developer's work, not the user's or the agent's. Its docs, CSVs, JSON and scripts are unverified and have put wrong data into the fund database; never use them as data. A handoff may state plainly, with file references, where portal code writes wrong data, and set rules for writing fund data (user correction, 2026-10-28).
-- One update is one file (user corrections, 2026-10-13 and 2026-12-26). When an update is built fix by fix, do not write a handoff for each fix: note what the apps must change, and write one file for the whole update when it is ready to send ([raw evidence](../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md)).
+- Each new backend update gets a new dated handoff, `docs/frontend-handoff-YYYY-MM-DD.md`, that states what it adds since the previous one (user correction, 2026-10-28, repeated). Add to an existing dated file only when the user says so for that update; an earlier "not sent" answer expires once the file is committed, pushed or a new update starts ([raw evidence](../../raw/sources/2026-10-28-bora-new-handoff-per-update-and-portal-ownership.md)).
+- A handoff covers the customer app only (owner decision, 2026-12-26). The agent makes the admin portal's side of a backend update in `Kusantec/bora-admin-portal` itself: code, tests and documents, checked against the updated backend. Commit and push there only when the owner asks, and ship the backend before the portal ([raw evidence](../../raw/sources/2026-12-26-bora-admin-portal-changes-made-here.md)).
+- The frontend developer built the admin portal. Its docs, CSVs, JSON and scripts are unverified and have put wrong data into the fund database; never use them as data (user correction, 2026-10-28).
+- One update is one file (user corrections, 2026-10-13 and 2026-12-26). When an update is built fix by fix, do not write a handoff for each fix: note what the app must change, and write one file for the whole update when it is ready to send ([raw evidence](../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md)).
 - Git state does not show whether a handoff was sent (user correction, 2026-10-22). An uncommitted or unpushed handoff may already be with the frontend developer. Before adding to an existing dated handoff, ask the user whether it has been sent; if it has, or the answer is unknown, start a new dated handoff.
 - Corrections to sent items are stated in the next handoff, not patched into the old one.
 - A handoff is for the frontend developer only (user correction, 2026-10-26). Backend open questions, deferred backend decisions, backend-owned issues, and questions for the user go to the user in chat, never into the handoff ([raw evidence](../../raw/sources/2026-10-26-bora-handoff-audience-frontend-only.md)).
@@ -62,6 +64,7 @@ confidence: high
 
 - Supersedes the 2026-10-01 instruction to update the two handoff files in place.
 - On 2026-10-12 one unpushed batch was split across two dated files; the user corrected that on 2026-10-13, and they were merged.
+- Until 2026-12-26 the portal was left to the frontend developer, and handoffs carried items for both the app and the portal. The 2026-12-26 decision replaces that.
 - The 2026-10-13 rule "extend until the batch is pushed and sent" was read as "unpushed means unsent". The 2026-10-22 correction overrides that reading: sent status comes from the user, not from git.
 
 ## Open Questions
