@@ -11841,3 +11841,20 @@ Files touched:
 Key result:
 
 - HummyTots songs use natural-sounding voices; women's voices are picked by the user from samples.
+
+## [2026-12-26] ingest | LivelyCura Branch Hours: Open 24 Hours With Rider Hours
+
+What changed:
+
+- Recorded the owner's follow-up on branch hours: restaurants open all day need rider hours, and 12 AM to 11:59 PM confused customers. Each day is now Closed, Open 24 hours or set times; riders may work past midnight on a 24-hour day; delivery stops when the Branch closes.
+
+Files touched:
+
+- `raw/sources/2026-12-26-livelycura-branch-hours-24h-decision.md`
+- `wiki/sources/livelycura-branch-opening-delivery-hours-decisions.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- A Branch can be open around the clock with set rider hours, and customers see "Open 24 hours" instead of "Open until 11:59 PM".

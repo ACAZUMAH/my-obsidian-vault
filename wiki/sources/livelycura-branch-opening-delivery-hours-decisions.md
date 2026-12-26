@@ -2,10 +2,11 @@
 type: source
 status: active
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-26
 tags: [livelycura, serlp, custom-apps, storefront, branches, decision]
 sources:
   - ../../raw/sources/2026-12-23-livelycura-branch-opening-delivery-hours-decisions.md
+  - ../../raw/sources/2026-12-26-livelycura-branch-hours-24h-decision.md
 source_date: 2026-12-23
 ingested: 2026-12-23
 confidence: high
@@ -19,6 +20,7 @@ confidence: high
 - Date: 2026-12-23
 - Author: Product owner (verbatim acceptance of the agent's listed picks)
 - Ingested: 2026-12-23
+- Follow-up raw file: [Open 24 hours with rider hours](../../raw/sources/2026-12-26-livelycura-branch-hours-24h-decision.md) (owner, 2026-12-26)
 
 ## Core Claims
 
@@ -29,6 +31,7 @@ confidence: high
 - Apps keep closed branches listed with "Closed · opens …", pick the nearest open branch, turn Place Order off when every branch is closed, and grey Delivery with its start time; the backend refuses late fee estimates and orders with a closing message. Walk-in counter sales are not checked.
 - The portal edits hours on the custom app Branches tab (shared with Selling's Online store) and on each branch page, with the switches' permission; serlp-mobile gets the switches and hours for parity.
 - Ordering ahead for opening time is out of scope.
+- Open 24 hours with rider hours (owner, 2026-12-26): each day in the portal and serlp-mobile editors is Closed, Open 24 hours or set times, with no separate "Open all day / Set hours" choice; rider hours can be set on a 24-hour day and may run past midnight there; delivery always stops when the Branch closes. A 24-hour day is stored as the same opening and closing time, so apps say "Open 24 hours" instead of "Open until 11:59 PM". Every day 24 hours with delivery following opening saves as no hours (open all day). serlp-mobile shows a midnight closing time as "Midnight".
 
 ## Useful Details
 
