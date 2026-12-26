@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-10-12
-updated: 2026-11-22
+updated: 2026-12-26
 tags: [bora-capital, backend, frontend-handoff, workflow]
 sources:
   - ../../raw/sources/2026-10-12-bora-frontend-handoff-frozen.md
@@ -14,6 +14,7 @@ sources:
   - ../../raw/sources/2026-10-28-bora-new-handoff-per-update-and-portal-ownership.md
   - ../../raw/sources/2026-11-22-bora-frontend-handoff-2026-11-22.md
   - ../../raw/sources/2026-11-22-bora-email-case-insensitive-matching.md
+  - ../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md
 source_date: 2026-10-12
 ingested: 2026-10-12
 confidence: high
@@ -36,6 +37,7 @@ confidence: high
 - A frontend handoff the user has sent to the frontend developer must never be edited.
 - Each new backend update gets a new dated handoff, `docs/frontend-handoff-YYYY-MM-DD.md`, that states what it adds since the previous one (user correction, 2026-10-28, repeated). Add to an existing dated file only when the user says so for that update; an earlier "not sent" answer expires once the file is committed, pushed or a new update starts. Items are marked for the customer app or the admin portal ([raw evidence](../../raw/sources/2026-10-28-bora-new-handoff-per-update-and-portal-ownership.md)).
 - The admin portal (`Kusantec/bora-admin-portal`) is the frontend developer's work, not the user's or the agent's. Its docs, CSVs, JSON and scripts are unverified and have put wrong data into the fund database; never use them as data. A handoff may state plainly, with file references, where portal code writes wrong data, and set rules for writing fund data (user correction, 2026-10-28).
+- One update is one file (user corrections, 2026-10-13 and 2026-12-26). When an update is built fix by fix, do not write a handoff for each fix: note what the apps must change, and write one file for the whole update when it is ready to send ([raw evidence](../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md)).
 - Git state does not show whether a handoff was sent (user correction, 2026-10-22). An uncommitted or unpushed handoff may already be with the frontend developer. Before adding to an existing dated handoff, ask the user whether it has been sent; if it has, or the answer is unknown, start a new dated handoff.
 - Corrections to sent items are stated in the next handoff, not patched into the old one.
 - A handoff is for the frontend developer only (user correction, 2026-10-26). Backend open questions, deferred backend decisions, backend-owned issues, and questions for the user go to the user in chat, never into the handoff ([raw evidence](../../raw/sources/2026-10-26-bora-handoff-audience-frontend-only.md)).

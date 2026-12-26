@@ -2,6 +2,29 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-26] ingest | Bora One Handoff File Per Update
+
+What changed:
+
+- Recorded the owner's instruction that one backend update goes to the frontend developer as one handoff file, also when it was built fix by fix. It repeats the 2026-10-13 correction.
+- Removed two outdated notes on which handoff file is the newest.
+
+Files touched:
+
+- `raw/sources/2026-12-26-bora-one-handoff-file-per-update.md`
+- `wiki/sources/bora-frontend-handoff-frozen.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents note the app changes while they work and write one handoff for the whole update when it is ready to send.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-25] ingest | HummyTots Kids Channel Direction
 
 What changed:
