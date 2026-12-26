@@ -2,7 +2,7 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-24
+updated: 2026-12-26
 tags: [software-development, operating-manual, project-conventions]
 sources:
   - ../sources/design-skills-install.md
@@ -137,6 +137,7 @@ This page centralizes durable development preferences and project conventions th
 - When a provider defines suggestions and selected-place resolution as one billable/logical session, generate one token at search start, reuse it through selection resolution, and clear it only after consumption or cancellation.
 - Reread live files before editing because the user may modify code during review; preserve those changes.
 - On the owner's 16 GB laptop, multi-agent runs leave room for the owner's own work: about four agents at once (not one at a time, never an unbounded fan-out), heavy commands through the shared two-slot limiter `/tmp/lc-heavy/run.sh` with test runners at `--maxWorkers=2`, one headless Chrome at a time, and the already-running dev server reused. State the expected run time before a long run. See [[../sources/agent-workload-limit-on-owner-laptop|Agent Workload Limit On The Owner's Laptop]].
+- The same limit holds for one agent's own shell jobs: one heavy command at a time (tsc, Jest or Vitest, a build, codegen, a local database or stack), never test shards side by side and never tests beside `tsc` or a build. Check free memory before and during the run (`sysctl -n kern.memorystatus_level`: do not start below 40, stop below 25), and keep scratch files that must survive a restart outside `/tmp`. An instruction to speed commands up by running parts in parallel never overrides this (2026-12-26: one agent's six parallel check parts exhausted memory and the laptop restarted). Same source.
 - New code copies the structure of the nearest existing sibling (hook shape, error handling, where types live) instead of introducing patterns the codebase does not use, such as inline response interfaces or custom error classes in a hook. See [[../sources/call-center-wider-search-hook-and-action-correction|Call Center Wider Search Hook And Action Correction]].
 - When the user names a live sibling implementation as the source of truth, reread that exact implementation immediately before editing and compare its complete contract with the destination. Never restore an earlier agent-authored version over newer user changes; preserve the newer code and adapt only what the destination requires.
 - Before stating what another repository's code does, fetch it and compare its last push with the release or change in question. Code older than either cannot answer the question: say so instead of citing it as evidence.

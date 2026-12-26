@@ -38,6 +38,7 @@ sources:
   - ../sources/bora-node-runtime-and-shield-composition.md
   - ../sources/bora-accepted-risks-deposit-path-and-api-domain.md
   - ../sources/bora-deposit-withdrawal-flow-decisions-and-fix-backlog.md
+  - ../sources/agent-workload-limit-on-owner-laptop.md
 confidence: high
 ---
 
@@ -104,6 +105,7 @@ Notification templates share a React Email `Tailwind` layout under `src/services
 - `yarn test`, `yarn test:security`.
 - `yarn format`, `yarn format:check`.
 - `yarn audit:production`, `yarn check`.
+- On the owner's laptop, run the checks one at a time. `tsc --noEmit` takes about 5 seconds and 1.1 GB. The Jest suite takes about four minutes with one worker (`--maxWorkers=1 --workerIdleMemoryLimit=1GB`) and at most 1.5 GB, because the `ts-jest` preset type-checks inside every worker. Never run Jest shards side by side: on 2026-12-26 that exhausted memory and the laptop restarted. See [[../sources/agent-workload-limit-on-owner-laptop|Agent Workload Limit On The Owner's Laptop]].
 - `yarn bootstrap:admin` — idempotently create or promote the first immutable-system-role administrator from environment values.
 - `yarn seed:fund-catalog` — insert the three July 2026 production fund fixtures and skip any existing portfolio ID completely.
 - Docker/Compose commands in README provide database-only, watched development, and production-image paths.

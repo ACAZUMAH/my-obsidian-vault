@@ -2,6 +2,29 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-26] ingest | One Heavy Command At A Time On The Owner's Laptop
+
+What changed:
+
+- Recorded the owner's second correction on laptop memory: one agent ran six check parts in parallel, memory ran out and the laptop restarted. The 2026-11-16 limit now also covers a single agent's own shell jobs, with a free-memory check and the measured cost of the Bora backend's checks.
+
+Files touched:
+
+- `raw/sources/2026-12-26-parallel-checks-exhausted-laptop-memory.md`
+- `wiki/sources/agent-workload-limit-on-owner-laptop.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- One heavy command at a time per agent, test runners at one or two workers, free memory checked before and during the run, and scratch files kept outside `/tmp`.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-26] ingest | Bora Admin Portal Changes Are Made Here
 
 What changed:
