@@ -2,11 +2,12 @@
 type: source
 status: active
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [youtube, kids-content, branding]
 sources:
   - ../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md
   - ../../raw/sources/2026-12-25-hummytots-song-voice-direction.md
+  - ../../raw/sources/2026-12-27-hummytots-popular-video-references.md
 source_date: 2026-12-25
 ingested: 2026-12-25
 confidence: high
@@ -18,6 +19,7 @@ confidence: high
 
 - Raw file: [2026-12-25-hummytots-kids-channel-direction.md](../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md)
 - Raw file: [2026-12-25-hummytots-song-voice-direction.md](../../raw/sources/2026-12-25-hummytots-song-voice-direction.md)
+- Raw file: [2026-12-27-hummytots-popular-video-references.md](../../raw/sources/2026-12-27-hummytots-popular-video-references.md)
 - Date: 2026-12-25
 - Author: the user, in conversation with Claude Code
 - Ingested: 2026-12-25
@@ -29,6 +31,7 @@ confidence: high
 - Videos use cartoon kids, letters, animals and vehicles, in line with the reference channels.
 - The look is soft 3D cartoon, set by the user's own banner artwork.
 - Song voices must not sound like AI. A group of children singing together is approved. Any woman's voice must be a better, more natural one than the first draft's.
+- Popular videos on CoComelon, LooLoo Kids and Kidsberry are the user's references for topics, length and style, not for copying characters or songs.
 
 ## Useful Details
 

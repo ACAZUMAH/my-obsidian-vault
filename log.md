@@ -11899,3 +11899,22 @@ Files touched:
 Key result:
 
 - A Branch can be open around the clock with set rider hours, and customers see "Open 24 hours" instead of "Open until 11:59 PM".
+
+## [2026-12-27] ingest | HummyTots Popular Video References
+
+What changed:
+
+- Recorded the user's popular reference videos and what they show about topics, length and style.
+- Noted that ElevenLabs Music cannot be prompted with famous song titles or lyrics.
+
+Files touched:
+
+- `raw/sources/2026-12-27-hummytots-popular-video-references.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Letters with vehicles is a proven topic on the closest reference channel, and references are for ideas, not copying.
