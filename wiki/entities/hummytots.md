@@ -28,6 +28,8 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 - Each letter or reel gets its own small story and ending. The lion getting into trouble is the running joke.
 - Song voices: a group of children singing together is approved. When a song uses a woman's voice, find a natural one first and let the user pick, because the first solo woman sounded like AI.
 - The "Build It: Digger" jingle uses one grown-up man (chosen 2026-12-27 over a children's group, one child and a woman). For short jingles, offer a single singer first.
+- The farm song "Who's Behind the Barn Door?" is also sung by the man alone (chosen 2026-12-27).
+- ElevenLabs Music lesson: use one singer for every word that teaches something. Keep the prompt to one to three sentences, put opening lines inside the first verse instead of an `[Intro]` section, and do not put words in round brackets. Two takes that broke these rules dropped the opening or sang wrong animal names. Check every take with speech recognition before animating.
 - The first song, "ABC Car Wash", was chosen on 2026-12-25. It was made with ElevenLabs Music.
 - ElevenLabs Music cannot be prompted with famous song titles or lyrics, so traditional rhymes need a real singer or another route.
 - Working files live in the local `Youtube` folder: `brand/`, `pilot/`, `plan/`, `library/` (pictures) and `reels/` (videos and the shared `carwash-kit`).

@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-27] ingest | HummyTots Farm Song Voice
+
+What changed:
+
+- Recorded that the user chose the man alone for the farm song, and what made ElevenLabs Music sing the words correctly.
+
+Files touched:
+
+- `raw/sources/2026-12-27-hummytots-farm-song-voice.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Words that teach something are sung by one singer, and every take is checked with speech recognition.
+
 ## [2026-12-27] ingest | HummyTots Kids In Reels
 
 What changed:
