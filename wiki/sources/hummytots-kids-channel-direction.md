@@ -11,6 +11,7 @@ sources:
   - ../../raw/sources/2026-12-27-hummytots-many-videos-direction.md
   - ../../raw/sources/2026-12-27-hummytots-approved-look.md
   - ../../raw/sources/2026-12-27-hummytots-single-singer-voice.md
+  - ../../raw/sources/2026-12-27-hummytots-kids-in-reels.md
 source_date: 2026-12-25
 ingested: 2026-12-25
 confidence: high
@@ -26,6 +27,7 @@ confidence: high
 - Raw file: [2026-12-27-hummytots-many-videos-direction.md](../../raw/sources/2026-12-27-hummytots-many-videos-direction.md)
 - Raw file: [2026-12-27-hummytots-approved-look.md](../../raw/sources/2026-12-27-hummytots-approved-look.md)
 - Raw file: [2026-12-27-hummytots-single-singer-voice.md](../../raw/sources/2026-12-27-hummytots-single-singer-voice.md)
+- Raw file: [2026-12-27-hummytots-kids-in-reels.md](../../raw/sources/2026-12-27-hummytots-kids-in-reels.md)
 - Date: 2026-12-25
 - Author: the user, in conversation with Claude Code
 - Ingested: 2026-12-25
@@ -41,6 +43,7 @@ confidence: high
 - Plan for many videos and reels in batches, never one video at a time, and draw on every reference channel rather than one.
 - The user approved the look of the first reel for the other reels: reusable AI pictures of the cast, moved with local animation, with a small story and a running joke about the lion.
 - For the "Build It: Digger" jingle the user wanted one singer or a grown-up instead of the children's group, and chose a man over one child and a woman.
+- The user asked for cartoon kids in the digger reel instead of only animals, and approved the version with the banner's boy and girl plus the lion.
 
 ## Useful Details
 

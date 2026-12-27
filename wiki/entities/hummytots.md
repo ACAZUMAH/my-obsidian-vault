@@ -24,6 +24,7 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 - Look: soft 3D cartoon, as in the user's banner with a boy, a girl, a giraffe, an elephant and a lion.
 - Production is many videos and vertical reels, planned in batches. Each song is also cut into reels and joined into longer mixes.
 - Approved look (2026-12-27): a library of reusable AI pictures, animated locally with HyperFrames. This costs credits only for new pictures and songs. AI video clips alone would use more than a month of the ElevenLabs Starter plan for one song.
+- Put the banner's boy and girl in new reels from the start, together with the lion. The user replaced an animals-only reel with a kids version on 2026-12-27.
 - Each letter or reel gets its own small story and ending. The lion getting into trouble is the running joke.
 - Song voices: a group of children singing together is approved. When a song uses a woman's voice, find a natural one first and let the user pick, because the first solo woman sounded like AI.
 - The "Build It: Digger" jingle uses one grown-up man (chosen 2026-12-27 over a children's group, one child and a woman). For short jingles, offer a single singer first.
@@ -41,4 +42,4 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 
 ## Open Questions
 
-- Whether the boy and girl from the banner can be made as AI pictures. ElevenLabs' safety filter blocked one attempt on 2026-12-27.
+- Whether the boy and girl can be made as full-body AI pictures. ElevenLabs' safety filter blocked one attempt on 2026-12-27. Until then they are cut out of the banner art, from the waist up.

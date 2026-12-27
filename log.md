@@ -2,6 +2,28 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-27] ingest | HummyTots Kids In Reels
+
+What changed:
+
+- Recorded that the user wants the cartoon boy and girl in reels, not only animals, and approved the kids version of the digger reel.
+
+Files touched:
+
+- `raw/sources/2026-12-27-hummytots-kids-in-reels.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- New HummyTots reels start with the boy, the girl and the lion.
+
+Follow-ups:
+
+- Full-body pictures of the two children are still open.
+
 ## [2026-12-27] ingest | Compare Changed Time, Not Version Numbers
 
 What changed:
