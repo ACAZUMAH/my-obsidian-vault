@@ -11918,3 +11918,22 @@ Files touched:
 Key result:
 
 - Letters with vehicles is a proven topic on the closest reference channel, and references are for ideas, not copying.
+
+## [2026-12-27] ingest | HummyTots Many Videos And Reels Direction
+
+What changed:
+
+- Recorded the user's correction to use every reference channel and plan many videos and reels, not one video.
+- Added what the reference channels' most popular Shorts show.
+
+Files touched:
+
+- `raw/sources/2026-12-27-hummytots-many-videos-direction.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- HummyTots work is planned in batches of songs, reels and mixes.
