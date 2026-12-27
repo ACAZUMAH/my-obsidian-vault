@@ -2,6 +2,28 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-27] ingest | HummyTots Single Singer Voice
+
+What changed:
+
+- Recorded that the user chose one grown-up man for the "Build It: Digger" jingle instead of the children's group.
+
+Files touched:
+
+- `raw/sources/2026-12-27-hummytots-single-singer-voice.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Short HummyTots jingles start with a single singer; the children's group stays approved for ABC Car Wash.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-27] ingest | HummyTots Approved Look
 
 What changed:

@@ -26,6 +26,7 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 - Approved look (2026-12-27): a library of reusable AI pictures, animated locally with HyperFrames. This costs credits only for new pictures and songs. AI video clips alone would use more than a month of the ElevenLabs Starter plan for one song.
 - Each letter or reel gets its own small story and ending. The lion getting into trouble is the running joke.
 - Song voices: a group of children singing together is approved. When a song uses a woman's voice, find a natural one first and let the user pick, because the first solo woman sounded like AI.
+- The "Build It: Digger" jingle uses one grown-up man (chosen 2026-12-27 over a children's group, one child and a woman). For short jingles, offer a single singer first.
 - The first song, "ABC Car Wash", was chosen on 2026-12-25. It was made with ElevenLabs Music.
 - ElevenLabs Music cannot be prompted with famous song titles or lyrics, so traditional rhymes need a real singer or another route.
 - Working files live in the local `Youtube` folder: `brand/`, `pilot/`, `plan/`, `library/` (pictures) and `reels/` (videos and the shared `carwash-kit`).
