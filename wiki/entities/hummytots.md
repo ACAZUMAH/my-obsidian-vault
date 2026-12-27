@@ -23,10 +23,12 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 - Content uses cartoon kids, letters, animals and vehicles. Reference channels are Singaroo KIDS, Pip's Puzzle Island, Monkey Junior, Cocomelon, LooLoo Kids and Kidsberry. Use all of them, not one; they guide topic, length and style. Never copy their characters or songs.
 - Look: soft 3D cartoon, as in the user's banner with a boy, a girl, a giraffe, an elephant and a lion.
 - Production is many videos and vertical reels, planned in batches. Each song is also cut into reels and joined into longer mixes.
+- Approved look (2026-12-27): a library of reusable AI pictures, animated locally with HyperFrames. This costs credits only for new pictures and songs. AI video clips alone would use more than a month of the ElevenLabs Starter plan for one song.
+- Each letter or reel gets its own small story and ending. The lion getting into trouble is the running joke.
 - Song voices: a group of children singing together is approved. When a song uses a woman's voice, find a natural one first and let the user pick, because the first solo woman sounded like AI.
 - The first song, "ABC Car Wash", was chosen on 2026-12-25. It was made with ElevenLabs Music.
 - ElevenLabs Music cannot be prompted with famous song titles or lyrics, so traditional rhymes need a real singer or another route.
-- Working files live in the local `Youtube` folder: `brand/`, `pilot/` and `plan/`.
+- Working files live in the local `Youtube` folder: `brand/`, `pilot/`, `plan/`, `library/` (pictures) and `reels/` (videos and the shared `carwash-kit`).
 
 ## Related
 
@@ -38,5 +40,4 @@ HummyTots is the user's side YouTube channel for nursery rhymes and learning son
 
 ## Open Questions
 
-- Which tool will produce the videos. ElevenLabs makes the songs. Higgsfield is the user's preferred video tool, but it was not set up for generation on 2026-12-25.
-- Whether the banner characters are the permanent cast.
+- Whether the boy and girl from the banner can be made as AI pictures. ElevenLabs' safety filter blocked one attempt on 2026-12-27.

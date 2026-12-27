@@ -2,6 +2,29 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-27] ingest | HummyTots Approved Look
+
+What changed:
+
+- Recorded the user's approval of the first reel's look for the other HummyTots reels, and how the videos are made.
+- Closed the open question about which tool produces the videos.
+
+Files touched:
+
+- `raw/sources/2026-12-27-hummytots-approved-look.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Videos are made from reusable AI pictures and free local animation, not mainly from AI video clips.
+
+Follow-ups:
+
+- None.
+
 ## [2026-12-26] ingest | One Heavy Command At A Time On The Owner's Laptop
 
 What changed:

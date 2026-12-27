@@ -9,6 +9,7 @@ sources:
   - ../../raw/sources/2026-12-25-hummytots-song-voice-direction.md
   - ../../raw/sources/2026-12-27-hummytots-popular-video-references.md
   - ../../raw/sources/2026-12-27-hummytots-many-videos-direction.md
+  - ../../raw/sources/2026-12-27-hummytots-approved-look.md
 source_date: 2026-12-25
 ingested: 2026-12-25
 confidence: high
@@ -22,6 +23,7 @@ confidence: high
 - Raw file: [2026-12-25-hummytots-song-voice-direction.md](../../raw/sources/2026-12-25-hummytots-song-voice-direction.md)
 - Raw file: [2026-12-27-hummytots-popular-video-references.md](../../raw/sources/2026-12-27-hummytots-popular-video-references.md)
 - Raw file: [2026-12-27-hummytots-many-videos-direction.md](../../raw/sources/2026-12-27-hummytots-many-videos-direction.md)
+- Raw file: [2026-12-27-hummytots-approved-look.md](../../raw/sources/2026-12-27-hummytots-approved-look.md)
 - Date: 2026-12-25
 - Author: the user, in conversation with Claude Code
 - Ingested: 2026-12-25
@@ -35,6 +37,7 @@ confidence: high
 - Song voices must not sound like AI. A group of children singing together is approved. Any woman's voice must be a better, more natural one than the first draft's.
 - Popular videos on CoComelon, LooLoo Kids and Kidsberry are the user's references for topics, length and style, not for copying characters or songs.
 - Plan for many videos and reels in batches, never one video at a time, and draw on every reference channel rather than one.
+- The user approved the look of the first reel for the other reels: reusable AI pictures of the cast, moved with local animation, with a small story and a running joke about the lion.
 
 ## Useful Details
 
