@@ -2,12 +2,13 @@
 type: synthesis
 status: active
 created: 2026-07-20
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [software-development, operating-manual, project-conventions]
 sources:
   - ../sources/design-skills-install.md
   - ../sources/foundry-own-ui-design-directive.md
   - ../sources/agent-workload-limit-on-owner-laptop.md
+  - ../sources/changed-time-not-version-numbers.md
   - ../sources/livelycura-serlp-mobile-portal-parity.md
   - ../sources/livelycura-serlp-mobile-create-in-drawer.md
   - ../sources/livelycura-refetch-queries-after-mutation.md
@@ -200,6 +201,7 @@ This page centralizes durable development preferences and project conventions th
 - Write a repeated operation once and import it everywhere. When the same model write, query options, or projection appears in several services, extract one shared function instead of copying it. Keep transactional and non-transactional variants separate, with the session as a required parameter on the transactional one (for example Bora's `updateUserInSession` and `updateUser`). User corrections, 2026-10-16. See [[../sources/bora-single-user-update-path|Bora User-Update Paths]].
 - Search for existing catalogs and relationship services before adding a new model. Reuse first-class records and dedicated add/remove operations rather than creating parallel taxonomies or link tables.
 - Give materially different domain transitions their own services, mutations, permissions, and tests. Do not overload publish, update, or another nearby action to implement activate, deactivate, archive, or status progression.
+- Do not put version or revision numbers on records. When an action must apply only to what a person has read, compare the record's stored last-changed time: the client sends the time it showed, and the server matches it inside the update and refuses with a conflict if the record changed since (user preference, 2026-12-27; [[../sources/changed-time-not-version-numbers|source]]).
 - Keep commercial and operational ownership explicit. A new domain side effect should join the established transaction when atomicity is required; it should not duplicate inventory, billing, audit, or accounting responsibility.
 - For external financial providers, separate provider transport, domain orchestration, configuration, persistence, and GraphQL entry points. Keep external calls outside database transactions, then use verified provider state, idempotent claims, and reconciliation to make local finalization safe.
 - MongoDB uses a partial index only when the query itself implies its filter; an equality or `$in` match does not imply `{ $type: "string" }`, so such lookups scan the collection (measured on MongoDB 8.2, Foundry Backend, 2026-12-04). Index fields looked up by equality with a plain index, and check hot lookups with `explain("executionStats")` against seeded data. Mongoose swallows the conflict when a model changes an existing index's options and keeps the old index, so the change needs a migration that drops it.
@@ -449,6 +451,7 @@ The 2026-10-31 React Hook Form migration supersedes the Formik library requireme
 - [[../sources/bora-bcl-error-passthrough-and-secret-files|Bora BCL Error Passthrough And Secret-File Boundary]]
 - [[../sources/ceqa-react-hook-form-migration|C.E.Q.A React Hook Form Migration]]
 - [[../sources/agent-workload-limit-on-owner-laptop|Agent Workload Limit On The Owner's Laptop]]
+- [[../sources/changed-time-not-version-numbers|Compare Changed Time, Not Version Numbers]]
 - [[../sources/foundry-hosting-storage-company-info|Foundry Hosting, Storage And Imperium Company Details]]
 - [[../sources/bora-local-only-scripts|Bora Local-Only Scripts]]
 

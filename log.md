@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-27] ingest | Compare Changed Time, Not Version Numbers
+
+What changed:
+
+- Recorded the user's preference for comparing a record's last-changed time instead of putting version numbers on records.
+
+Files touched:
+
+- `raw/sources/2026-12-27-changed-time-not-version-numbers.md`
+- `wiki/sources/changed-time-not-version-numbers.md`
+- `wiki/syntheses/software-development-operating-manual.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Conflicting edits are detected with the stored last-changed time, matched inside the update.
+
 ## [2026-12-27] ingest | HummyTots Single Singer Voice
 
 What changed:
