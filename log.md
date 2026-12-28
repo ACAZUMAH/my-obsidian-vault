@@ -12040,3 +12040,20 @@ Files touched:
 Key result:
 
 - HummyTots work is planned in batches of songs, reels and mixes.
+
+## [2026-12-28] update | HummyTots Full-Body Kids And Flashing Light Rule
+
+What changed:
+
+- Closed the open question about full-body pictures of the boy and girl: they exist and are in use.
+- Added the loose-arm method and the limit for flashing lights in videos for young viewers.
+
+Files touched:
+
+- `wiki/entities/hummytots.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- New HummyTots reels can use full-body kids who point and wave, at no extra picture cost.

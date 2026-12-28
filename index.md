@@ -307,7 +307,7 @@ These are concise provenance and retrieval nodes for immutable evidence under `r
 - [[wiki/entities/codex|Codex]] — Coding agent connected through global instructions and environment to the same canonical vault. Updated: 2026-07-20.
 - [[wiki/entities/claude-code|Claude Code]] — Coding agent connected through `~/.claude/CLAUDE.md`, environment, and symlinked vault skills to the same canonical vault. Updated: 2026-11-23.
 - [[wiki/entities/obsidian|Obsidian]] — The local markdown knowledge-base app used as the human-facing IDE for browsing and visualizing the wiki. Updated: 2026-07-20.
-- [[wiki/entities/hummytots|HummyTots]] — The user's worldwide kids' nursery-rhyme YouTube channel: broad brand, soft 3D cartoon look, no videos yet. Updated: 2026-12-27.
+- [[wiki/entities/hummytots|HummyTots]] — The user's worldwide kids' nursery-rhyme YouTube channel: broad brand, soft 3D cartoon look, no videos yet. Updated: 2026-12-28.
 
 ## Questions
 
