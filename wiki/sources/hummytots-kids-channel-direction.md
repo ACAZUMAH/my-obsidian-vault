@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [youtube, kids-content, branding]
 sources:
   - ../../raw/sources/2026-12-25-hummytots-kids-channel-direction.md
@@ -13,6 +13,7 @@ sources:
   - ../../raw/sources/2026-12-27-hummytots-single-singer-voice.md
   - ../../raw/sources/2026-12-27-hummytots-kids-in-reels.md
   - ../../raw/sources/2026-12-27-hummytots-farm-song-voice.md
+  - ../../raw/sources/2026-12-28-hummytots-generated-video.md
 source_date: 2026-12-25
 ingested: 2026-12-25
 confidence: high
@@ -30,6 +31,7 @@ confidence: high
 - Raw file: [2026-12-27-hummytots-single-singer-voice.md](../../raw/sources/2026-12-27-hummytots-single-singer-voice.md)
 - Raw file: [2026-12-27-hummytots-kids-in-reels.md](../../raw/sources/2026-12-27-hummytots-kids-in-reels.md)
 - Raw file: [2026-12-27-hummytots-farm-song-voice.md](../../raw/sources/2026-12-27-hummytots-farm-song-voice.md)
+- Raw file: [2026-12-28-hummytots-generated-video.md](../../raw/sources/2026-12-28-hummytots-generated-video.md)
 - Date: 2026-12-25
 - Author: the user, in conversation with Claude Code
 - Ingested: 2026-12-25
@@ -47,6 +49,7 @@ confidence: high
 - For the "Build It: Digger" jingle the user wanted one singer or a grown-up instead of the children's group, and chose a man over one child and a woman.
 - The user asked for cartoon kids in the digger reel instead of only animals, and approved the version with the banner's boy and girl plus the lion.
 - For the farm song the user chose the man alone for every word, after two takes with children got animal names wrong.
+- After ten videos made from animated pictures, the user asked for generated video clips in the next videos, not only animation.
 
 ## Useful Details
 

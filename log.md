@@ -12057,3 +12057,20 @@ Files touched:
 Key result:
 
 - New HummyTots reels can use full-body kids who point and wave, at no extra picture cost.
+
+## [2026-12-28] update | HummyTots Generated Video Preference
+
+What changed:
+
+- Recorded that the user wants generated video clips in new HummyTots videos, not only animated pictures.
+
+Files touched:
+
+- `raw/sources/2026-12-28-hummytots-generated-video.md`
+- `wiki/sources/hummytots-kids-channel-direction.md`
+- `wiki/entities/hummytots.md`
+- `log.md`
+
+Key result:
+
+- New HummyTots videos mix generated clips for the action with local words, timing and rendering.
