@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] ingest | Bora Unsent Handoffs In One File
+
+What changed:
+
+- Recorded that handoffs the owner has not sent yet are put into one file before they go to the app developer, and that the 2026-12-31 handoff is now the one that counts as sent.
+
+Files touched:
+
+- `raw/sources/2026-12-31-bora-unsent-handoffs-in-one-file.md`
+- `wiki/sources/bora-frontend-handoff-frozen.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The next Bora backend update starts a new handoff file.
+
 ## [2026-12-27] ingest | HummyTots Farm Song Voice
 
 What changed:

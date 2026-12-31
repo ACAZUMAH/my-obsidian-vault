@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-10-12
-updated: 2026-12-26
+updated: 2026-12-31
 tags: [bora-capital, backend, frontend-handoff, workflow]
 sources:
   - ../../raw/sources/2026-10-12-bora-frontend-handoff-frozen.md
@@ -16,6 +16,7 @@ sources:
   - ../../raw/sources/2026-11-22-bora-email-case-insensitive-matching.md
   - ../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md
   - ../../raw/sources/2026-12-26-bora-admin-portal-changes-made-here.md
+  - ../../raw/sources/2026-12-31-bora-unsent-handoffs-in-one-file.md
 source_date: 2026-10-12
 ingested: 2026-10-12
 confidence: high
@@ -40,6 +41,7 @@ confidence: high
 - A handoff covers the customer app only (owner decision, 2026-12-26). The agent makes the admin portal's side of a backend update in `Kusantec/bora-admin-portal` itself: code, tests and documents, checked against the updated backend. Commit and push there only when the owner asks, and ship the backend before the portal ([raw evidence](../../raw/sources/2026-12-26-bora-admin-portal-changes-made-here.md)).
 - The frontend developer built the admin portal. Its docs, CSVs, JSON and scripts are unverified and have put wrong data into the fund database; never use them as data (user correction, 2026-10-28).
 - One update is one file (user corrections, 2026-10-13 and 2026-12-26). When an update is built fix by fix, do not write a handoff for each fix: note what the app must change, and write one file for the whole update when it is ready to send ([raw evidence](../../raw/sources/2026-12-26-bora-one-handoff-file-per-update.md)).
+- Handoffs that were never sent go out as one file (owner instruction, 2026-12-31). When the owner says that earlier ones are still waiting, move their contents into the newest file, check each item against the current code, and say at the top of the older file that it was replaced ([raw evidence](../../raw/sources/2026-12-31-bora-unsent-handoffs-in-one-file.md)).
 - Git state does not show whether a handoff was sent (user correction, 2026-10-22). An uncommitted or unpushed handoff may already be with the frontend developer. Before adding to an existing dated handoff, ask the user whether it has been sent; if it has, or the answer is unknown, start a new dated handoff.
 - Corrections to sent items are stated in the next handoff, not patched into the old one.
 - A handoff is for the frontend developer only (user correction, 2026-10-26). Backend open questions, deferred backend decisions, backend-owned issues, and questions for the user go to the user in chat, never into the handoff ([raw evidence](../../raw/sources/2026-10-26-bora-handoff-audience-frontend-only.md)).
@@ -54,6 +56,7 @@ confidence: high
 - On 2026-10-28 the agent extended `docs/frontend-handoff-2026-10-24.md` with the `sinceInceptionJourney` change on an earlier "unsent" answer, but the user had sent it. It was restored to its `47d0850` content, and the change, rules for writing fund data, and audited portal and app fixes went to `docs/frontend-handoff-2026-10-28.md`.
 - On 2026-11-22 a new `docs/frontend-handoff-2026-11-22.md` was written for everything since the 2026-11-12 handoff, with the 2026-11-12 file left untouched ([evidence](../../raw/sources/2026-11-22-bora-frontend-handoff-2026-11-22.md)). The client checkouts were stale, so its line numbers refer to the remote `develop` commits it names. Read a client's latest code with `git show origin/develop:<path>`, never from a stale working tree.
 - The owner confirmed `docs/frontend-handoff-2026-11-22.md` was sent, so the same-day correction to its section 5 (emails matched ignoring letter case; the app's no-lowercase build after this backend; the portal's forgot-password lowercasing) went to a new `docs/frontend-handoff-2026-11-22-emails.md`. A second handoff on the same date takes a short descriptive suffix ([evidence](../../raw/sources/2026-11-22-bora-email-case-insensitive-matching.md)).
+- On 2026-12-31 the owner had sent neither `docs/frontend-handoff-2026-12-26.md` nor `docs/frontend-handoff-2026-12-31.md`. The second now holds both (`fa830a4`) and is the one the owner sends: treat it as sent and frozen.
 
 ## Connections
 
