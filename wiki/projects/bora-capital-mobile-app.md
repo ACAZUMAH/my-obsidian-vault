@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-07-21
-updated: 2026-12-16
+updated: 2026-12-31
 tags: [project, bora-capital, mobile, expo, investment]
 sources:
   - ../sources/kusantec-bora-project-knowledge-harvest-batch-1.md
@@ -72,7 +72,7 @@ Distribution (user statement, 2026-11-06): the app ships only through TestFlight
 
 Public release (user statement, 2026-12-16): the app is live on the Google Play Store, and the App Store release is still pending. Android customers can now run older public builds, so the TestFlight-only premise above no longer holds for Android. How breaking GraphQL input changes ship from now on has not been decided.
 
-API host (user statements, 2026-11-19): production uses `api-production-bora-x7evx.ondigitalocean.app`, and the app pins its `ondigitalocean.app` certificate, so moving to the recommended `api.boradvisors.com` custom domain needs a new mobile build. Never point the app at `boracapital.com`, which Bora does not control. See [[../sources/bora-accepted-risks-deposit-path-and-api-domain|Bora Accepted Risks, Deposit Path, And API Domain]].
+API host (user statements, 2026-11-19): production uses `api-production-bora-x7evx.ondigitalocean.app`, and the app pins its `ondigitalocean.app` certificate, so moving to the production API's own name, `app.api.boradvisors.com`, needs a new mobile build ([raw evidence](../../raw/sources/2026-12-31-bora-email-domain-and-production-api-name.md)). `api.boradvisors.com` belongs to a different server (user, 2026-12-11). Never point the app at `boracapital.com`, which Bora does not control. See [[../sources/bora-accepted-risks-deposit-path-and-api-domain|Bora Accepted Risks, Deposit Path, And API Domain]].
 
 ## Durable Conventions
 

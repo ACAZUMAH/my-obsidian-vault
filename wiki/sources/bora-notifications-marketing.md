@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-09-30
-updated: 2026-12-22
+updated: 2026-12-31
 tags: [bora-capital, backend, notifications, marketing, campaigns, uploads]
 sources:
   - ../../raw/sources/2026-09-30-bora-notifications-campaigns-banners.md
@@ -14,6 +14,7 @@ sources:
   - ../../raw/sources/2026-10-21-bora-nalo-sms-simplification.md
   - ../../raw/sources/2026-10-21-bora-nalo-msisdn-plus.md
   - ../../raw/sources/2026-12-22-bora-welcome-no-sms.md
+  - ../../raw/sources/2026-12-31-bora-email-domain-and-production-api-name.md
 confidence: high
 ---
 
@@ -30,6 +31,7 @@ confidence: high
 - Follow-up raw file: [2026-10-21-bora-nalo-sms-simplification.md](../../raw/sources/2026-10-21-bora-nalo-sms-simplification.md)
 - Follow-up raw file: [2026-10-21-bora-nalo-msisdn-plus.md](../../raw/sources/2026-10-21-bora-nalo-msisdn-plus.md)
 - Follow-up raw file: [2026-12-22-bora-welcome-no-sms.md](../../raw/sources/2026-12-22-bora-welcome-no-sms.md)
+- Follow-up raw file: [2026-12-31-bora-email-domain-and-production-api-name.md](../../raw/sources/2026-12-31-bora-email-domain-and-production-api-name.md)
 - Date: 2026-09-30
 - Author: direct user direction with Claude Code implementation
 - Ingested: 2026-09-30
@@ -45,6 +47,7 @@ confidence: high
 - Campaigns always create inbox items and add consented channels per recipient; dispatch is resumable through a compare-and-swap cursor and cancel works mid-send.
 - Campaign SMS is on hold until the user confirms provider bulk sending live: unless `CAMPAIGN_SMS_ENABLED` is exactly `true`, SMS campaigns cannot be scheduled, sent, or tested, and dispatch queues no SMS. OTP and transaction SMS are unaffected. The hold outlived the move to Nalo (2026-10-21) by the user's choice.
 - SMS provider switch (2026-10-21): SMS goes through Nalo unless `SMS_PROVIDER` is exactly `hubtel`, and `sendSms` stays the single entry point. The Nalo adapter is the user's own: a JSON POST, `1701` returns true, and any other status or a request error returns false. Nalo rejects a number with a leading `+`, so the adapter removes it from each number, as LivelyCura's does. It sends from `Boradvisors`, and Hubtel always sends from `BoraCapital`. `sendBulkSms` sends one message to comma-joined recipients in a single request.
+- Emails come from `boradvisors.com` through Resend, not from `kusantecsolutions.com` (owner, 2026-12-31). The sender address is the `NOTIFICATION_EMAIL` setting of each deployment, not code, so the owner changes it on staging and on production ([raw evidence](../../raw/sources/2026-12-31-bora-email-domain-and-production-api-name.md)).
 - Email unsubscribe uses the mail app's one-click button (RFC 8058) posting to the API itself; no website is involved.
 - Banner images follow LivelyCura custom-app banners: upload inside create/update, store an `Upload` record, reference it by `imageId`, and build URLs from `UPLOADS_BASE_URL`.
 

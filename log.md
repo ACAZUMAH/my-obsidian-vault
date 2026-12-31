@@ -2,6 +2,27 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] ingest | Bora Email Domain And Production API Name
+
+What changed:
+
+- Recorded that Bora's emails are sent from `boradvisors.com` through Resend, by a deployment setting rather than code, and that the production API also answers at `app.api.boradvisors.com`.
+- Corrected the statements that no production API name was chosen, and the mobile app page's recommendation of `api.boradvisors.com`, which belongs to a different server.
+
+Files touched:
+
+- `raw/sources/2026-12-31-bora-email-domain-and-production-api-name.md`
+- `wiki/sources/bora-notifications-marketing.md`
+- `wiki/sources/bora-accepted-risks-deposit-path-and-api-domain.md`
+- `wiki/projects/bora-capital-backend.md`
+- `wiki/projects/bora-capital-mobile-app.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Moving the phone app to `app.api.boradvisors.com` needs a new app build, because the app pins the DigitalOcean certificate.
+
 ## [2026-12-31] ingest | Bora Unsent Handoffs In One File
 
 What changed:
