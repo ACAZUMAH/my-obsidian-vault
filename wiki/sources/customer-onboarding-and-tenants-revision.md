@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
@@ -79,6 +79,13 @@ confidence: high
 - Customer portal: two panes, the customer's conversations on the left and the open one on the right, down to the message box. With nothing open it asks “How can we help?” over ready topics, so there is no separate ticket form. On a phone it is the list, then the conversation.
 - Unchanged: a conversation is a ticket with a reference and one of three statuses, live, without attachments, and the customer sees the organization's name, never the staff member's.
 - Agent's design, not yet confirmed by the user: the topics are Shipment, Storage, Invoice and Documents; the topic picked names the ticket, and without one its first words do; staff see each customer's picture, a small copy of their identity check photo, beside their tickets.
+
+## Decisions (User, 2026-12-31: Joint Onboarding)
+
+- A real customer with a joint account for two could not finish the portal's onboarding: it went back and forth between them, and though they uploaded documents and filled everything in, it never reached Review and submit (user report).
+- When staff have filled in everything for one person and not the other, the onboarding shows only the forms of the person who isn't complete.
+- When neither is filled in, it shows both people's forms side by side.
+- Agent's design, not yet confirmed by the user: the same holds for three or four people; someone who is complete stays named above the steps, with a Change button that brings their forms back; one Save and continue saves each person's part, so one person's gap never holds back another's; the review always opens and lists what is still needed.
 
 ## Useful Details
 

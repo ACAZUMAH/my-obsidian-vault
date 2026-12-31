@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] ingest | Imperium Joint Onboarding Shows Only Who Is Left
+
+What changed:
+
+- Recorded the user's decision that a joint account's onboarding shows only the forms of the people staff have not completed, and everyone's side by side when nobody is complete.
+- Recorded why a real joint account never reached Review and submit.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Built on the customer portal's `fix/joint-onboarding` branch, uncommitted at capture.
+
 ## [2026-12-31] update | Bora No-Access Sign-In Answer Committed
 
 What changed:
