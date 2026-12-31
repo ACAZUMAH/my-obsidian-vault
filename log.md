@@ -2,6 +2,22 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] update | Imperium Joint Onboarding Pushed
+
+What changed:
+
+- Replaced "uncommitted" on the customer portal's page and its index entry with the pushed commit.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- `a16b8fc` on `fix/joint-onboarding`. It is live once the user merges it to `main`.
+
 ## [2026-12-31] ingest | Imperium Joint Onboarding Shows Only Who Is Left
 
 What changed:
