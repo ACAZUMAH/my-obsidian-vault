@@ -2,6 +2,23 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] ingest | Bora Portal Netlify File Removed On Purpose
+
+What changed:
+
+- Recorded that the owner removed `netlify.toml` from the Bora admin portal on purpose, so agents leave it removed and do not raise it.
+
+Files touched:
+
+- `raw/sources/2026-12-31-bora-portal-netlify-toml-removed.md`
+- `wiki/sources/bora-admin-portal-ci-cd-convention.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- A deleted `netlify.toml` in the portal's working folder is expected.
+
 ## [2026-12-31] ingest | Bora Email Domain And Production API Name
 
 What changed:

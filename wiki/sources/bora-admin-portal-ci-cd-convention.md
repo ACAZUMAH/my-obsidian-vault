@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-10-19
-updated: 2026-12-11
+updated: 2026-12-31
 tags: [bora-capital, admin-portal, ci, github-actions, netlify, correction]
 sources:
   - ../../raw/sources/2026-10-19-bora-admin-portal-ci-cd-convention.md
@@ -12,6 +12,7 @@ sources:
   - ../../raw/sources/2026-12-11-bora-do-static-sites-build-from-source.md
   - ../../raw/sources/2026-12-11-bora-ci-bakes-envs-correction.md
   - ../../raw/sources/2026-12-11-say-unknown-instead-of-guessing.md
+  - ../../raw/sources/2026-12-31-bora-portal-netlify-toml-removed.md
 source_date: 2026-10-19
 ingested: 2026-10-19
 confidence: high
@@ -44,6 +45,7 @@ Source: [raw evidence](../../raw/sources/2026-12-11-web-ci-jobs-layout-correctio
 
 - The Bora backend follows the same naming (`DIGITALOCEAN_STAGGING_BACKEND_ID`, `DIGITALOCEAN_PRODUCTION_BACKEND_ID`).
 - Setup for the admin portal is documented in its `docs/admin-portal/CI_CD.md`.
+- The owner removed `netlify.toml` from the admin portal on purpose (user, 2026-12-31). Do not restore, stage or commit it, and do not raise it ([raw evidence](../../raw/sources/2026-12-31-bora-portal-netlify-toml-removed.md)).
 - Since 2026-12-11 (user instruction) the admin portal's production deploys to a DigitalOcean App Platform static site through the `production-build` branch and `doctl apps create-deployment --wait` (secrets `DIGITALOCEAN_ACCESS_TOKEN`, `DIGITALOCEAN_PRODUCTION_APP_ID`); staging stays on Netlify. Its production domain in the backend constants changes when the app exists ([raw evidence](../../raw/sources/2026-12-11-bora-admin-portal-production-to-digitalocean.md)).
 - **Superseded (user, 2026-12-11):** the `VITE_*`-in-DigitalOcean advice below was wrong. The user's design is that CI bakes the environment from GitHub variables and the DigitalOcean static site serves `production-build` as-is (`environment_slug: html`, no build command, no environment variables); the agent's claim that both DigitalOcean apps rebuild from source was an inference it could not verify, since it cannot see the DigitalOcean settings; the Ghana Card app works ([raw evidence](../../raw/sources/2026-12-11-bora-ci-bakes-envs-correction.md); [correction](../../raw/sources/2026-12-11-say-unknown-instead-of-guessing.md)).
 - Rule (user, 2026-12-11): when a cause sits in a system the agent cannot see, say it does not know why, state only what was verified, and name the one place to look; do not flip positions without new evidence ([raw evidence](../../raw/sources/2026-12-11-say-unknown-instead-of-guessing.md)).
