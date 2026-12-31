@@ -2,10 +2,11 @@
 type: source
 status: active
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-31
 tags: [bora-capital, backend, admin-portal, staff, permissions, auth]
 sources:
   - ../../raw/sources/2026-12-12-bora-staff-records-and-invites.md
+  - ../../raw/sources/2026-12-31-bora-no-access-sign-in-answer.md
 source_date: 2026-12-12
 ingested: 2026-12-12
 confidence: high
@@ -27,6 +28,7 @@ confidence: high
 - **Inviting someone who already has a Bora account never asks for a password.** They get access at once and an email with the portal sign-in link. Only someone without an account, or whose account password was never chosen, gets the setup link and code.
 - **Email and phone stay on the user,** read through `userId`. This differs from livelycura's Employee, which copies them: Bora app users can change their phone. Names moved to the staff record the same day; see [[wiki/sources/bora-staff-names|Bora Staff Names]].
 - **`StaffUser.id` remains the user id.**
+- **Sign-in says when access is missing** (owner, 2026-12-31): a right password for an app the account cannot use gets `FORBIDDEN` "You do not have access to <app name>.", and both staff apps say that the password is correct. Only a wrong password or an unknown number gets "Invalid credentials". Never merge the two answers again; `48f5973` had done that ([raw evidence](../../raw/sources/2026-12-31-bora-no-access-sign-in-answer.md)).
 
 ## Useful Details
 
@@ -44,6 +46,7 @@ confidence: high
 ## Contradictions Or Tensions
 
 - Earlier staff design kept admin access on `users.accessChannels` and `platformRoles`; that is superseded.
+- Backend `48f5973` (2026-12-30) answered missing access like a wrong password, to hide that a password was right. The owner reversed that on 2026-12-31, before it reached production.
 - This record first said names stay on the user; superseded on 2026-12-12 by [[wiki/sources/bora-staff-names|Bora Staff Names]], because account names must match KYC.
 
 ## Open Questions

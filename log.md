@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] ingest | Bora Sign-In Says When Access Is Missing
+
+What changed:
+
+- Recorded the owner's decision that someone with the right password but no access to a Bora app is told so, instead of "Invalid credentials".
+
+Files touched:
+
+- `raw/sources/2026-12-31-bora-no-access-sign-in-answer.md`
+- `wiki/sources/bora-staff-records-and-invites.md`
+- `wiki/projects/bora-capital-backend.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Agents do not merge the two answers again. The next customer-app handoff corrects one line of the file sent on 2026-12-31.
+
 ## [2026-12-31] ingest | Bora Portal Netlify File Removed On Purpose
 
 What changed:
