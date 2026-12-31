@@ -2,6 +2,21 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2026-12-31] update | Bora No-Access Sign-In Answer Committed
+
+What changed:
+
+- Replaced "uncommitted" on the backend project page with the commits that hold the no-access sign-in answer.
+
+Files touched:
+
+- `wiki/projects/bora-capital-backend.md`
+- `log.md`
+
+Key result:
+
+- Pushed on feature branches on 2026-12-31. Check `develop` and `main` before saying what a server answers.
+
 ## [2026-12-31] ingest | Bora Sign-In Says When Access Is Missing
 
 What changed:
