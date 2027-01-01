@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2027-01-01] ingest | Imperium Letter Template For Hostinger Mail
+
+What changed:
+
+- Recorded the client's request for a Hostinger Mail template for emails to customers, the letter made for it, and how Hostinger's editor treats pasted HTML.
+
+Files touched:
+
+- `raw/sources/2027-01-01-imperium-hostinger-mail-letter-template.md`
+- `wiki/sources/imperium-hostinger-mail-letter-template.md`
+- `wiki/projects/imperium-vault-guard.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Text that staff edit in a Hostinger template belongs in one table cell with plain lines; the template is ready but not yet saved in the mailbox.
+
 ## [2027-01-01] update | Imperium Joint Onboarding Merged
 
 What changed:

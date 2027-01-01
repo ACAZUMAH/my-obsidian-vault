@@ -2,7 +2,7 @@
 type: project
 status: active
 created: 2026-12-01
-updated: 2026-12-24
+updated: 2027-01-01
 tags: [project, imperium-vault-guard, foundry, gold-trading, custody, hub]
 sources:
   - ../sources/imperium-react-email-status-notifications-correction.md
@@ -11,6 +11,7 @@ sources:
   - ../sources/foundry-admin-and-tenants-portal-directive.md
   - ../sources/imperium-website-redesign-directive.md
   - ../sources/foundry-hosting-storage-company-info.md
+  - ../sources/imperium-hostinger-mail-letter-template.md
 confidence: medium
 ---
 
@@ -97,6 +98,7 @@ Platform hosting is live (user, 2026-12-12): the [[foundry-backend|Foundry Backe
 - Tracking shows the whole shipment (user, 2026-12-22: “the info displayed there is not complete, it needs to have everything”): once the reference and the postcode both match, the result shows the status, the shipper and receiver in full, every shipment detail (freight, payment mode and comments included) and the history with who updated it, with a Print button. The postcode check and the lookup limit stay; ids, the note for staff and updates marked as mistakes never show. The copy asks visitors to share the reference and postcode only with people they trust. Built on `feat/track-your-shipment`, uncommitted at capture.
 - The tracking result sits on the site's cream stage (`#ede5d3`), the same colour as How tracking works, never pure white (user's correction, 2026-12-23: it “should … be the same color with the how tracking works section”; it was first built on `#fff`), found or not, with the rest of the page as it was. When the user says white on this site, they mean that cream. The shipment's second name, shown here since 2026-12-23, was removed on 2026-12-24 (user: “Remove it”; on `feat/joint-accounts`, uncommitted at capture): a joint customer's one name holds everyone's. Source: [[../sources/customer-onboarding-and-tenants-revision|Customer Onboarding And Tenants Revision]].
 - The public website has no staging deployment (user, 2026-12-23; on `ci/remove-staging`, uncommitted at capture), as the backend and both Foundry portals no longer do: only `main` deploys, to production.
+- Staff write to customers from Hostinger Mail with one branded letter template (user, 2027-01-01), pasted as HTML through the Templates dialog's Source code; its code is kept outside the repositories. See [[../sources/imperium-hostinger-mail-letter-template|the letter template]].
 
 ## Verification Expectations
 
