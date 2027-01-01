@@ -2,6 +2,22 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2027-01-01] update | Foundry New Shipment Customer Pushed
+
+What changed:
+
+- Replaced "uncommitted" on the staff app's page and its index entry with the pushed commit.
+
+Files touched:
+
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- `dd9766b` on `feat/shipment-customer`. It is live once the user merges it to `main`.
+
 ## [2027-01-01] ingest | Foundry New Shipment Offers The Customer
 
 What changed:
