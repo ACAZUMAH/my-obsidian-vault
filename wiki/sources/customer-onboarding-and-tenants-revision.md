@@ -2,7 +2,7 @@
 type: source
 status: active
 created: 2026-12-17
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [imperium-vault-guard, customer-portal, tenants-portal, foundry, kyc, shipping, decision]
 sources:
   - ../../raw/sources/2026-12-17-customer-onboarding-and-tenants-revision.md
@@ -86,6 +86,11 @@ confidence: high
 - When staff have filled in everything for one person and not the other, the onboarding shows only the forms of the person who isn't complete.
 - When neither is filled in, it shows both people's forms side by side.
 - Agent's design, not yet confirmed by the user: the same holds for three or four people; someone who is complete stays named above the steps, with a Change button that brings their forms back; one Save and continue saves each person's part, so one person's gap never holds back another's; the review always opens and lists what is still needed.
+
+## Decisions (User, 2027-01-01: A Customer On A New Shipment)
+
+- Staff could book a shipment for a customer only by opening that customer's record first. The new shipment page opened from Shipments must offer the customer too (user: “there should be an option at the shipment part on the create shipment page for the use a customer as well”).
+- Agent's design, not yet confirmed by the user: an optional Customer field at the top of the page. Choosing one fills the receiver of a delivery, or the shipper of a collection, from their record, and books the shipment for them, so it shows in their customer portal. Taking the choice back takes their details out again unless staff have changed them, because the tracking number goes to the email on that side. A collection still needs the customer's identity verified first, and the page says so before staff press Book shipment.
 
 ## Useful Details
 

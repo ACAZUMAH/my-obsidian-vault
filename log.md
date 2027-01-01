@@ -2,6 +2,24 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2027-01-01] ingest | Foundry New Shipment Offers The Customer
+
+What changed:
+
+- Recorded the user's decision that staff can choose the customer on the new shipment page itself, not only from the customer's record.
+- Recorded how the choice fills and empties the shipment's two sides, as the agent's design.
+
+Files touched:
+
+- `wiki/sources/customer-onboarding-and-tenants-revision.md`
+- `wiki/projects/foundry-tenants-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- Built on the staff app's `feat/shipment-customer` branch, uncommitted at capture.
+
 ## [2026-12-31] update | Imperium Joint Onboarding Pushed
 
 What changed:
