@@ -2,6 +2,22 @@
 
 Append-only chronological record of wiki operations. New entries go directly under this note.
 
+## [2027-01-01] update | Imperium Joint Onboarding Merged
+
+What changed:
+
+- Replaced "not merged" on the customer portal's page and its index entry, checked against `origin/main`.
+
+Files touched:
+
+- `wiki/projects/imperium-customer-portal.md`
+- `index.md`
+- `log.md`
+
+Key result:
+
+- The joint onboarding rework is on the portal's `main` as `fca8067`.
+
 ## [2027-01-01] update | Foundry New Shipment Customer Pushed
 
 What changed:
